@@ -1,36 +1,47 @@
 ---
 description: >
   Protocolo de respuesta a vulneración de seguridad de datos personales —
-  análisis de la obligación de notificación al INAI (72 horas), borrador de
-  aviso al INAI y a los titulares afectados, y checklist de contención.
+  determina si la vulneración afecta de forma significativa derechos
+  patrimoniales o morales de los titulares, lo que obliga a informarles de
+  forma inmediata (Art. 19 LFPDPPP); en sector público, informar sin dilación
+  al titular y, según corresponda, a la Secretaría o la Autoridad garante
+  (Art. 34 LGPDPPSO). Borrador de aviso a titulares y checklist de contención.
 argument-hint: "[--fecha-descubrimiento <AAAA-MM-DD>]"
 ---
 
 # /vulneracion-notificacion
 
+## Marco vigente — leer antes de todo
+
+- **Sector privado (LFPDPPP 2025, Art. 19):** las vulneraciones de seguridad ocurridas en cualquier fase del tratamiento que **afecten de forma significativa los derechos patrimoniales o morales** de los titulares les serán informadas **de forma inmediata** por el responsable, para que puedan tomar medidas en defensa de sus derechos. `[settled — last confirmed 2026-12-12]`
+- **La LFPDPPP no establece un plazo en horas ni una obligación de notificar a la autoridad.** El "plazo de 72 horas" proviene del RGPD europeo, no del derecho mexicano. No usarlo como regla legal. Si el perfil o el contrato del responsable fija un plazo interno (por ejemplo, 72 horas), tratarlo como política interna o contractual, no como obligación legal.
+- **Sector público (LGPDPPSO 2025, Arts. 33-35):** el responsable lleva una bitácora de vulneraciones (Art. 33); informa **sin dilación alguna** al titular y, según corresponda, a la Secretaría Anticorrupción y Buen Gobierno o a la Autoridad garante, las vulneraciones que afecten de forma significativa derechos patrimoniales o morales, en cuanto se confirme que ocurrió y se hayan iniciado acciones de revisión (Art. 34); y el aviso al titular contiene al menos los elementos del Art. 35. `[settled — last confirmed 2026-12-12]`
+- **Reglamento de la LFPDPPP (DOF 21-12-2011):** contenía reglas sobre fases del aviso a titulares y medidas de seguridad. No fue abrogado expresamente, pero su aplicabilidad bajo la ley de 2025 es incierta. Cualquier regla tomada de él va marcada `[verificar]`.
+- **Obligaciones sectoriales:** pueden existir deberes adicionales de aviso a reguladores sectoriales (por ejemplo, CNBV para entidades financieras). `[verificar regulación sectorial aplicable]`
+
 ## Cuándo se ejecuta
 
-La organización ha detectado o sospecha un incidente de seguridad que pudo haber comprometido datos personales. El skill ayuda a: (a) determinar si el incidente es una "vulneración" en el sentido del Art. 38 LFPDPPP; (b) calcular el plazo de 72 horas para notificar al INAI; (c) redactar el aviso al INAI; y (d) evaluar si se debe notificar a los titulares afectados.
+La organización detectó o sospecha un incidente de seguridad que pudo comprometer datos personales. El skill ayuda a: (a) determinar si es una vulneración que afecta de forma significativa derechos de los titulares; (b) fijar la cronología de "informar de forma inmediata" o "sin dilación"; (c) redactar el aviso a titulares y, en sector público, a la autoridad; y (d) documentar la decisión.
 
 ## Instrucciones
 
 ### 1. Leer el perfil de práctica
 
 Leer `~/.claude/plugins/config/claude-for-legal/privacidad-legal-mexico/CLAUDE.md`. Extraer:
+- Tipo de responsable (sector privado / público) — define la ley aplicable
 - Responsable de activar el protocolo (CISO / Director Jurídico / área de privacidad)
-- Criterio interno de "vulneración significativa"
-- Tipos de datos personales tratados (especialmente si hay datos sensibles)
+- Criterio interno de "vulneración significativa" y cualquier plazo interno o contractual de aviso
+- Tipos de datos personales tratados (especialmente datos sensibles y financieros)
 - Módulo de Vulneraciones activo
 
 Si el módulo no está activo o el perfil no existe, detenerse y pedir cold-start-interview.
 
 ### 2. Intake del incidente
 
-Preguntar (o extraer del reporte del usuario):
-
 | Campo | Valor |
 |---|---|
-| **Fecha y hora de descubrimiento** | [CAMPO CRÍTICO — el plazo de 72h corre desde este momento] |
+| **Fecha y hora de descubrimiento** | [CAMPO CRÍTICO — ancla de la cronología de aviso] |
+| Fecha y hora en que se confirmó la vulneración | |
 | Descripción del incidente | |
 | Sistemas o bases de datos afectados | |
 | Tipos de datos personales comprometidos | |
@@ -38,109 +49,85 @@ Preguntar (o extraer del reporte del usuario):
 | ¿El incidente sigue activo? | Sí / No / Incierto |
 | Medidas de contención adoptadas | |
 | ¿Se ha determinado la causa raíz? | |
+| ¿Hay encargados involucrados? | |
 
-**REGLA DURA — Fecha de descubrimiento:**
-El plazo de 72 horas corre desde el momento en que el responsable "tiene conocimiento" de la vulneración, no desde que se confirma, no desde que se investigó, no desde que se reportó internamente al nivel correcto. El conocimiento de cualquier empleado del responsable puede ser suficiente para activar el plazo. Cuando hay duda sobre cuándo inició el plazo, marcar con `[review: momento de inicio del plazo — criterio INAI]`. `[model knowledge — verify]`
+**REGLA DURA — "de forma inmediata" no es "cuando terminemos de investigar".** La ley no da un plazo en horas, pero "inmediata" (LFPDPPP) y "sin dilación alguna" (LGPDPPSO) se leen contra el responsable. Documentar con fecha y hora cada paso: descubrimiento, confirmación, decisión de informar y envío del aviso. Cuando haya duda sobre si el aviso fue oportuno, marcar `[review: oportunidad del aviso — "de forma inmediata"]`.
 
-### 3. Determinar si el incidente es una "vulneración" bajo la LFPDPPP
+### 3. ¿Es una vulneración y afecta de forma significativa?
 
-El Art. 38 LFPDPPP define vulneración de seguridad como el "acceso, transmisión, modificación o destrucción no autorizados de datos personales" que ocurra en cualquier fase del tratamiento. `[settled — last confirmed 2026-05-24]`
-
-Criterios de análisis:
+La LFPDPPP 2025 no define "vulneración de seguridad"; su Art. 18 obliga a proteger los datos contra daño, pérdida, alteración, destrucción o uso, acceso o tratamiento no autorizado. Usar esos supuestos como criterio de análisis. `[settled — last confirmed 2026-12-12]`
 
 | Criterio | Sí / No / Incierto | Notas |
 |---|---|---|
-| ¿Hubo acceso no autorizado a datos personales? | | |
-| ¿Hubo transmisión no autorizada de datos personales? | | |
-| ¿Hubo modificación no autorizada de datos personales? | | |
-| ¿Hubo destrucción no autorizada de datos personales? | | |
-| ¿Los datos afectados son personales (identifican o identifican a personas físicas)? | | |
-| ¿El responsable los tenía bajo su custodia o los trataba? | | |
+| ¿Hubo pérdida o destrucción no autorizada de datos personales? | | |
+| ¿Hubo robo, extravío o copia no autorizada? | | |
+| ¿Hubo uso, acceso o tratamiento no autorizado? | | |
+| ¿Hubo daño, alteración o modificación no autorizada? | | |
+| ¿Los datos identifican o hacen identificables a personas físicas? | | |
 
-Si algún criterio es "Sí" o "Incierto": proceder con el análisis de notificación. No esperar confirmación total antes de activar el protocolo — el plazo de 72h corre. `[review: determinar si el incidente califica como vulneración]`
-
-### 4. Cómputo del plazo de 72 horas
-
-**Plazo:** 72 horas contadas desde que el responsable tuvo conocimiento de la vulneración. `[settled — last confirmed 2026-05-24]`
-
-El plazo es en **horas**, no en días hábiles. Cuenta sábados, domingos y días festivos.
-
-Si se proporcionó `--fecha-descubrimiento`: calcular la fecha y hora límite de notificación al INAI.
-
-Marcar con: `[review: plazo INAI 72h vence AAAA-MM-DD HH:MM — confirmar fecha/hora de descubrimiento]`
-
-**Consecuencias del incumplimiento:** El Art. 64 LFPDPPP establece sanciones económicas al responsable por incumplir la obligación de notificación. El monto depende de la gravedad y los ingresos del responsable. `[model knowledge — verify montos actualizados de sanciones]`
-
-### 5. Checklist de contención
-
-Antes de redactar el aviso al INAI, verificar que se han adoptado medidas básicas de contención:
-
-- [ ] Aislar los sistemas afectados del resto de la red
-- [ ] Preservar evidencia del incidente (logs, capturas, registros de acceso) — la preservación es necesaria para la investigación y para el aviso al INAI
-- [ ] Cambiar credenciales comprometidas o potencialmente comprometidas
-- [ ] Notificar internamente al responsable de activar el protocolo
-- [ ] Documentar todas las acciones adoptadas con fecha y hora
-- [ ] Verificar si hay obligaciones contractuales de notificación a clientes o a encargados
-- [ ] Verificar si aplica alguna obligación sectorial adicional (CNBV para sector financiero, COFEPRIS para sector salud) `[model knowledge — verify regulación sectorial aplicable]`
-
-### 6. Análisis de notificación a titulares
-
-La LFPDPPP requiere notificar a los titulares afectados cuando la vulneración "afecte de forma significativa sus derechos o intereses." `[settled — last confirmed 2026-05-24]`
-
-Factores para evaluar significatividad:
+Si algún criterio es "Sí" o "Incierto", evaluar la afectación significativa:
 
 | Factor | Presente | Severidad |
 |---|---|---|
-| Datos sensibles comprometidos (salud, biométricos, etc.) | | 🔴 |
-| Datos patrimoniales o financieros (cuenta bancaria, tarjeta) | | 🔴 |
-| Datos de menores comprometidos | | 🔴 |
-| Más de [umbral del perfil de práctica] titulares afectados | | 🟠 |
-| Datos pueden usarse para robo de identidad | | 🔴 |
-| Datos ya fueron usados de forma maliciosa | | 🔴 |
+| Datos sensibles comprometidos (Art. 2 Fr. VI LFPDPPP) | | 🔴 |
+| Datos financieros o patrimoniales (cuenta, tarjeta) | | 🔴 |
+| Datos de menores | | 🔴 |
+| Datos útiles para robo de identidad | | 🔴 |
+| Datos ya usados de forma maliciosa | | 🔴 |
+| Más de [umbral del perfil] titulares afectados | | 🟠 |
 | Datos de identificación básica (nombre, correo) sin contexto sensible | | 🟡 |
 
-Marcar con `[review]` la determinación de significatividad — es un juicio jurídico que puede ser objeto de procedimiento ante el INAI si el titular lo impugna.
+La determinación de "afectación significativa" es un juicio jurídico: marcar con `[review]`. Si es incierta, el error recuperable es informar.
 
-### 7. Nota del revisor
+### 4. Checklist de contención
+
+- [ ] Aislar los sistemas afectados
+- [ ] Preservar evidencia (logs, capturas, registros de acceso)
+- [ ] Cambiar credenciales comprometidas o potencialmente comprometidas
+- [ ] Activar al responsable interno del protocolo
+- [ ] Documentar cada acción con fecha y hora
+- [ ] Revisar obligaciones contractuales de aviso a clientes o encargados
+- [ ] Revisar obligaciones sectoriales adicionales `[verificar regulación sectorial aplicable]`
+- [ ] Sector público: registrar la vulneración en la bitácora (Art. 33 LGPDPPSO)
+
+**Consecuencias:** vulnerar la seguridad de bases de datos cuando resulte imputable al responsable es infracción (Art. 58 Fr. XI LFPDPPP), sancionable con multa de 200 a 320,000 veces la UMA, que puede duplicarse con datos sensibles (Art. 59 Fr. III y último párrafo). `[settled — last confirmed 2026-12-12]`
+
+### 5. Nota del revisor
 
 > **⚠️ Nota del revisor**
 > - **Fuentes:** [LegalDataHunter ✓ / no conectado — citas de conocimiento del modelo, verificar]
-> - **Plazo INAI:** `[review: vence AAAA-MM-DD HH:MM — confirmar fecha/hora de descubrimiento]`
-> - **Notificación a titulares:** `[review: determinar si la vulneración afecta significativamente derechos]`
+> - **Ley aplicable:** [LFPDPPP Art. 19 / LGPDPPSO Arts. 33-35]
+> - **Cronología:** descubrimiento [fecha/hora] · confirmación [fecha/hora] · aviso [fecha/hora] `[review: oportunidad del aviso]`
+> - **Afectación significativa:** `[review: determinación]`
 > - **Marcado para tu criterio:** [N elementos marcados `[review]` | ninguno]
-> - **Antes de notificar:** Confirmar fecha de descubrimiento, revisar medidas de contención, aprobar con [responsable según perfil]
+> - **Antes de enviar:** confirmar hechos, revisar contención, aprobar con [responsable según perfil]
 
-### 8. Borrador de aviso al INAI
+### 6. Borrador de aviso a titulares
 
-El aviso al INAI debe incluir como mínimo `[model knowledge — verify elementos requeridos por INAI]`:
+En lenguaje llano. Para sector público, el Art. 35 LGPDPPSO exige al menos los cinco primeros elementos; para sector privado son buena práctica alineada al propósito del Art. 19 (que el titular pueda defender sus derechos):
 
-1. **Datos del responsable:** razón social, RFC, domicilio fiscal, nombre y datos de contacto del responsable de privacidad o persona de contacto.
-2. **Descripción del incidente:** qué ocurrió, cómo, cuándo se detectó.
-3. **Datos personales afectados:** categorías de datos y, si es posible, número aproximado de titulares.
-4. **Posibles consecuencias:** qué riesgos puede generar la vulneración para los titulares.
-5. **Medidas adoptadas:** acciones de contención, investigación y corrección implementadas.
-6. **Acciones para notificar a titulares:** si se notificará a los titulares, por qué canal y en qué plazo.
-7. **Datos de contacto** para seguimiento.
+1. La naturaleza del incidente
+2. Los datos personales comprometidos
+3. Recomendaciones sobre las medidas que el titular puede adoptar para proteger sus intereses
+4. Las acciones correctivas realizadas de forma inmediata
+5. Los medios donde puede obtener más información
+6. Datos de contacto de la persona o departamento de datos personales (Art. 29 LFPDPPP)
 
-Producir el borrador marcando con `[review]` cualquier campo que dependa de información no disponible (ej., número exacto de titulares, causa raíz si aún se investiga).
+Marcar con `[review]` cualquier campo que dependa de información no disponible.
 
-### 9. Borrador de notificación a titulares (si aplica)
+### 7. Aviso a la autoridad (solo sector público, o si una norma sectorial lo exige)
 
-Si se determinó que la vulneración es significativa, producir borrador de comunicación a los titulares en lenguaje llano:
-- Qué ocurrió
-- Qué datos fueron afectados
-- Qué riesgos pueden enfrentar
-- Qué medidas adoptó el responsable
-- Qué pueden hacer los titulares para protegerse
-- Datos de contacto del responsable para preguntas
+Sector público: informar a la Secretaría o a la Autoridad garante "según corresponda" (Art. 34 LGPDPPSO). Contenido sugerido: datos del responsable, descripción del incidente, datos y titulares afectados, consecuencias posibles, medidas adoptadas, aviso a titulares y contacto. El formato oficial, si existe, debe confirmarse. `[verificar]`
 
-### 10. Árbol de decisión
+Sector privado: la LFPDPPP no obliga a notificar a la Secretaría. Valorar con el abogado si un aviso voluntario conviene. `[review]`
+
+### 8. Árbol de decisión
 
 > **¿Qué sigue? Elige una opción:**
-> 1. **Finalizar el aviso al INAI** — Revisaré el borrador y te daré la versión final. Recuerda: el plazo vence en `[review: AAAA-MM-DD HH:MM]`.
-> 2. **Redactar comunicación a titulares** — Si determinaste que la vulneración es significativa, produciré el borrador de notificación masiva.
-> 3. **Escalar internamente** — Redactaré una nota de escalamiento al [responsable según el perfil] con los hechos clave y las decisiones que se necesitan.
-> 4. **Evaluar obligaciones sectoriales adicionales** — Análisis de si algún regulador sectorial (CNBV, COFEPRIS, otro) tiene obligaciones de notificación específicas.
+> 1. **Finalizar el aviso a titulares** — Produciré la versión final para envío inmediato.
+> 2. **Aviso a la autoridad** — Sector público, o si hay una norma sectorial que lo exige: redactaré el aviso.
+> 3. **Escalar internamente** — Nota de escalamiento al [responsable según el perfil] con hechos clave y decisiones pendientes.
+> 4. **Obligaciones sectoriales y contractuales** — Análisis de avisos a reguladores sectoriales, clientes o encargados.
 > 5. **Algo diferente** — dime qué necesitas.
 
 ---

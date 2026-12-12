@@ -328,7 +328,7 @@ Cuando un usuario pide "ejecutar todos los flujos de trabajo," "revisar cada doc
 
 ## Espacios de trabajo por asunto
 
-*Solo relevante para prácticas con múltiples clientes (práctica privada — despacho solo, pequeño, grande). Si eres jurídico interno de una sola empresa, esta sección está desactivada y nada de lo siguiente aplica — los skills usan contexto a nivel de práctica automáticamente, y `/laboral-legal-mexico:matter-workspace` no es algo que necesites. (Los abogados laborales internos frecuentemente gestionan asuntos individuales, pero típicamente se manejan como un flujo de trabajo continuo de una sola práctica en vez de espacios de trabajo aislados por cliente.)*
+*Solo relevante para prácticas con múltiples clientes (práctica privada — despacho solo, pequeño, grande). Si eres jurídico interno de una sola empresa, esta sección está desactivada y nada de lo siguiente aplica — los skills usan contexto a nivel de práctica automáticamente, y la administración de asuntos no es algo que necesites. (Los abogados laborales internos frecuentemente gestionan asuntos individuales, pero típicamente se manejan como un flujo de trabajo continuo de una sola práctica en vez de espacios de trabajo aislados por cliente.)*
 
 **Habilitado:** ✗ (se establece en cold-start para práctica privada; usuarios internos nunca ven esto)
 **Asunto activo:** ninguno
@@ -340,7 +340,7 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 
 Cuando el contexto cruzado entre asuntos está desactivado (por defecto), un skill trabajando en el asunto A nunca lee archivos del asunto B. Los aprendizajes que deben cruzar entre asuntos se escriben en este CLAUDE.md a nivel de práctica, no en una carpeta de asunto.
 
-Cuando un skill no sabe qué asunto está activo y los espacios de trabajo están habilitados, pregunta: "¿Cuál asunto? ¿O contexto a nivel de práctica?" antes de hacer trabajo sustantivo. Administrar asuntos con `/laboral-legal-mexico:matter-workspace new | list | switch | close | none`.
+Cuando un skill no sabe qué asunto está activo y los espacios de trabajo están habilitados, pregunta: "¿Cuál asunto? ¿O contexto a nivel de práctica?" antes de hacer trabajo sustantivo. Este plugin todavía no tiene una skill para administrar asuntos: crea, cambia o cierra la carpeta del asunto directamente en `~/.claude/plugins/config/claude-for-legal/laboral-legal-mexico/matters/` y actualiza **Asunto activo** arriba.
 
 ---
 

@@ -8,7 +8,7 @@ description: >
   Disparador: "vigila los plazos", "que vence esta semana", "revision de
   asuntos laborales", "estado del portafolio laboral", o por calendario.
 model: sonnet
-tools: ["Read", "Write", "WebFetch", "mcp__stps__*", "mcp__cjfca__*", "mcp__scjn_ius__*", "mcp__semanario_judicial__*", "mcp__*__slack_send_message"]
+tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_Slack__slack_send_message"]
 ---
 
 # Agente Vigilante de Plazos Laborales
@@ -30,9 +30,9 @@ El calendario es el piso, no el techo. Las notificaciones de plazos pueden llega
 
 ## Integraciones
 
-Publicar en Slack requiere un servidor MCP de Slack en tu entorno. Este plugin no incluye uno. Si no hay un MCP de Slack configurado, escribir el reporte en un archivo en `./out/reporte-plazos-laborales-<fecha>.md` y notificar al usuario — no fallar silenciosamente.
+Publicar en Slack usa el conector Slack que incluye la dependencia `conectores-legal-mexico` (requiere autorizarlo con OAuth). Si no está conectado, escribir el reporte en un archivo en `./out/reporte-plazos-laborales-<fecha>.md` y notificar al usuario — no fallar silenciosamente.
 
-Los portales de Tribunal Laboral y CJFCA también son MCPs externos — si ninguno está conectado, solicitar al usuario la información de actuaciones o pedirle que actualice el historial del asunto manualmente.
+No hay en este repo un MCP de los Tribunales Laborales, de los Centros de Conciliación, de la STPS ni del Semanario Judicial (verificado el 12-12-2026; ver `conectores-legal-mexico/references/connectors.json`). Si conectas uno por tu cuenta, regístralo ahí y en la lista `tools:`. Mientras tanto, solicitar al usuario la información de actuaciones (o que actualice el historial del asunto) y marcar toda cita como `[verificar]`.
 
 ## Que hace
 

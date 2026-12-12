@@ -10,6 +10,8 @@ argument-hint: "[the question]"
 
 # /is-this-a-problem
 
+> The `privacy-legal` and `ai-governance-legal` plugins referenced below are not in this marketplace; install them from the official `anthropics/claude-for-legal` marketplace. For Mexican-law matters use `/privacidad-legal-mexico:eipd` and `/ia-governanza-legal-mexico:use-case-triage`, `impact-assessment` and `vendor-contract-review`.
+
 1. Load `~/.claude/plugins/config/claude-for-legal/product-legal/CLAUDE.md` → Risk calibration.
 2. Apply the triage workflow below.
 3. Pattern-match. Check for common traps.

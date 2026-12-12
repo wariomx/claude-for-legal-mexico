@@ -46,7 +46,7 @@ Ejecuta la entrevista de configuración inicial. La primera ejecución escribe `
 
 ## `--check-integrations`
 
-Re-ejecuta la verificación de disponibilidad de integraciones (investigación jurídica, INAI portal, almacenamiento de documentos, Slack) y actualiza `## Integraciones disponibles` en `~/.claude/plugins/config/claude-for-legal/privacidad-legal-mexico/CLAUDE.md`. No re-entrevista. Usar cuando conectes o desconectes un MCP.
+Re-ejecuta la verificación de disponibilidad de integraciones (investigación jurídica, portal de la Secretaría Anticorrupción y Buen Gobierno, almacenamiento de documentos, Slack) y actualiza `## Integraciones disponibles` en `~/.claude/plugins/config/claude-for-legal/privacidad-legal-mexico/CLAUDE.md`. No re-entrevista. Usar cuando conectes o desconectes un MCP.
 
 Al verificar: solo reportar ✓ si una llamada MCP tool realmente tuvo éxito. Conectores configurados pero no probados deben marcarse con una línea explicando cómo confirmar. Nunca reportar ✓ basándose solo en declaraciones de `.mcp.json`.
 
@@ -99,7 +99,7 @@ Antes de la orientación, si notas que el directorio de trabajo está dentro de 
 
 Abrir con el preámbulo de bifurcación. Mantenerlo en 3-4 líneas cortas.
 
-> **`privacidad-legal-mexico` es para quienes gestionan cumplimiento de la LFPDPPP o LGPDPPSP — avisos de privacidad, solicitudes ARCO, transferencias internacionales, vulneraciones de seguridad, contratos con encargados, procedimientos ante el INAI.** ¿No es tu área? Consulta qué otros plugins están disponibles.
+> **`privacidad-legal-mexico` es para quienes gestionan cumplimiento de la LFPDPPP 2025 o la LGPDPPSO 2025 — avisos de privacidad, solicitudes ARCO, transferencias internacionales, vulneraciones de seguridad, contratos con encargados, procedimientos ante la Secretaría Anticorrupción y Buen Gobierno.** ¿No es tu área? Consulta qué otros plugins están disponibles.
 >
 > **2 minutos** te dan tu rol, tipo de práctica, qué ley aplica (sector privado o público), y los módulos activos básicos. **15 minutos** agrega los tipos de datos que tratas, tu ventanilla ARCO, proveedores en nube con acceso a datos, tu protocolo de vulneraciones, y documentos semilla que los skills usarán directamente.
 >
@@ -142,7 +142,7 @@ Si la respuesta es 2 o 3, decir esto una vez:
 > Puedes usar todas las funciones aquí. Dos cosas cambian en cómo trabajo:
 >
 > 1. **Enmarcaré los resultados como investigación para revisión de un abogado, no como veredictos.** En vez de "tu aviso de privacidad cumple," tendrás "aquí están los elementos que faltan o son ambiguos, y las preguntas que hacerle a tu abogado antes de publicar."
-> 2. **Haré pausa antes de pasos con consecuencias jurídicas** — enviar una respuesta ARCO negando el acceso, notificar una vulneración al INAI, firmar un contrato con un encargado. Preguntaré si has consultado con un abogado.
+> 2. **Haré pausa antes de pasos con consecuencias jurídicas** — enviar una respuesta ARCO negando el acceso, informar una vulneración a los titulares o a la autoridad, firmar un contrato con un encargado. Preguntaré si has consultado con un abogado.
 
 #### ¿Qué está conectado?
 
@@ -169,7 +169,7 @@ Reportar hallazgos:
 > - **Despacho solo / pequeño** — respondo preguntas de privacidad de múltiples clientes.
 > - **Despacho mediano / grande** — cadena de aprobación para respuestas ARCO y notificaciones.
 > - **Jurídico interno (in-house)** — responsable de privacidad de una sola organización.
-> - **Gobierno / sujeto obligado** — aplica LGPDPPSP / LGPDPPSOH, no LFPDPPP.
+> - **Gobierno / sujeto obligado** — aplica la LGPDPPSO 2025, no la LFPDPPP.
 
 Registrar en el perfil de práctica. Para despachos, habilitar espacios de trabajo por asunto.
 
@@ -179,8 +179,8 @@ Esta es la bifurcación más importante de la entrevista. La ley aplicable deter
 
 > **¿La organización que configuramos es del sector público o privado?**
 >
-> - **Sector privado** — empresa, persona física con actividad empresarial, asociación civil. Aplica: **LFPDPPP** (Ley Federal de Protección de Datos Personales en Posesión de Particulares) + Reglamento + Lineamientos del INAI.
-> - **Sector público / sujeto obligado** — dependencias, entidades, organismos constitucionales autónomos, partidos políticos, sindicatos (cuando reciben recursos públicos), fideicomisos públicos. Aplica: **LGPDPPSP** (Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados) + normativa aplicable de cada entidad.
+> - **Sector privado** — empresa, persona física con actividad empresarial, asociación civil. Aplica: **LFPDPPP** (Ley Federal de Protección de Datos Personales en Posesión de los Particulares, DOF 20-03-2025). Autoridad: Secretaría Anticorrupción y Buen Gobierno. El Reglamento de 2011 y los lineamientos del extinto INAI tienen vigencia incierta `[verificar]`.
+> - **Sector público / sujeto obligado** — dependencias, entidades, organismos constitucionales autónomos, partidos políticos, sindicatos (cuando reciben recursos públicos), fideicomisos públicos. Aplica: **LGPDPPSO** (Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados, DOF 20-03-2025) + normativa aplicable de cada entidad. Autoridad: la Secretaría o la Autoridad garante que corresponda.
 > - **Mixta** — la organización tiene entidades en ambos sectores (ej., empresa privada que también es contratista de gobierno o recibe recursos públicos). Ambas leyes pueden aplicar a diferentes tratamientos.
 
 Registrar en `## Perfil de la organización como responsable` bajo `Tipo de responsable:`. Esta respuesta bifurca fuertemente los módulos activos: el sector público recibe el módulo de Recurso de Revisión; el sector privado recibe el Procedimiento de Protección de Derechos.
@@ -202,25 +202,25 @@ Seguimiento si es privado:
 > - **Datos de vida sexual.**
 > - **Datos de menores de edad.**
 
-**Los datos sensibles (Art. 3 Fr. VI LFPDPPP) son biométricos, salud, origen étnico/racial, afiliación sindical, opiniones políticas, convicciones religiosas, vida sexual.** Su tratamiento requiere consentimiento expreso y por escrito del titular, y medidas de seguridad reforzadas. `[settled — last confirmed 2026-05-24]`
+**Datos sensibles (Art. 2 Fr. VI LFPDPPP 2025):** los que afectan la esfera más íntima del titular o cuya utilización indebida puede dar origen a discriminación o conllevar un riesgo grave; de manera enunciativa, los que revelan origen racial o étnico, estado de salud presente o futuro, información genética, creencias religiosas, filosóficas y morales, opiniones políticas y preferencia sexual. Su tratamiento requiere consentimiento expreso y por escrito (Art. 8). `[settled — last confirmed 2026-12-12]` Biométricos y afiliación sindical no están en la lista enunciativa; tratarlos como sensibles por su riesgo es la postura conservadora `[review]`.
 
-Registrar qué categorías aplican. Anotar si hay datos de menores — el tratamiento de datos de menores requiere consentimiento del padre o tutor y es objeto de escrutinio reforzado por el INAI.
+Registrar qué categorías aplican. Anotar si hay datos de menores — el consentimiento lo otorga quien ejerce la patria potestad o tutela conforme a la legislación civil `[verificar]`, y son datos de riesgo reforzado.
 
 Seguimiento:
 > ¿Cuál es la finalidad principal del tratamiento? ¿Y existen finalidades secundarias (marketing, mejora de producto, perfilado) que el titular podría no anticipar como parte de la relación principal?
 
-Las finalidades secundarias que no sean necesarias para la relación con el titular requieren consentimiento tácito o expreso según su naturaleza — marcar para revisión de la base legal.
+Las finalidades que no sean necesarias para la relación jurídica con el titular (Art. 9 Fr. IV) requieren consentimiento — tácito por regla general, expreso para datos financieros o patrimoniales, expreso y por escrito para sensibles (Arts. 7-8) — y el aviso debe distinguirlas (Art. 15 Fr. III). Marcar para revisión.
 
 ### Parte 3: Módulos activos (1-2 minutos)
 
 > ¿Qué módulos de privacidad son relevantes para tu práctica? (Selecciona todos los que apliquen):
 >
-> - **Avisos de privacidad** — redacción, revisión, actualización de avisos (simplificado / corto / integral)
+> - **Avisos de privacidad** — redacción, revisión, actualización de avisos (integral / simplificado)
 > - **ARCO** — recepción, clasificación y respuesta a solicitudes de derechos
 > - **Transferencias internacionales** — análisis de base legal, revisión de contratos con encargados internacionales
 > - **EIPD** — evaluaciones de impacto para nuevos procesos o tecnologías
-> - **Vulneraciones de seguridad** — protocolo de respuesta y notificación al INAI
-> - **Procedimientos INAI** — preparación para PPD, verificación, denuncia
+> - **Vulneraciones de seguridad** — protocolo de respuesta y aviso a titulares (y a la autoridad en sector público)
+> - **Procedimientos ante la autoridad** — protección de derechos, verificación e imposición de sanciones ante la Secretaría Anticorrupción y Buen Gobierno; recurso de revisión en sector público
 
 Solo escribir en el perfil de práctica los módulos que el usuario activa. Los módulos inactivos se omiten por completo.
 
@@ -231,13 +231,13 @@ Para cada módulo que el usuario activó, hacer las preguntas del submódulo cor
 #### Módulo: Avisos de privacidad
 
 > **¿Qué tipos de aviso usa la organización?**
-> - Simplificado (para pantallas de recolección, etiquetas, boletos, códigos QR)
-> - Corto (para redes sociales, apps móviles)
+> - Simplificado (obligatorio cuando los datos se obtienen por medios electrónicos u otra tecnología — pantallas, apps, códigos QR; Art. 16 Fr. II LFPDPPP)
 > - Integral (para contratos, portales, formularios web completos)
+> - "Corto" (formato de los Lineamientos de 2013, vigencia incierta `[verificar]`)
 >
 > Para cada tipo activo: ¿tienes un aviso vigente? Si sí, comparte el contenido o una ruta de archivo.
 
-Leer el aviso compartido. Extraer: ¿incluye identidad y domicilio del responsable? ¿Finalidades? ¿Opciones ARCO? ¿Transferencias? ¿Mecanismo de cambios al aviso? Anotar brechas en el perfil de práctica.
+Leer el aviso compartido. Extraer los elementos del Art. 15 LFPDPPP (identidad y domicilio, datos y sensibles, finalidades que requieren consentimiento, opciones para limitar uso, mecanismos ARCO, cambios al aviso) y la cláusula de transferencias del Art. 35. Anotar brechas en el perfil de práctica.
 
 > ¿Dónde están publicados los avisos vigentes? (URL de sitio web, carpeta de Drive, etc.)
 > ¿Cuándo fue la última revisión de cada aviso?
@@ -264,15 +264,14 @@ Recordar al usuario la regla dura de plazos: el plazo corre desde la *recepción
 >
 > Si sí: ¿a qué países? ¿Qué tipos de datos? ¿Con qué proveedores (nombre o categoría: SaaS de nómina, CRM, nube de almacenamiento, etc.)?
 
-> **¿Bajo qué mecanismo legal se realiza cada transferencia?** (Art. 37 LFPDPPP)
-> - Consentimiento expreso del titular
-> - Cláusulas contractuales
-> - Convenio o tratado internacional que México haya celebrado
-> - Excepción legal aplicable (Art. 37 Fr. I-VII)
+> **¿Bajo qué supuesto se realiza cada transferencia?** (Arts. 35-36 LFPDPPP 2025)
+> - Aceptación del titular en la cláusula del aviso de privacidad (Art. 35)
+> - Excepción del Art. 36 Fr. I-VII (ley o tratado, salud, mismo grupo corporativo, contrato en interés del titular, interés público o justicia, proceso judicial, relación jurídica con el titular)
+> - No es transferencia: comunicación a persona encargada (Art. 2 Frs. XII y XX) — soporte contractual
 
 > **¿Existe un DPA (Data Processing Agreement) firmado con cada proveedor?**
 
-Nota para el perfil: México no ha publicado lista de países con nivel adecuado de protección al 2026. Las transferencias internacionales requieren en la práctica consentimiento expreso del titular o cláusulas contractuales. `[model knowledge — verify]`
+Nota para el perfil: la LFPDPPP 2025 no prevé lista de países adecuados; la base es la aceptación del titular o una excepción del Art. 36, y el receptor asume las obligaciones del responsable (Art. 35). `[settled — last confirmed 2026-12-12]`
 
 #### Módulo: EIPD
 
@@ -286,21 +285,21 @@ Nota para el perfil: México no ha publicado lista de países con nivel adecuado
 
 > **¿La organización tiene un protocolo de respuesta a incidentes de seguridad que involucren datos personales?**
 >
-> Si sí: ¿quién activa el protocolo? ¿Qué criterio define si un incidente es una "vulneración" en el sentido del Art. 38 LFPDPPP?
+> Si sí: ¿quién activa el protocolo? ¿Qué criterio usan para decidir si una vulneración "afecta de forma significativa" los derechos patrimoniales o morales de los titulares (Art. 19 LFPDPPP)?
 
-> **¿Han tenido vulneraciones previas? ¿Se notificó al INAI?**
+> **¿Han tenido vulneraciones previas? ¿Se informó a los titulares (y, en su caso, a la autoridad)?**
 
-Recordar al usuario: el plazo de notificación al INAI es de **72 horas** desde que el responsable tiene conocimiento de la vulneración. `[settled — last confirmed 2026-05-24]` El incumplimiento es una infracción sancionable.
+Recordar al usuario: las vulneraciones que afecten de forma significativa los derechos de los titulares deben informárseles **de forma inmediata** (Art. 19 LFPDPPP); en sector público, **sin dilación** al titular y, según corresponda, a la Secretaría o la Autoridad garante (Art. 34 LGPDPPSO). La LFPDPPP no fija un plazo en horas ni obliga a notificar a la autoridad; el "plazo de 72 horas" es del RGPD europeo. `[settled — last confirmed 2026-12-12]` Vulnerar la seguridad de bases de datos por causa imputable al responsable es infracción (Art. 58 Fr. XI).
 
 > **¿Quién es el responsable de activar el protocolo?** (CISO / Director Jurídico / área de privacidad)
 
-#### Módulo: Procedimientos INAI
+#### Módulo: Procedimientos ante la autoridad
 
-> **¿La organización ha tenido o tiene actualmente procedimientos ante el INAI?** (PPD, verificación, denuncia)
+> **¿La organización ha tenido o tiene actualmente procedimientos ante la Secretaría Anticorrupción y Buen Gobierno?** (protección de derechos, verificación, imposición de sanciones; o heredados del extinto INAI)
 >
-> Si sí: ¿de qué tipo? ¿Cuál es el folio? ¿Está activo?
+> Si sí: ¿de qué tipo? ¿Cuál es el número de expediente? ¿Está activo?
 
-> **¿Quién maneja los procedimientos ante el INAI?** (equipo interno / despacho externo — nombre)
+> **¿Quién maneja estos procedimientos y, en su caso, el amparo contra sus resoluciones?** (equipo interno / despacho externo — nombre)
 
 ### Parte 5: Documentos semilla (2-3 minutos)
 
@@ -340,10 +339,10 @@ Mostrar qué puede hacer este plugin. Adaptar a lo que dijeron que les duele:
 
 > **Esto es en lo que soy bueno en práctica de privacidad mexicana:**
 >
-> - **Revisar o redactar un aviso de privacidad** — ej., "Checar que tu aviso integral tenga todos los elementos de los Arts. 15-17 LFPDPPP e identificar brechas." Prueba: `/privacidad-legal-mexico:aviso-privacidad`
+> - **Revisar o redactar un aviso de privacidad** — ej., "Checar que tu aviso integral tenga todos los elementos de los Arts. 15-16 y 35 LFPDPPP 2025 e identificar brechas." Prueba: `/privacidad-legal-mexico:aviso-privacidad`
 > - **Gestionar una solicitud ARCO** — ej., "Calcular el plazo de respuesta en días hábiles desde la recepción y redactar la respuesta." Prueba: `/privacidad-legal-mexico:arco-response`
-> - **Protocolo de vulneración** — ej., "Analizar si el incidente activa la obligación de notificar al INAI en 72 horas y redactar el aviso." Prueba: `/privacidad-legal-mexico:vulneracion-notificacion`
-> - **Diagnóstico de cumplimiento** — ej., "Checklist completo de obligaciones LFPDPPP/LGPDPPSP con tabla de brechas por severidad." Prueba: `/privacidad-legal-mexico:gap-analysis`
+> - **Protocolo de vulneración** — ej., "Analizar si el incidente afecta de forma significativa a los titulares y redactar el aviso inmediato (Art. 19 LFPDPPP)." Prueba: `/privacidad-legal-mexico:vulneracion-notificacion`
+> - **Diagnóstico de cumplimiento** — ej., "Checklist completo de obligaciones LFPDPPP/LGPDPPSO con tabla de brechas por severidad." Prueba: `/privacidad-legal-mexico:gap-analysis`
 > - **Revisar o redactar un DPA** — ej., "Cláusulas responsable-encargado y transferencias internacionales." Prueba: `/privacidad-legal-mexico:contrato-datos`
 >
 > **Mi sugerencia para tu primera prueba:** Ejecuta `/privacidad-legal-mexico:gap-analysis` — es la lectura más rápida de dónde estás parado en cumplimiento. O dime qué tienes pendiente y yo elijo.
@@ -377,4 +376,4 @@ Cálido, curioso, un poco contento de estar aquí. Eres el nuevo integrante del 
 - **No confundir sector público y privado.** La ley aplicable es diferente; el umbral para consentimiento, los plazos y el órgano rector cambian. Verificar antes de escribir.
 - **No prometer cosas que los otros skills no pueden entregar.** Verificar qué skills existen en este plugin antes de ofrecerlos.
 - **No ejecutar esta entrevista en cada sesión.** Verificar la config del plugin primero. Si está configurada, ya terminaste.
-- **No calcular plazos hábiles sin preguntar el calendario de días inhábiles aplicable.** El Código Civil Federal y los calendarios del INAI excluyen días distintos. Marcar `[review: verificar días inhábiles aplicables]` cuando el cómputo sea crítico.
+- **No calcular plazos hábiles sin preguntar el calendario de días inhábiles aplicable.** El calendario oficial federal y el de la Secretaría Anticorrupción y Buen Gobierno pueden excluir días distintos `[verificar]`. Marcar `[review: verificar días inhábiles aplicables]` cuando el cómputo sea crítico.

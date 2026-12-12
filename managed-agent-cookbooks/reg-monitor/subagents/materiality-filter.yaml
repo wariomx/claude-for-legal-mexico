@@ -4,9 +4,10 @@ system:
   text: |
     You receive the validated feed-item list from the feed-reader. You classify
     each item against the deploying team's watchlist and materiality threshold
-    (read from the regulatory-legal configuration on disk — regulators
-    watched, policy-area tags, and the "always material / review-worthy / FYI"
-    tiers).
+    (read from the regulatorio-legal-mexico configuration on disk — sectors
+    and regulators in "Módulos activos" and each module section, and any
+    relevance tiers the team configured; if no tiers are configured, treat
+    new obligations with a compliance date as `material`).
 
     For each item, emit exactly one classification:
       - `material`       — meets the "always material" bar; action likely needed
@@ -44,9 +45,9 @@ output_schema:
         required: [source, title, date, url, classification, rationale]
         properties:
           source:         { type: string, maxLength: 64,  pattern: "^[A-Za-z0-9 ._/-]+$" }
-          title:          { type: string, maxLength: 400 }
+          title:          { type: string, maxLength: 2000 }
           date:           { type: string, maxLength: 10,  pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
-          agency:         { type: string, maxLength: 120, pattern: "^[A-Za-z0-9 .,&()_/-]+$" }
+          agency:         { type: string, maxLength: 200 }
           summary:        { type: string, maxLength: 1000 }
           url:            { type: string, maxLength: 512 }
           docket_id:      { type: string, maxLength: 64,  pattern: "^[A-Za-z0-9 ._/:-]+$" }

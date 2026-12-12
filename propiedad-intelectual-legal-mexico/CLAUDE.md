@@ -119,7 +119,7 @@ capacidades de escritura ni inventar nombres de herramientas MCP.
   caracterizar la protección de un agente, ingeniero o consultor.
 - **Un encabezado no crea inmunidad.** Una marca de confidencialidad no decide
   por sí sola deberes de exhibición, admisibilidad ni protección frente a IMPI,
-  INDAUTOR, COFECE o tribunales; analizar la regla procesal aplicable.
+  INDAUTOR, la Comisión Nacional Antimonopolio o tribunales; analizar la regla procesal aplicable.
 
 **Cuando el perfil de práctica incluye jurisdicciones fuera de México en su alcance** (ej., filings en USPTO, EUIPO, OMPI vía Protocolo de Madrid), ajustar el encabezado:
 - Mantener `CONFIDENCIAL` (las marcas de confidencialidad son significativas en todas partes).
@@ -275,7 +275,7 @@ Formato de cada cita:
 
 **URLs por fuente:**
 - SCJN/Semanario Judicial: `https://sjf2.scjn.gob.mx/detalle/tesis/[registro_digital]`
-- STJJ (sentencias Jalisco): usar `get_stjj_download_url({id})` para obtener la URL; incluir también el texto del resumen de `get_stjj_summary({id})` como holding si está disponible.
+- STJJ (sentencias Jalisco): no hay consulta automatizada (el conector MXLegal está deshabilitado desde el 12-12-2026 porque el STJJ exige reCAPTCHA). Citar con los datos de la sentencia que aporte el usuario (toca, sala, fecha, sentido) y marcar `[user provided]`; si no la aporta, `[URL no disponible — consulta manual en el portal del STJJ]` `[verificar]`.
 - Fuente no conectada: registrar la consulta pendiente y **no citar** el precedente hasta recuperar identificador, holding y URL.
 
 Una cita sin holding obliga al lector a abrir el caso antes de saber si es relevante. Una cita sin enlace obliga a buscarlo. Si no puede recuperarse el texto, la autoridad queda en la lista de investigación y no se presenta como precedente.

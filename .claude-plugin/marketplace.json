@@ -16,28 +16,10 @@
       }
     },
     {
-      "name": "privacy-legal",
-      "displayName": "Privacy Legal",
-      "source": "./privacy-legal",
-      "description": "Triages processing activities, generates PIAs, reviews DPAs as controller or processor, drafts DSAR responses within statutory timelines, and monitors policy drift against practice.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "product-legal",
       "displayName": "Product Legal",
       "source": "./product-legal",
       "description": "Reviews product launches against your risk calibration, answers 'is this a problem?' questions in minutes, checks marketing copy for claims that need substantiation, and flags upcoming launches that need legal eyes before anyone asks.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
-      "name": "corporate-legal",
-      "displayName": "Corporate Legal",
-      "source": "./corporate-legal",
-      "description": "Runs M&A diligence at scale with cited tabular review, builds disclosure schedules and closing checklists, drafts board consents and minutes in house format, and tracks entity compliance deadlines across jurisdictions.",
       "author": {
         "name": "Anthropic"
       }
@@ -70,15 +52,6 @@
       }
     },
     {
-      "name": "employment-legal",
-      "displayName": "Employment Legal",
-      "source": "./employment-legal",
-      "description": "Reviews hires and terminations for jurisdiction-specific risk flags, classifies workers against the controlling state test, tracks leave deadlines before they're missed, runs internal investigations, and drafts policies with state supplements where the law differs.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "laboral-legal-mexico",
       "displayName": "Laboral Legal México",
       "source": "./laboral-legal-mexico",
@@ -88,19 +61,10 @@
       }
     },
     {
-      "name": "regulatory-legal",
-      "displayName": "Regulatory Legal",
-      "source": "./regulatory-legal",
-      "description": "Watches regulatory feeds, diffs new rules against your policy library, tracks comment deadlines and open gaps, and writes the digest your team reads Monday morning.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "regulatorio-legal-mexico",
       "displayName": "Regulatorio Legal México",
       "source": "./regulatorio-legal-mexico",
-      "description": "Monitorea el entorno regulatorio federal mexicano — COFECE, CNBV, COFEPRIS, IFT, CRE y CONAMER — extrae cambios del DOF relevantes para tu sector, triaja nuevas reglas contra la política interna, redacta comentarios a consultas públicas y respuestas a requerimientos de reguladores, y da seguimiento a brechas de cumplimiento y plazos de respuesta. Incluye agente monitor-dof para vigilancia semanal del DOF.",
+      "description": "Monitorea el entorno regulatorio federal mexicano — Comisión Nacional Antimonopolio, CNBV, COFEPRIS, Comisión Reguladora de Telecomunicaciones, regulador energético y CONAMER — extrae cambios del DOF relevantes para tu sector, triaja nuevas reglas contra la política interna, redacta comentarios a consultas públicas y respuestas a requerimientos de reguladores, y da seguimiento a brechas de cumplimiento y plazos de respuesta. Incluye agente monitor-dof para vigilancia semanal del DOF.",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }
@@ -109,7 +73,7 @@
       "name": "fiscal-legal-mexico",
       "displayName": "Fiscal Legal México",
       "source": "./fiscal-legal-mexico",
-      "description": "Práctica fiscal mexicana — revisión de CFDI 4.0, análisis de discrepancias y requerimientos SAT, preparación para auditorías (visita domiciliaria, revisión de gabinete, revisión electrónica), litigación contencioso-administrativa ante el TFJA (demanda de nulidad y amparo fiscal), gestión de procedimientos PRODECON (acuerdo conclusivo, queja), y análisis de opciones de planeación fiscal lícita con atención a tratados de doble imposición vigentes.",
+      "description": "Asistencia fiscal mexicana — revisión de CFDI 4.0, análisis de discrepancias y requerimientos SAT, preparación para auditorías de gabinete y visitas domiciliarias, litigación contencioso-administrativa ante el TFJA (demanda de nulidad y amparo fiscal), gestión de procedimientos PRODECON, y análisis de opciones de planeación fiscal lícita con atención a tratados vigentes.",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }
@@ -124,30 +88,12 @@
       }
     },
     {
-      "name": "ai-governance-legal",
-      "displayName": "AI Governance Legal",
-      "source": "./ai-governance-legal",
-      "description": "Triages proposed AI use cases against your registry, runs impact assessments across the regimes in scope, reviews vendor AI terms for training-on-data and liability gaps, and keeps your AI policy current with practice.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "ia-governanza-legal-mexico",
       "displayName": "IA y Gobernanza Legal México",
       "source": "./ia-governanza-legal-mexico",
       "description": "Gobernanza legal de inteligencia artificial para organizaciones en México — triaje de casos de uso IA contra registro interno de riesgos, evaluaciones de impacto por capa (datos, modelo, output, deployment), revisión de contratos con proveedores IA con atención a training-on-data y propiedad de outputs, análisis de exposición al EU AI Act para operaciones con nexo europeo, y redacción de política interna de uso responsable de IA.",
       "author": {
         "name": "Softlaw S.A. de C.V."
-      }
-    },
-    {
-      "name": "litigation-legal",
-      "displayName": "Litigation Legal",
-      "source": "./litigation-legal",
-      "description": "Manages the litigation portfolio — matters, deadlines, holds, demands, outside counsel — and does the work: claim charts (patent and civil), chronologies, depo prep, privilege logs, brief drafting. Adapts to how you work litigation: in-house, firm, or solo.",
-      "author": {
-        "name": "Anthropic"
       }
     },
     {
@@ -187,19 +133,10 @@
       }
     },
     {
-      "name": "ip-legal",
-      "displayName": "IP Legal",
-      "source": "./ip-legal",
-      "description": "Runs first-pass trademark clearance and freedom-to-operate triage, screens invention disclosures for initial patentability, drafts and triages cease-and-desist letters and DMCA takedowns (send and respond), checks open source compliance, reviews IP clauses, and tracks registrations and renewal deadlines.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "propiedad-intelectual-legal-mexico",
       "displayName": "Propiedad Intelectual Legal México",
       "source": "./propiedad-intelectual-legal-mexico",
-      "description": "Gestiona el portafolio de propiedad intelectual ante IMPI e INDAUTOR, ejecuta triaje de libertad de operación y evaluación de invenciones, búsqueda de disponibilidad de marca, revisión de cláusulas de PI con atención a derechos morales inalienables (LFDA Art. 19), redacción de cartas de requerimiento y notificaciones de infracción, revisión de cumplimiento de código abierto, gestión de reservas de derechos, y seguimiento de plazos de renovación.",
+      "description": "Gestiona propiedad intelectual ante IMPI e INDAUTOR con aislamiento por asunto, procedencia jurídica verificable, comprobación de capacidades MCP y vigilancia determinística de renovaciones; incluye FTO, invenciones, marcas, cláusulas, enforcement, OSS y reservas de derechos.",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }
@@ -208,7 +145,7 @@
       "name": "privacidad-legal-mexico",
       "displayName": "Privacidad Legal México",
       "source": "./privacidad-legal-mexico",
-      "description": "Gestiona cumplimiento de protección de datos personales bajo la LGPDPPSP y LFPDPPP ante el INAI — redacción y revisión de avisos de privacidad, gestión de solicitudes ARCO con cómputo de plazos hábiles, transferencias internacionales, evaluaciones de impacto (EIPD), notificación de vulneraciones de seguridad en 72 horas, revisión de contratos de encargados, y preparación de procedimientos ante el INAI.",
+      "description": "Gestiona el cumplimiento de protección de datos personales bajo la LFPDPPP y la LGPDPPSO de 2025 ante la Secretaría Anticorrupción y Buen Gobierno — redacción y revisión de avisos de privacidad, gestión de solicitudes ARCO con cómputo de plazos hábiles, transferencias, evaluaciones de impacto (EIPD), aviso inmediato a titulares ante vulneraciones de seguridad, revisión de contratos con encargados, y preparación de procedimientos de protección de derechos, verificación y sanciones.",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }

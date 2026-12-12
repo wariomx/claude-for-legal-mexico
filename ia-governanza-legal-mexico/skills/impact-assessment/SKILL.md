@@ -13,7 +13,7 @@ argument-hint: "[--sistema <nombre>]"
 
 Producir una evaluación de impacto estructurada de un sistema de IA en producción o en evaluación previa al despliegue. La evaluación cubre cuatro capas: datos, modelo, output, y deployment. El resultado es un reporte con hallazgos clasificados por severidad y un plan de mitigación para los ítems de riesgo alto y medio.
 
-Esta evaluación puede satisfacer en parte las obligaciones de EIPD-IA bajo el EU AI Act (Art. 9 para alto riesgo) y las obligaciones de evaluación de impacto bajo LGPDPPSP cuando el sistema procesa datos personales con decisiones automatizadas. No reemplaza el análisis legal completo que un abogado debe realizar.
+Esta evaluación puede satisfacer en parte las obligaciones de EIPD-IA bajo el EU AI Act (Art. 9 para alto riesgo) y, en el sector público, la evaluación de impacto en la protección de datos prevista en la LGPDPPSO `[verificar artículo en la ley de 2025]`. Para particulares, la LFPDPPP no la impone expresamente; sirve como documentación del principio de responsabilidad (Art. 13 LFPDPPP). No reemplaza el análisis legal completo que un abogado debe realizar.
 
 ## Instrucciones
 
@@ -53,9 +53,9 @@ Preguntas clave:
 - ¿Qué datos procesa el sistema en producción?
 - ¿Incluye datos personales? ¿Datos sensibles (biométricos, salud, financieros, opinión política, origen racial, orientación sexual)?
 - ¿Los afectados saben que sus datos son procesados por un sistema de IA?
-- ¿Existe base legal para el procesamiento bajo LGPDPPSP (consentimiento, contrato, interés legítimo)?
+- ¿Existe consentimiento del titular o una excepción del Art. 9 LFPDPPP (por ejemplo, cumplimiento de obligaciones de una relación jurídica)? La LFPDPPP no reconoce el "interés legítimo" como base autónoma.
 - ¿El proveedor usa esos datos para entrenar sus modelos? (Training-on-data — verificar el contrato)
-- ¿Dónde se almacenan los datos? ¿Hay transferencias internacionales (ej., a servidores en EE.UU.)? ¿Se cumple el régimen de transferencias de LGPDPPSP?
+- ¿Dónde se almacenan los datos? ¿Hay transferencias internacionales (ej., a servidores en EE.UU.)? ¿Se cumple el régimen de transferencias de la LFPDPPP (Arts. 35-37)?
 
 **Calidad y gobierno de datos:**
 - ¿Hay un proceso para mantener los datos actualizados y precisos?
@@ -69,7 +69,7 @@ Preguntas clave:
 
 **Explicabilidad:**
 - ¿El modelo es una "caja negra" o puede explicar sus decisiones?
-- Si toma decisiones sobre personas: ¿puede explicar por qué tomó una decisión específica? ¿Es posible cumplir con el derecho de explicación bajo LGPDPPSP Art. 22?
+- Si toma decisiones sobre personas: ¿puede explicar por qué tomó una decisión específica? ¿Es posible atender el derecho de oposición al tratamiento automatizado con efectos significativos (Art. 26, frac. II LFPDPPP)?
 - ¿El proveedor proporciona documentación técnica del modelo (arquitectura, datos de entrenamiento, métricas de desempeño)?
 
 **Validación y auditoría:**

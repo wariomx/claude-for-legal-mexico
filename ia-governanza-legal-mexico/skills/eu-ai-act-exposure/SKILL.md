@@ -152,7 +152,7 @@ Producir la hoja de ruta con el encabezado de confidencialidad del perfil de pr�
 ---
 
 **Sistemas sin nexo europeo verificado:**
-[Lista de sistemas que aplican solo al marco mexicano, con nota sobre qué obligaciones aplican bajo LGPDPPSP, CCF, etc.]
+[Lista de sistemas que aplican solo al marco mexicano, con nota sobre qué obligaciones aplican bajo la LFPDPPP, CCF, etc.]
 
 ---
 

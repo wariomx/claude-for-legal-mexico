@@ -123,8 +123,8 @@ Estas categorías aplican a todo tipo de contrato. Las secciones específicas po
 
 ### 9. Datos personales
 
-- **¿El contrato involucra tratamiento de datos personales?** Si el contratista accederá a datos personales del contratante (empleados, clientes, usuarios), el contratante es el responsable y el contratista es el encargado bajo LGPDPPSP Arts. 36-37.
-- **Cláusula de encargado.** Verificar que el contrato incluye: (a) instrucciones de tratamiento (propósito, categorías de datos, medidas de seguridad), (b) prohibición de uso para fines propios del encargado, (c) obligación de devolver o destruir al término, (d) prohibición de subcontratar sin autorización, (e) auditoría. Sin esta cláusula, el responsable incumple LGPDPPSP y es responsable ante INAI.
+- **¿El contrato involucra tratamiento de datos personales?** Si el contratista accederá a datos personales del contratante (empleados, clientes, usuarios), el contratante es el responsable y el contratista es la persona encargada (Art. 2, frac. XII LFPDPPP, ley de 2025); la comunicación de datos al encargado no es una transferencia (Art. 35 LFPDPPP). Las obligaciones contractuales del encargado se desarrollaban en el Reglamento de 2011 `[verificar vigencia del Reglamento frente a la LFPDPPP de 2025]`.
+- **Cláusula de encargado.** Verificar que el contrato incluye: (a) instrucciones de tratamiento (propósito, categorías de datos, medidas de seguridad), (b) prohibición de uso para fines propios del encargado, (c) obligación de devolver o destruir al término, (d) prohibición de subcontratar sin autorización, (e) auditoría. Sin esta cláusula, el responsable incumple la LFPDPPP (ley de 2025, DOF 20-03-2025) y queda expuesto a los procedimientos de verificación y sanción de la Secretaría Anticorrupción y Buen Gobierno, que asumió las funciones del INAI.
 - **Transferencia internacional.** Si los servidores del contratista están fuera de México, hay una transferencia internacional de datos. Verificar el mecanismo de legitimación (cláusulas contractuales estándar, consentimiento del titular, o excepción aplicable). `[review]`
 
 ### 10. Fuerza mayor

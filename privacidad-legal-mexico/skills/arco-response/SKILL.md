@@ -2,8 +2,8 @@
 description: >
   Gestión de solicitud de derechos ARCO (Acceso, Rectificación, Cancelación,
   Oposición) — recepción, clasificación, verificación de identidad, cómputo de
-  plazo hábil de respuesta (20 días hábiles desde recepción), y borrador de
-  respuesta. Marca con [review: plazo ARCO] la fecha límite calculada.
+  plazo de respuesta (20 días hábiles desde la recepción, Art. 31
+  LFPDPPP 2025), y borrador de respuesta. Marca con [review: plazo ARCO] la fecha límite calculada.
 argument-hint: "[--tipo acceso|rectificacion|cancelacion|oposicion]"
 ---
 
@@ -41,19 +41,19 @@ Preguntar (o extraer del documento compartido por el usuario):
 | ¿Solicitud completa? | Sí / No — ¿qué falta? |
 
 **REGLA DURA — Fecha de recepción:**
-El plazo de 20 días hábiles corre desde la **fecha de recepción de la solicitud**, no desde que fue leída, asignada o procesada. Si la solicitud llegó por correo electrónico el lunes a las 11 PM, el plazo corre desde ese momento, no desde el martes. Si llegó por cualquier canal, se registra con fecha y hora de llegada. Un sistema de acuse de recibo automático (respuesta automática de correo con fecha y hora) es la única defensa confiable contra disputas de plazos. `[settled — last confirmed 2026-05-24]`
+El plazo de 20 días hábiles corre desde la **fecha de recepción de la solicitud**, no desde que fue leída, asignada o procesada. Si la solicitud llegó por correo electrónico el lunes a las 11 PM, el plazo corre desde ese momento, no desde el martes. Si llegó por cualquier canal, se registra con fecha y hora de llegada. Un sistema de acuse de recibo automático (respuesta automática de correo con fecha y hora) es la única defensa confiable contra disputas de plazos. El plazo corre "desde la fecha en que se recibió la solicitud" (Art. 31 LFPDPPP). `[settled — last confirmed 2026-12-12]`
 
 ### 3. Clasificación del tipo de derecho
 
 Para cada tipo de derecho, el análisis previo a la respuesta es diferente:
 
-**Acceso (Art. 23 LFPDPPP):** El titular tiene derecho a conocer qué datos personales trata el responsable, para qué los trata, y cómo los obtuvo. La respuesta debe informar los datos en un formato inteligible. Si la cantidad de datos es grande, puede responderse en entregas.
+**Acceso (Art. 22 LFPDPPP):** El titular tiene derecho a acceder a sus datos personales en posesión del responsable y a conocer la información relacionada con las condiciones y generalidades del tratamiento. La obligación se cumple poniendo los datos a disposición del titular o expidiendo copias simples, documentos electrónicos u otro medio que determine el responsable en el aviso de privacidad (Art. 32). La entrega procede previa acreditación de la identidad del titular o representante (Art. 31). `[settled — last confirmed 2026-12-12]`
 
-**Rectificación (Art. 24 LFPDPPP):** El titular tiene derecho a que sus datos sean corregidos cuando son inexactos o incompletos. El responsable debe verificar los datos y corregirlos, notificando al titular. Si los datos fueron transferidos a terceros, se debe notificar la rectificación a dichos terceros. `[settled — last confirmed 2026-05-24]`
+**Rectificación (Arts. 23 y 30 LFPDPPP):** El titular tiene derecho a solicitar la rectificación de sus datos cuando sean inexactos, incompletos o no estén actualizados. En la solicitud debe indicar las modificaciones y aportar la documentación que las sustente (Art. 30). `[settled — last confirmed 2026-12-12]` Si los datos fueron transferidos, valorar avisar a los terceros receptores. `[verificar — la regla de comunicar la rectificación a terceros venía del régimen anterior]`
 
-**Cancelación (Art. 25 LFPDPPP):** El titular tiene derecho a que sus datos sean suprimidos cuando ya no sean necesarios para la finalidad, el plazo de conservación haya vencido, o el consentimiento haya sido revocado. La cancelación no es inmediata — los datos pasan a un período de bloqueo antes de su eliminación definitiva. `[model knowledge — verify plazo de bloqueo aplicable]`
+**Cancelación (Arts. 24-25 LFPDPPP):** El titular puede solicitar en todo momento la cancelación de sus datos. La cancelación da lugar a un periodo de bloqueo (Art. 2 Fr. III) antes de la supresión. El Art. 25 enumera los casos en que el responsable no está obligado a cancelar. `[settled — last confirmed 2026-12-12]` El plazo de bloqueo aplicable debe confirmarse. `[verificar]`
 
-**Oposición (Art. 27 LFPDPPP):** El titular puede oponerse al tratamiento cuando tiene una causa legítima y la ley le permite la oposición. También aplica para oponerse a finalidades secundarias (ej., marketing directo). El responsable debe cesar el tratamiento salvo que tenga causa legítima que prevalezca. `[settled — last confirmed 2026-05-24]`
+**Oposición (Art. 26 LFPDPPP):** El titular puede oponerse al tratamiento o exigir que cese (I) por causa legítima cuando su situación específica lo requiera para evitar un daño o perjuicio, o (II) cuando sus datos se sometan a un tratamiento automatizado sin intervención humana que le produzca efectos jurídicos no deseados o afecte significativamente sus intereses, derechos o libertades. No procede cuando el tratamiento es necesario para cumplir una obligación legal del responsable. `[settled — last confirmed 2026-12-12]` También es la vía para oponerse a finalidades que no son necesarias para la relación (ej., mercadotecnia).
 
 ### 4. Verificación de identidad del titular
 
@@ -63,17 +63,17 @@ El responsable puede requerir documentos que acrediten la identidad del titular 
 - Si actúa un representante: ¿hay poder notarial o instrumento de mandato?
 - ¿Los datos de contacto del titular coinciden con los registros del responsable?
 
-Si la solicitud es incompleta o la identidad no está acreditada, el responsable puede solicitar información adicional **dentro del plazo de respuesta** — esto no amplía el plazo; el titular tiene 10 días hábiles para completar la solicitud. `[model knowledge — verify]`
+Requisitos de la solicitud: Art. 28 LFPDPPP (nombre y medio para notificaciones, documentos de identidad o representación, descripción de los datos, derecho que se ejerce, elementos de localización). `[settled — last confirmed 2026-12-12]` Si la solicitud es incompleta, la LFPDPPP 2025 no fija el plazo de prevención al titular; el Reglamento de 2011 lo regulaba y su aplicabilidad bajo la ley de 2025 es incierta. `[verificar]`
 
 ### 5. Cómputo del plazo
 
-**Plazo de respuesta:** 20 días hábiles desde la fecha de recepción de la solicitud. `[settled — last confirmed 2026-05-24]`
+**Plazo de respuesta:** máximo 20 días desde la fecha en que se recibió la solicitud, para comunicar la determinación adoptada (Art. 31 LFPDPPP). `[settled — last confirmed 2026-12-12]`
 
-**Prórroga:** el responsable puede prorrogar el plazo por 20 días hábiles adicionales, **notificando al titular antes de que venza el plazo original** y expresando la causa de la prórroga.
+**Efectividad:** si la solicitud es procedente, el responsable debe hacerla efectiva dentro de los 15 días siguientes a la fecha en que comunica la respuesta (Art. 31). Es una obligación del responsable, no un plazo del titular. `[settled — last confirmed 2026-12-12]`
 
-**Para acceso:** una vez notificada la resolución favorable, el titular tiene 15 días hábiles adicionales para recoger o recibir los datos.
+**Ampliación:** ambos plazos pueden ampliarse **una sola vez por un periodo igual**, siempre que lo justifiquen las circunstancias del caso (Art. 31). Documentar la justificación y comunicarla al titular antes del vencimiento. `[settled — last confirmed 2026-12-12]`
 
-**Cómputo de días hábiles:** los días inhábiles excluyen sábados, domingos y días festivos conforme al calendario oficial de la Federación (Art. 74 Ley Federal del Trabajo, aplicable por referencia) y los días que el INAI declare inhábiles en sus Lineamientos. `[model knowledge — verify calendario INAI vigente]`
+**Cómputo:** la LFPDPPP define "días" como días hábiles (Art. 2 Fr. VIII). Excluir sábados, domingos y días inhábiles oficiales; el calendario de referencia (oficial federal, de la Secretaría Anticorrupción y Buen Gobierno o el que fije el Reglamento) debe confirmarse. `[verificar]`
 
 Marcar la fecha límite calculada con: `[review: plazo ARCO vence AAAA-MM-DD — verificar días inhábiles aplicables]`
 
@@ -83,16 +83,16 @@ Determinar si la solicitud es:
 
 **Procedente:** el titular tiene derecho al ejercicio solicitado y no aplica ninguna excepción legal.
 
-**Improcedente (con causa legal):** el responsable puede negar el ejercicio cuando:
-- Los datos son necesarios para cumplir una obligación legal del responsable
-- Los datos son necesarios para la ejecución de un contrato con el titular
-- Existe una resolución judicial o administrativa que ordena conservar los datos
-- Los datos son necesarios para la defensa en un procedimiento judicial
-- Los datos son parte de investigaciones en curso por organismos públicos
-- La cancelación pueda causar un perjuicio a terceros
-- Los datos son parte del expediente médico (para cancelación)
+**Improcedente (con causa legal):** causas generales de negativa (Art. 33 LFPDPPP):
+- I. El titular o su representante no están debidamente acreditados
+- II. Los datos no están en posesión del responsable
+- III. Se lesionan derechos de un tercero
+- IV. Existe impedimento legal o resolución de autoridad competente que restringe el acceso, la rectificación, la cancelación o la oposición
+- V. La rectificación, cancelación u oposición ya se realizó
 
-`[model knowledge — verify excepciones aplicables al caso concreto]`
+La negativa puede ser parcial y debe informar el motivo por el mismo medio de la solicitud, con las pruebas pertinentes (Art. 33).
+
+Para **cancelación**, además, los supuestos del Art. 25 (Frs. I-VII: datos de un contrato necesarios para su cumplimiento, tratamiento por disposición legal, actuaciones judiciales o administrativas fiscales o penales, interés jurídico del titular, interés público, obligación del titular, atención médica bajo secreto profesional). Para **oposición**, el último párrafo del Art. 26. `[settled — last confirmed 2026-12-12]`
 
 Marcar la causa de improcedencia con `[review]` — la determinación de si una excepción aplica es un juicio jurídico.
 
@@ -114,8 +114,8 @@ Producir el borrador de respuesta al titular en español llano. La respuesta deb
 - Indicar el tipo de derecho ejercido
 - Indicar si es procedente, improcedente o si se requiere información adicional
 - Si es procedente: informar cómo y cuándo se cumplirá el derecho
-- Si es improcedente: expresar la causa legal aplicable y los medios de impugnación disponibles (Procedimiento de Protección de Derechos ante el INAI)
-- Si es con prórroga: expresar la causa y la nueva fecha límite
+- Si es improcedente: expresar la causa legal aplicable (Art. 33) y el medio de impugnación disponible: solicitud de protección de datos ante la Secretaría Anticorrupción y Buen Gobierno dentro de los 15 días siguientes a la comunicación de la respuesta (Art. 40 LFPDPPP)
+- Si hay ampliación: expresar la causa que la justifica y la nueva fecha límite (Art. 31)
 
 Marcar con `[review]` cualquier determinación que requiera criterio del abogado (ej., si una excepción legal aplica al caso concreto, si los datos son o no "necesarios" para la relación).
 

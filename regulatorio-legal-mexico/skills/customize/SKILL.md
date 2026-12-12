@@ -41,7 +41,7 @@ PERFIL DE LA EMPRESA (en company-profile.md — cambios se propagan a todos los 
   [ ] Postura de riesgo regulatorio
 
 MÓDULOS ACTIVOS
-  [ ] Activar / desactivar módulo (DOF / COFECE / CNBV / COFEPRIS / IFT / CRE / CONAMER)
+  [ ] Activar / desactivar módulo (DOF / CNA / CNBV / COFEPRIS / CRT / Energía / CONAMER)
 
 MÓDULO DOF
   [ ] Sectores monitoreados
@@ -50,10 +50,10 @@ MÓDULO DOF
   [ ] Destinatarios del digest
   [ ] Umbral de relevancia
 
-MÓDULO COFECE
+MÓDULO CNA (competencia económica)
   [ ] Sectores de exposición
   [ ] Umbral de notificación de concentraciones
-  [ ] Contacto especialista COFECE
+  [ ] Contacto especialista CNA
 
 MÓDULO CNBV
   [ ] Tipo de entidad regulada
@@ -65,13 +65,13 @@ MÓDULO COFEPRIS
   [ ] Responsable Sanitario
   [ ] NOMs aplicables
 
-MÓDULO IFT
+MÓDULO CRT (telecomunicaciones)
   [ ] Tipo de concesión
   [ ] Servicios concesionados
   [ ] Obligaciones de cobertura
 
-MÓDULO CRE
-  [ ] Tipo de permiso CRE
+MÓDULO ENERGÍA
+  [ ] Tipo de permiso
   [ ] Vigencia del permiso
   [ ] Obligaciones de reporte
 

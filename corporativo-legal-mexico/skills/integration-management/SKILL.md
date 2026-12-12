@@ -227,7 +227,7 @@ Generar elementos estándar del plan de trabajo para cada fase. Agregar obligaci
 - Aviso de sustitución patronal ante IMSS e INFONAVIT (Art. 41 LFT) — obligatorio si hay empleados [priority: critical]
 
 **Día 30 — legal-supports:**
-- Revisión de privacidad de migración de datos (TI lidera, jurídico asesora sobre mecanismos de transferencia de datos y cumplimiento de la LGPDPPSP)
+- Revisión de privacidad de migración de datos (TI lidera, jurídico asesora sobre mecanismos de transferencia de datos y cumplimiento de la LFPDPPP, Arts. 35-37)
 - Revisión de contratos de arrendamiento para cláusulas de cesión (instalaciones lidera, jurídico asesora)
 
 **Día 90 — legal-owns:**

@@ -1,14 +1,15 @@
 ---
 description: >
   Configura el plugin regulatorio-legal-mexico para tu práctica. Hace preguntas
-  sobre tu empresa, sectores regulados, reguladores relevantes (COFECE, CNBV,
-  COFEPRIS, IFT, CRE, CONAMER), módulos activos y preferencias de monitoreo del
+  sobre tu empresa, sectores regulados, reguladores relevantes (Comisión Nacional
+  Antimonopolio, CNBV, COFEPRIS, Comisión Reguladora de Telecomunicaciones,
+  regulador energético, CONAMER), módulos activos y preferencias de monitoreo del
   DOF. Escribe el perfil de práctica en
   ~/.claude/plugins/config/claude-for-legal/regulatorio-legal-mexico/CLAUDE.md
   (o en .claude-legal/regulatorio-legal-mexico/CLAUDE.md con --local para
   aislamiento por cliente). Sin esta configuración todos los skills producen
   resultados genéricos.
-argument-hint: "[--local] [--redo] [--module dof|cofece|cnbv|cofepris|ift|cre|conamer] [--check-integrations]"
+argument-hint: "[--local] [--redo] [--module dof|cna|cnbv|cofepris|crt|energia|conamer] [--check-integrations]"
 ---
 
 # Skill: cold-start-interview (regulatorio-legal-mexico)
@@ -32,7 +33,7 @@ El perfil compartido de la empresa se escribe (o actualiza) en:
 
 - `--local` — escribe la configuración en `.claude-legal/regulatorio-legal-mexico/CLAUDE.md` en lugar de la ruta global.
 - `--redo` — re-ejecuta la entrevista completa y sobreescribe la configuración existente.
-- `--module [nombre]` — ejecuta solo la sección de un módulo específico: `dof`, `cofece`, `cnbv`, `cofepris`, `ift`, `cre`, `conamer`.
+- `--module [nombre]` — ejecuta solo la sección de un módulo específico: `dof`, `cna`, `cnbv`, `cofepris`, `crt`, `energia`, `conamer`. Acepta también los nombres anteriores `cofece`, `ift` y `cre` como alias de `cna`, `crt` y `energia`.
 - `--check-integrations` — verifica el estado de las integraciones configuradas sin re-ejecutar la entrevista.
 
 ## Flujo de entrevista
@@ -50,7 +51,7 @@ Antes de hacer preguntas, verificar si ya existe configuración:
 Preguntas (todas opcionales — el usuario puede responder "omitir" o dejar en blanco):
 
 1. "¿Cuál es el nombre legal de tu empresa o despacho?"
-2. "¿En qué industria o sector opera principalmente?" *(Detectar reguladores relevantes a partir de la respuesta: farmacéutico → COFEPRIS, financiero → CNBV, telecomunicaciones → IFT, energía → CRE, cualquier sector → COFECE y CONAMER.)*
+2. "¿En qué industria o sector opera principalmente?" *(Detectar reguladores relevantes a partir de la respuesta: farmacéutico → COFEPRIS, financiero → CNBV, telecomunicaciones → CRT, energía → regulador energético, cualquier sector → CNA y CONAMER.)*
 3. "¿Es una empresa privada, pública (BMV/BIVA) o subsidiaria de una empresa pública?"
 4. "¿Cuál es tu rol? Abogado titulado, contador, ejecutivo de cumplimiento, u otro."
 
@@ -61,11 +62,11 @@ Preguntar cuáles reguladores son relevantes para el cliente:
 "¿Con cuáles de los siguientes reguladores tiene interacción tu empresa o tus clientes? (marca todos los que apliquen)"
 
 - DOF — monitoreo de cambios regulatorios publicados
-- COFECE — competencia económica (concentraciones, prácticas monopólicas, licitaciones)
+- CNA (Comisión Nacional Antimonopolio, sucesora de la COFECE) — competencia económica (concentraciones, prácticas monopólicas, licitaciones)
 - CNBV — regulación financiera (banca, valores, fintech)
 - COFEPRIS — regulación sanitaria (medicamentos, alimentos, dispositivos médicos)
-- IFT — telecomunicaciones y radiodifusión (concesiones, tarifas)
-- CRE — energía (electricidad, hidrocarburos)
+- CRT (Comisión Reguladora de Telecomunicaciones, sucesora del IFT) — telecomunicaciones y radiodifusión (concesiones, tarifas)
+- Energía (regulador sectorial que sustituyó a la CRE `[verificar: órgano sucesor de la CRE]`) — electricidad, hidrocarburos
 - CONAMER — mejora regulatoria (consultas públicas, MIR)
 
 Activar solo los módulos seleccionados.
@@ -81,15 +82,15 @@ Activar solo los módulos seleccionados.
 
 Para cada módulo activo, hacer 2-3 preguntas de configuración esencial. No hacer la entrevista completa del módulo aquí — obtener lo mínimo para que el skill funcione. El usuario puede profundizar con `--module [nombre]`.
 
-**COFECE:** "¿Tu empresa realiza operaciones de M&A que podrían superar los umbrales de notificación del Art. 86 LFCE? ¿Tiene procedimientos activos ante COFECE?"
+**CNA:** "¿Tu empresa realiza operaciones de M&A que podrían superar los umbrales de autorización previa del Art. 86 LFCE? ¿Tiene procedimientos activos ante la Comisión Nacional Antimonopolio (o heredados de la COFECE)?"
 
 **CNBV:** "¿Qué tipo de entidad financiera es? (banco, casa de bolsa, SOFOM, SOFIPO, fintech, IFPE, otro). ¿Tiene un Oficial de Cumplimiento (CLCO) designado?"
 
 **COFEPRIS:** "¿Qué tipo de productos regula COFEPRIS para tu empresa? ¿Tiene Responsable Sanitario designado?"
 
-**IFT:** "¿Qué tipo de concesión tiene tu empresa? ¿Hay obligaciones de cobertura o reportes pendientes?"
+**CRT:** "¿Qué tipo de concesión tiene tu empresa? ¿Hay obligaciones de cobertura o reportes pendientes ante la Comisión Reguladora de Telecomunicaciones?"
 
-**CRE:** "¿Qué tipo de permiso CRE tiene? ¿Hay obligaciones de reporte hacia CENACE o CENAGAS?"
+**Energía:** "¿Qué tipo de permiso de energía tiene (otorgado por la extinta CRE o por el regulador que la sustituyó)? ¿Hay obligaciones de reporte hacia CENACE o CENAGAS?"
 
 **CONAMER:** "¿Tu empresa participa activamente en consultas públicas CONAMER? ¿Está suscrita al sistema SIMIR?"
 
@@ -153,7 +154,7 @@ Integraciones: [lista con estado]
 
 Skills disponibles:
   /regulatorio-legal-mexico:dof-digest — extrae cambios regulatorios del DOF relevantes para tu sector
-  /regulatorio-legal-mexico:cofece-triage — triaja asuntos de competencia económica
+  /regulatorio-legal-mexico:competencia-triage — triaja asuntos de competencia económica (CNA)
   /regulatorio-legal-mexico:cofepris-tramite — gestiona trámites ante COFEPRIS
   /regulatorio-legal-mexico:respuesta-regulador — redacta respuestas a requerimientos de reguladores
   /regulatorio-legal-mexico:comentarios-regulatorios — prepara comentarios a consultas públicas

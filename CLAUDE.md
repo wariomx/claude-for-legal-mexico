@@ -2,8 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-`claude-for-legal` is a Claude Code plugin marketplace — twelve first-party
-legal plugins, one vendor plugin, and five managed-agent cookbooks. Most work
+`claude-for-legal-mexico` is a Claude Code plugin marketplace forked from
+`anthropics/claude-for-legal` — eleven Mexican-law plugins (`*-legal-mexico`,
+including the shared `conectores-legal-mexico`), five upstream first-party
+plugins without a Mexican equivalent yet (commercial-legal, product-legal,
+law-student, legal-clinic, legal-builder-hub), one vendor plugin, and five
+managed-agent cookbooks. Most work
 here is editing prompt content (skills, agents, hooks), plugin metadata, or
 cookbook config — not application code. Everything is markdown and JSON; no build
 step.
@@ -12,7 +16,7 @@ step.
 
 ```
 .claude-plugin/marketplace.json   # the marketplace manifest — one entry per plugin
-<plugin>/                         # 12 first-party plugins (commercial-legal, privacy-legal, ...)
+<plugin>/                         # 16 plugins: 11 *-legal-mexico + 5 upstream (commercial-legal, ...)
   .claude-plugin/plugin.json      # plugin manifest (name, version, description, author)
   .mcp.json                       # MCP servers the plugin connects to
   CLAUDE.md                       # practice-profile TEMPLATE (see "Plugin CLAUDE.md" below)
@@ -46,7 +50,17 @@ python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('**/*.json'
 
 # 4. Cookbook dry-run (runs deploy-managed-agent.sh in dry-run mode per cookbook)
 bash scripts/test-cookbooks.sh
+
+# 5. Connector registry audit (no network): every .mcp.json server, every
+#    mcp__ reference in *-mexico agents/skills and every cookbook allowed_host
+#    must be in conectores-legal-mexico/references/connectors.json
+python3 conectores-legal-mexico/scripts/auditar_conectores.py
 ```
+
+When you add, rename or remove an MCP server, an `mcp__` reference or a
+cookbook `allowed_hosts` entry, update `connectors.json` in the same commit.
+Plugin-bundled MCP tools are named `mcp__plugin_<plugin>_<server>__<tool>`;
+do not use bare server names or mid-string wildcards in agent `tools:`.
 
 Note: `scripts/validate.py` is *not* for plugin validation — it validates CMA
 subagent structured output against JSON schemas during deployment. Use
@@ -152,7 +166,7 @@ passes. One-time only.
 
 - Per-plugin `.gitignore` files differ slightly across plugins. Probably
   intentional; ask before unifying.
-- `hooks/hooks.json` is missing in two plugins. Hooks are optional; the missing
+- `hooks/hooks.json` may be missing in some plugins. Hooks are optional; the missing
   files are not a bug.
 - `references/` lives only at repo root and is not shipped inside any plugin
   directory. Several plugin `CLAUDE.md` templates reference it as if it were —

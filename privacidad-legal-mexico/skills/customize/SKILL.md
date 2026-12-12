@@ -4,7 +4,7 @@ description: >
   Personalización guiada de tu perfil de práctica de privacidad — cambia un
   elemento sin volver a ejecutar toda la entrevista de configuración inicial.
   Ajusta tipo de responsable, módulos activos (Avisos de Privacidad / ARCO /
-  Transferencias Internacionales / EIPD / Vulneraciones / Procedimientos INAI),
+  Transferencias Internacionales / EIPD / Vulneraciones / Procedimientos ante la autoridad),
   ventanilla ARCO, tipos de datos tratados, proveedores en nube, protocolo de
   vulneraciones, o rutas de carpetas de asuntos. Úsalo cuando el usuario diga
   "cambia mi [cosa]", "actualiza mi perfil", "edita mi configuración" o
@@ -39,10 +39,10 @@ configuración.
 
    - **Empresa / quién eres** — nombre, industria, jurisdicciones, tipo de práctica
      *(compartido entre los plugins — los cambios fluyen a través de `company-profile.md`)*
-   - **Tipo de responsable** — sector privado (LFPDPPP) o sector público (LGPDPPSP).
+   - **Tipo de responsable** — sector privado (LFPDPPP 2025) o sector público (LGPDPPSO 2025).
      Cambiar esto modifica los módulos disponibles y la ley aplicable en cada skill.
    - **Módulos activos** — cuáles de Avisos de Privacidad, ARCO, Transferencias
-     Internacionales, EIPD, Vulneraciones, Procedimientos INAI están activos.
+     Internacionales, EIPD, Vulneraciones, Procedimientos ante la autoridad están activos.
      Activar o desactivar un módulo cambia qué secciones del perfil existen y qué
      preguntas hacen los skills.
    - **Perfil de datos** — tipos de datos personales tratados, si hay datos sensibles,
@@ -57,10 +57,12 @@ configuración.
    - **Módulo EIPD** — umbral para EIPD, última EIPD realizada.
    - **Módulo Vulneraciones** — responsable de activar protocolo, criterio de
      "vulneración significativa", última prueba de respuesta a incidentes.
-   - **Módulo Procedimientos INAI** — procedimientos activos, despacho externo.
+   - **Módulo Procedimientos ante la autoridad** — procedimientos activos ante la
+     Secretaría Anticorrupción y Buen Gobierno (o la Autoridad garante, en sector
+     público), despacho externo. Skill: `/privacidad-legal-mexico:procedimiento-proteccion-datos`.
    - **Documentos semilla** — avisos vigentes, plantilla ARCO, DPA modelo, política
      interna, plantilla de notificación de vulneración.
-   - **Integraciones** — LegalDataHunter, INAI portal, Google Drive / SharePoint / Box,
+   - **Integraciones** — LegalDataHunter, portal de la Secretaría Anticorrupción y Buen Gobierno, Google Drive / SharePoint / Box,
      Slack — estado y alternativas.
 
 3. **Preguntar qué quieren cambiar.**
@@ -84,8 +86,8 @@ configuración.
      fecha y hora."
    - *Agregar nuevo proveedor en nube:* "Voy a agregar [proveedor] a tu lista de
      encargados con transferencia internacional. ¿Tienen un DPA firmado? ¿Bajo qué
-     mecanismo legal se realiza la transferencia (consentimiento / cláusulas
-     contractuales / otro)?"
+     supuesto se realiza la transferencia (aceptación del titular en el aviso /
+     excepción del Art. 36 LFPDPPP), o es una comunicación a persona encargada?"
 
 5. **Para cambios en el perfil compartido** (nombre de la empresa, industria,
    jurisdicciones, tipo de práctica): escribe en
@@ -110,9 +112,10 @@ configuración.
   módulo PPD de sector privado activo), señala la tensión.
 - **Señalar implicaciones jurídicas del cambio.** Si el usuario quiere cambiar
   el tipo de responsable de privado a público, advertir: "Cambiar el tipo de
-  responsable cambia la ley aplicable de la LFPDPPP a la LGPDPPSP. Los plazos,
-  los derechos de los titulares y los procedimientos ante el INAI son diferentes
-  en cada régimen. Si la organización realmente opera en ambos sectores, es mejor
+  responsable cambia la ley aplicable de la LFPDPPP a la LGPDPPSO. Los plazos,
+  los derechos de los titulares y los procedimientos (protección de derechos ante
+  la Secretaría frente a recurso de revisión ante la Secretaría o la Autoridad
+  garante) son diferentes en cada régimen. Si la organización realmente opera en ambos sectores, es mejor
   tener perfiles separados por entidad. ¿Confirmas el cambio?"
 - **Señalar degradación de salvaguardas.** Las etiquetas `[review]` y
   `[model knowledge — verify]` son elementos estructurales — explica la

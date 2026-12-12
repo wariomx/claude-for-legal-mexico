@@ -10,6 +10,8 @@ argument-hint: "[PRD file | Drive link | tracker ticket ID]"
 
 # /launch-review
 
+> The `privacy-legal` and `ai-governance-legal` plugins referenced below are not in this marketplace; install them from the official `anthropics/claude-for-legal` marketplace. For Mexican-law matters use `/privacidad-legal-mexico:eipd` and `/ia-governanza-legal-mexico:use-case-triage`, `impact-assessment` and `vendor-contract-review`.
+
 1. Load `~/.claude/plugins/config/claude-for-legal/product-legal/CLAUDE.md` → framework + calibration. Stop if placeholders.
 2. Get PRD + related docs. If tracker connected, pull ticket and comments.
 3. Walk every framework category using the workflow below.

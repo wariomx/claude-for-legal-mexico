@@ -2,9 +2,10 @@
 description: >
   Redacta comentarios públicos para consultas regulatorias — CONAMER
   (Manifestación de Impacto Regulatorio), proyectos de NOM en consulta,
-  resoluciones de COFECE/CNBV/IFT en consulta pública. Estructura los
+  proyectos de la Comisión Nacional Antimonopolio, la CNBV o la Comisión
+  Reguladora de Telecomunicaciones en consulta pública. Estructura los
   comentarios con fundamento técnico-jurídico para maximizar su incorporación.
-argument-hint: "[tipo de consulta: AIR/NOM/COFECE/CNBV/IFT] [descripción breve del proyecto]"
+argument-hint: "[tipo de consulta: AIR/NOM/CNA/CNBV/CRT] [descripción breve del proyecto]"
 ---
 
 # Skill: comentarios-regulatorios (regulatorio-legal-mexico)
@@ -32,7 +33,7 @@ Identificar el tipo de consulta. Mostrar el plazo de cierre de forma prominente:
 
 - **CONAMER AIR (Análisis de Impacto Regulatorio):** período típico de 30 días naturales desde publicación en portal CONAMER `[model knowledge — verify plazo actual en portal CONAMER]`
 - **Proyecto de NOM:** 60 días naturales desde publicación en DOF `[settled — last confirmed 2026-05-24]`
-- **Consulta COFECE/IFT/CNBV:** plazo establecido en la propia publicación — revisar el documento
+- **Consulta CNA/CRT/CNBV:** plazo establecido en la propia publicación — revisar el documento
 
 Si no se conoce la fecha de cierre: solicitarla al usuario antes de continuar. Un comentario presentado fuera de plazo no existe.
 
@@ -83,8 +84,8 @@ Listadas para facilitar el seguimiento por la autoridad.
 
 - **CONAMER:** portal web en https://www.conamer.gob.mx — verificar si acepta PDF o formato propio `[model knowledge — verify requisitos actuales del portal]`
 - **NOMs publicadas en DOF:** la dependencia responsable especifica el medio de presentación en la propia publicación — confirmar antes de enviar
-- **COFECE:** escrito formal con firma autógrafa o FIEL según el tipo de consulta `[model knowledge — verify requisitos actuales]`
-- **IFT/CNBV:** revisar el acuerdo de consulta específico para el medio y formato requeridos
+- **CNA (Comisión Nacional Antimonopolio, sucesora de la COFECE):** revisar la publicación de la consulta para el medio y formato `[model knowledge — verify requisitos actuales]`
+- **CRT/CNBV:** revisar el acuerdo de consulta específico para el medio y formato requeridos
 
 ### Paso 6: árbol de decisión
 

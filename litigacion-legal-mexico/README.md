@@ -13,12 +13,11 @@ Varias funciones hacen referencia a integraciones con Gmail y tareas programadas
 - **Gmail MCP** — `/litigacion-legal-mexico:oc-status` crea borradores de Gmail si esta autenticado; de lo contrario recurre a borradores en markdown en `oc-status/[AAAA-MM-DD]/[slug].md`.
 - **Tareas programadas MCP** — no se incluye programacion automatica. Configura un recordatorio recurrente en calendario para invocar los comandos semanales.
 
-El contexto de investigacion juridica mexicana es esencial para aprovechar al maximo el plugin. Conecta herramientas de investigacion cuando esten disponibles:
+El contexto de investigacion juridica mexicana es esencial para aprovechar al maximo el plugin. **Estado al 12-12-2026** (detalle en `conectores-legal-mexico/references/connectors.json`):
 
-- **SCJN IUS / Semanario Judicial de la Federacion** — busqueda de jurisprudencia y tesis aisladas, verificacion de vigencia de criterios
-- **Portal PJF (Poder Judicial de la Federacion)** — consulta de expedientes electronicos, actuaciones judiciales, acuerdos y autos
-- **DOF (Diario Oficial de la Federacion)** — monitoreo de reformas legislativas y acuerdos generales del CJF
-- **IMPI** — consulta de expedientes de propiedad intelectual relacionados con litigios de PI
+- **Incluidos via `conectores-legal-mexico`:** LegalDataHunter (busqueda juridica; su endpoint migro a OAuth y esta pendiente de actualizar), CJJ (boletin publico y Portal Ciudadano de Jalisco), Slack, Google Drive, Box, iManage.
+- **Sin conector en este repo:** SCJN IUS / Semanario Judicial, Portal PJF, IMPI. Se consultan manualmente; las citas salen `[verificar]`.
+- **DOF:** se consulta la API publica del SIDOF (sin MCP).
 
 El plugin funciona de extremo a extremo sin ninguna integracion; estas son aditivas.
 
@@ -173,7 +172,7 @@ Los skills `boletin-monitor` y `revision-expedientes-jalisco` acceden a las APIs
 | Boletin publico | `api.cjj.gob.mx/bulletin/zmg_date` | Ninguna | Extracto diario del boletin judicial — busqueda por parte |
 | Portal Ciudadano (Nilo) | `nilo.cjj.gob.mx/api/v1` | JWT via credenciales | Expediente completo — actuaciones, acuerdos, catalogos |
 
-**El `vigilante-expedientes` agent detecta automaticamente asuntos con jurisdiccion Jalisco en `_log.yaml` y consulta estas APIs en adicion a las fuentes federales (PJF/SCJN).**
+**El `vigilante-expedientes` agent detecta automaticamente asuntos con jurisdiccion Jalisco en `_log.yaml` y consulta estas APIs. Para tribunales federales no hay fuente automatizada: pide la informacion al usuario.**
 
 Disenado para ser util sin nada conectado. Si/cuando quieras obtener documentos de plataformas de produccion documental, CLMs o correo, se pueden agregar skills de integracion sin cambiar la arquitectura central.
 
@@ -183,28 +182,28 @@ Disenado para ser util sin nada conectado. Si/cuando quieras obtener documentos 
 
 Copiar `.env.example` a `.env` en la raiz del repositorio y configurar:
 
-```bash
-cp .env.example .env
-# Editar .env con tus valores reales
+Las credenciales del CJJ no van en `.env`: se guardan en la configuracion del plugin de conectores.
+
+```
+/plugin configure conectores-legal-mexico@claude-for-legal-mexico
 ```
 
-| Variable | Requerida | Descripcion |
+(o, desde la terminal, `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico --values-stdin` y pegar un JSON con los valores).
+
+| Valor | Requerido | Descripcion |
 |---|---|---|
-| `CJJ_NILO_EMAIL` | Para Jalisco | Correo del Portal Ciudadano CJJ |
-| `CJJ_NILO_PASSWORD` | Para Jalisco | Contrasena del Portal Ciudadano CJJ |
-| `CJJ_NILO_PUBLIC_TOKEN` | Para Jalisco | Token publico del API Nilo (proporcionado al registrarse en el portal) |
-
-La API key de LegalDataHunter se configura por separado via keychain (ver seccion Integraciones arriba) — no va en `.env`.
-
-**Nunca commitear `.env` al repositorio.** El `.gitignore` ya excluye `.env`, `.env.local` y `.env.production`.
+| `cjj_email` | Para Jalisco | Correo del Portal Ciudadano CJJ |
+| `cjj_password` | Para Jalisco | Contrasena del Portal Ciudadano CJJ |
+| `cjj_public_token` | Para Jalisco | Token publico del API Nilo (proporcionado al registrarse en el portal) |
+| `legaldatahunter_api_key` | Opcional | Clave de LegalDataHunter |
 
 ### Registro en el Portal Ciudadano CJJ
 
 Para usar `revision-expedientes-jalisco` con acceso autenticado:
 
 1. Registrarse en [ciudadano.cjj.gob.mx](https://ciudadano.cjj.gob.mx)
-2. Configurar `CJJ_NILO_EMAIL` y `CJJ_NILO_PASSWORD` en `.env`
-3. El skill obtiene un JWT automaticamente al ejecutarse
+2. Configurar `cjj_email`, `cjj_password` y `cjj_public_token` con `/plugin configure conectores-legal-mexico@claude-for-legal-mexico`
+3. El servidor CJJ obtiene el JWT automaticamente; el acceso es de solo lectura
 
 El skill `boletin-monitor` NO requiere registro — usa la API publica del boletin.
 

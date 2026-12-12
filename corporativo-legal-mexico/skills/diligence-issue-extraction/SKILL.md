@@ -97,7 +97,7 @@ Para cada documento leído, verificar contra las preocupaciones estándar de deb
 **Litigio — conjunto estándar de extracción:**
 - Asuntos pendientes y reservas
 - Reclamaciones amenazadas
-- Investigaciones regulatorias (COFECE, CNBV, INAI, PROFECO, SAT)
+- Investigaciones regulatorias (Comisión Nacional Antimonopolio, CNBV, Secretaría Anticorrupción y Buen Gobierno en datos personales, PROFECO, SAT; o de los órganos extintos COFECE e INAI, cuyos expedientes continúan sus sucesores)
 - Litigio en serie (acciones colectivas bajo Art. 578-625 CFPC, demandas de consumidores ante PROFECO, etc.)
 
 ### Paso 4: Plantear cada hallazgo
@@ -166,7 +166,7 @@ Agrupar hallazgos por categoría de la lista de requerimientos. Dentro de cada c
 - **Hacia material-contract-schedule:** Las extracciones a nivel contrato alimentan el anexo de revelaciones.
 - **Hacia closing-checklist:** Cualquier hallazgo que implique una acción discreta previa al cierre se convierte en un elemento del checklist. El handoff no se limita a consentimientos de terceros — también cubre:
   - **Resolución de asamblea de accionistas / otra acción de cierre** — resoluciones de asamblea para aprobación de indemnizaciones por separación, resoluciones de asamblea requeridas (ordinaria o extraordinaria bajo LGSM Arts. 180-182), resoluciones del Consejo de Administración, ejercicio de derechos de preferencia, mecánicas de conversión, o cualquier otra aprobación corporativa que la operación necesite para cerrar. Caracterizar la acción, el quórum y mayoría requeridos, la fuente legal o estatutaria, y la restricción de tiempo.
-  - **Trámites y autorizaciones regulatorias** — notificación de concentración a COFECE (LFCE), autorización de la Comisión Nacional de Inversiones Extranjeras (Ley de Inversión Extranjera), revisión de inversión extranjera, autorizaciones sectoriales señaladas durante la extracción.
+  - **Trámites y autorizaciones regulatorias** — notificación de concentración a la Comisión Nacional Antimonopolio (LFCE), autorización de la Comisión Nacional de Inversiones Extranjeras (Ley de Inversión Extranjera), revisión de inversión extranjera, autorizaciones sectoriales señaladas durante la extracción.
   - **Consentimientos de contrapartes** — cambio de control, anti-cesión, consentimientos detonados por NMF.
   - **Liberaciones, terminaciones o pagos** — convenios de terminación laboral vinculados a cambio de control, cartas de pago, cancelación de gravámenes.
   - **Mecánicas de fideicomiso de garantía / retención** — si la extracción identifica un fideicomiso de garantía por indemnización, entregable de seguro de declaraciones y garantías (R&W), o retención vinculada a un hallazgo específico.

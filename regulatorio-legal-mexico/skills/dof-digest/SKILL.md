@@ -33,12 +33,12 @@ Si no hay configuración: "Ejecuta `/regulatorio-legal-mexico:cold-start-intervi
 
 **Si no hay conector DOF:** buscar el contenido en la carpeta configurada (`~/.claude/plugins/config/claude-for-legal/regulatorio-legal-mexico/dof/` o `.claude-legal/regulatorio-legal-mexico/dof/`). Si tampoco hay archivos ahí, buscar vía web el índice del DOF para la fecha indicada y pedir al usuario que descargue el PDF relevante.
 
-Si no se puede obtener el contenido del DOF: "No tengo acceso al DOF para la fecha indicada. Opciones: (a) conecta un MCP de DOF, (b) descarga el PDF del DOF desde https://www.dof.gob.mx y deposítalo en la carpeta `dof/`, o (c) pega el texto directamente aquí."
+Si no se puede obtener el contenido del DOF: "No tengo acceso al DOF para la fecha indicada. Opciones: (a) consulto la API pública del SIDOF (`https://sidof.segob.gob.mx/dof/sidof/notas/DD-MM-AAAA`), (b) descarga el PDF del DOF desde https://dof.gob.mx (sin www; el host con www falla por certificado) y deposítalo en la carpeta `dof/`, o (c) pega el texto directamente aquí."
 
 ### Paso 2: filtrar publicaciones relevantes
 
 Leer el contenido del DOF y filtrar las publicaciones que:
-1. Provienen de los reguladores configurados (COFECE, CNBV, COFEPRIS, IFT, CRE, CONAMER, SHCP, SAT, SE, SADER, SSA, u otros relevantes).
+1. Provienen de los reguladores configurados (Comisión Nacional Antimonopolio, CNBV, COFEPRIS, Comisión Reguladora de Telecomunicaciones, regulador energético, CONAMER, SHCP, SAT, SE, SADER, SSA, u otros relevantes).
 2. Mencionan los sectores monitoreados.
 3. Coinciden con las palabras clave de alerta.
 4. Son disposiciones de aplicación general (normas, circulares, acuerdos, decretos) — no solo avisos administrativos de baja relevancia.

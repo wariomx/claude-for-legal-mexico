@@ -3,7 +3,7 @@ description: >
   Revisión o redacción de cláusulas de protección de datos en contratos —
   DPA (Data Processing Agreement), cláusulas responsable-encargado, convenios
   de transferencia internacional. Identifica cláusulas problemáticas y brechas
-  ante LFPDPPP/LGPDPPSP.
+  ante la LFPDPPP 2025 o la LGPDPPSO 2025.
 argument-hint: "[--tipo dpa|transferencia|revision]"
 ---
 
@@ -38,7 +38,7 @@ Si el perfil no existe o contiene `[PLACEHOLDER]`, detenerse: "Ejecuta `/privaci
 
 ### 3. Checklist de DPA (contrato responsable-encargado)
 
-El Reglamento de la LFPDPPP (Arts. 50-53) establece que el contrato con el encargado debe incluir: `[settled — last confirmed 2026-05-24]`
+La LFPDPPP 2025 define a la persona encargada como quien trata datos personales por cuenta del responsable (Art. 2 Fr. XII), extiende el deber de confidencialidad al tercero (Art. 20) y la comunicación a la encargada no es transferencia (Art. 2 Fr. XX). `[settled — last confirmed 2026-12-12]` El contenido mínimo del contrato venía del Reglamento de 2011 (relación responsable-encargado); su aplicabilidad bajo la ley de 2025 es incierta, así que el checklist siguiente es buena práctica derivada de ese Reglamento y del deber de seguridad del Art. 18. `[verificar]`
 
 | # | Elemento | Presente | Severidad si ausente | Notas |
 |---|---|---|---|---|
@@ -60,25 +60,26 @@ El Reglamento de la LFPDPPP (Arts. 50-53) establece que el contrato con el encar
 - Cláusulas que autoricen al encargado a usar los datos para finalidades propias (ej., mejorar sus modelos de IA, vender datos a terceros) — esto convierte al encargado en responsable sin el consentimiento del titular, lo que es una violación a la LFPDPPP.
 - Cláusulas de limitación de responsabilidad que pretendan eximir al encargado de toda responsabilidad por vulneraciones de seguridad — el responsable sigue siendo responsable ante los titulares aunque el encargado haya causado la vulneración.
 - Cláusulas que renuncien a los derechos de auditoría del responsable — el responsable tiene la obligación de verificar que el encargado cumple con la ley.
-- Ausencia de plazo de respuesta del encargado ante vulneraciones — sin plazo, el encargado puede demorar la notificación, impidiendo que el responsable cumpla su plazo de 72 horas ante el INAI.
+- Ausencia de plazo de aviso del encargado al responsable ante vulneraciones — sin plazo, el encargado puede demorar el aviso e impedir que el responsable informe a los titulares "de forma inmediata" (Art. 19 LFPDPPP; en sector público, "sin dilación", Art. 34 LGPDPPSO). Recomendar un plazo contractual corto y expreso.
 
 ### 4. Checklist de cláusulas de transferencia internacional
 
 Para transferencias de datos personales fuera de México, verificar la base legal y los elementos contractuales:
 
-**Base legal (Art. 37 LFPDPPP):** `[settled — last confirmed 2026-05-24]`
+**Base legal (Arts. 35-36 LFPDPPP 2025):** `[settled — last confirmed 2026-12-12]`
 
 | # | Base legal disponible | Aplica | Elementos requeridos |
 |---|---|---|---|
-| 1 | Consentimiento expreso del titular | | El titular consintió la transferencia internacional en el aviso de privacidad o en forma separada |
-| 2 | Tratado o acuerdo del que México forme parte | | Identificar el tratado y verificar que aplica a esta transferencia |
-| 3 | La transferencia es necesaria para el cumplimiento de un contrato entre el responsable y el titular | | El contrato con el titular debe haber requerido la transferencia |
-| 4 | La transferencia es necesaria para la ejecución de un contrato entre el responsable y un tercero, en interés del titular | | El interés del titular debe ser claro |
-| 5 | La transferencia es necesaria para la prevención o diagnóstico médico, salud, asistencia social | | Solo para datos de salud |
-| 6 | La transferencia la requiere una autoridad pública competente | | Acreditar la solicitud de la autoridad |
-| 7 | La transferencia es a una sociedad controladora, subsidiaria o afiliada bajo el control común del responsable | | Verificar la relación corporativa y que el nivel de protección sea equivalente |
+| 1 | Aceptación del titular (cláusula del aviso de privacidad, Art. 35) | | El aviso indica si el titular acepta o no la transferencia; expreso y por escrito para datos sensibles (Art. 8) |
+| 2 | Prevista en una Ley o Tratado en los que México sea parte (Art. 36 Fr. I) | | Identificar la norma o el tratado |
+| 3 | Prevención o diagnóstico médico, asistencia sanitaria, tratamiento médico o gestión de servicios sanitarios (Art. 36 Fr. II) | | Solo para datos de salud |
+| 4 | Sociedades del mismo grupo que operen bajo los mismos procesos y políticas internas (Art. 36 Fr. III) | | Acreditar la relación corporativa y los procesos y políticas comunes |
+| 5 | Contrato celebrado o por celebrar en interés del titular, entre el responsable y un tercero (Art. 36 Fr. IV) | | El interés del titular debe ser claro |
+| 6 | Interés público, o procuración o administración de justicia (Art. 36 Fr. V) | | Acreditar la necesidad o la exigencia legal |
+| 7 | Reconocimiento, ejercicio o defensa de un derecho en proceso judicial (Art. 36 Fr. VI) | | |
+| 8 | Mantenimiento o cumplimiento de una relación jurídica entre responsable y titular (Art. 36 Fr. VII) | | |
 
-**Nota:** México no ha publicado lista de países con nivel adecuado de protección a la fecha. En la práctica, las transferencias internacionales requieren consentimiento expreso del titular o cláusulas contractuales como mecanismo habitual. `[model knowledge — verify estado actual]`
+**Nota:** la LFPDPPP 2025 no prevé un mecanismo de adecuación ni lista de países. En todos los casos, el responsable comunica al receptor el aviso y las finalidades, y el receptor asume las obligaciones del responsable (Art. 35).
 
 **Elementos de las cláusulas de transferencia internacional:**
 
@@ -87,7 +88,7 @@ Para transferencias de datos personales fuera de México, verificar la base lega
 | 1 | Identificación del destinatario y su jurisdicción | | 🔴 |
 | 2 | Base legal de la transferencia | | 🔴 |
 | 3 | Finalidades del tratamiento por el destinatario | | 🔴 |
-| 4 | Obligación del destinatario de tratar con nivel de protección equivalente a la LFPDPPP | | 🔴 |
+| 4 | Asunción por el destinatario de las obligaciones del responsable que transfirió (Art. 35) | | 🔴 |
 | 5 | Obligación de confidencialidad | | 🔴 |
 | 6 | Medidas de seguridad aplicables | | 🔴 |
 | 7 | Restricción de sub-transferencias sin autorización | | 🟠 |
@@ -100,9 +101,9 @@ Para transferencias de datos personales fuera de México, verificar la base lega
 Identificar y marcar con `[review]` toda cláusula que limite la responsabilidad del encargado o del destinatario de una transferencia, evaluando:
 - ¿La limitación es razonable o pretende eximir de responsabilidad por negligencia grave o dolo?
 - ¿La limitación crea un riesgo de que el responsable no pueda recuperar daños frente al encargado si ocurre una vulneración?
-- ¿La limitación es incompatible con las obligaciones del responsable ante el INAI y los titulares?
+- ¿La limitación es incompatible con las obligaciones del responsable ante la Secretaría Anticorrupción y Buen Gobierno y los titulares?
 
-Un responsable que firma un DPA con limitación de responsabilidad a $0 por vulneraciones sigue siendo responsable ante el INAI y los titulares por el daño causado. La cláusula limita su recuperación contra el encargado, no su exposición regulatoria. Señalarlo explícitamente.
+Un responsable que firma un DPA con limitación de responsabilidad a $0 por vulneraciones sigue siendo responsable ante la Secretaría y los titulares por el daño causado (Arts. 53, 58 Fr. XI y 59 LFPDPPP). La cláusula limita su recuperación contra el encargado, no su exposición regulatoria. Señalarlo explícitamente.
 
 ### 6. Nota del revisor
 
@@ -119,7 +120,7 @@ Un responsable que firma un DPA con limitación de responsabilidad a $0 por vuln
 > 1. **Redactar cláusulas correctivas** — Produciré el texto de reemplazo para las cláusulas problemáticas identificadas, listo para negociación.
 > 2. **Redactar DPA completo** — Si no existe un DPA, redactaré uno desde cero con todos los elementos requeridos.
 > 3. **Escalar** — Redactaré una nota de escalamiento con las brechas críticas y qué decisión de negociación se necesita.
-> 4. **Revisar las cláusulas de limitación de responsabilidad** — Análisis más profundo del riesgo que crean para el responsable frente al INAI.
+> 4. **Revisar las cláusulas de limitación de responsabilidad** — Análisis más profundo del riesgo que crean para el responsable frente a la Secretaría y a los titulares.
 > 5. **Algo diferente** — dime qué necesitas.
 
 ---

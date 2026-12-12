@@ -126,9 +126,9 @@ Some gates are non-negotiable: client letters that give substantive advice, cour
 Offer concrete examples tied to practice area:
 
 - **Transactional clinic:** `commercial-legal:review` (NDA triage, vendor review) wrapped so the student runs the review, the output is flagged for supervisor review before going to the client.
-- **Immigration clinic:** `litigation-legal:chronology` for building a timeline from client documents, flagged for supervisor review before it feeds a filing.
-- **Housing clinic:** `litigation-legal:subpoena-triage` when the client brings in a subpoena, wrapped so the student drafts the response plan but the supervisor signs off.
-- **Any clinic:** `privacy-legal:triage` if the student is handling any matter where personal data is shared outside the clinic.
+- **Immigration clinic:** `litigation-legal:chronology` (from the official `anthropics/claude-for-legal` marketplace; `litigacion-legal-mexico:chronology` for Mexican matters) for building a timeline from client documents, flagged for supervisor review before it feeds a filing.
+- **Housing clinic:** `litigation-legal:subpoena-triage` (from the official `anthropics/claude-for-legal` marketplace) when the client brings in a subpoena, wrapped so the student drafts the response plan but the supervisor signs off.
+- **Any clinic:** `privacy-legal:use-case-triage` (from the official `anthropics/claude-for-legal` marketplace) if the student is handling any matter where personal data is shared outside the clinic.
 
 If the supervisor names a cross-plugin skill they want, record: skill name, when students should use it, what supervision wrapper applies (always reviewer, only when flagged, never without supervisor).
 

@@ -260,7 +260,7 @@ Escribe en `## Perfil de empresa` en la configuración.
 - ¿Lado comprador, lado vendedor, o ambos? Nota: la mayoría de las empresas han experimentado ambos con el tiempo, así que esto establece el predeterminado para la configuración general — la bandera por operación (`--new-deal`) captura el lado real para cualquier operación activa.
 - ¿Adquirente serial con un manual estándar, o cada operación se diseña desde cero?
 - ¿Quién lidera las operaciones de tu lado — desarrollo corporativo, jurídico, abogado externo como líder, o una combinación?
-- ¿Qué autorizaciones regulatorias suelen aplicar a tus operaciones? (COFECE para concentraciones económicas, CNBV para el sector financiero, IFT para telecomunicaciones, CRE para energía, restricciones por Ley de Inversión Extranjera para participación de capital extranjero en sectores reservados o regulados — indica cuáles has manejado.)
+- ¿Qué autorizaciones regulatorias suelen aplicar a tus operaciones? (Comisión Nacional Antimonopolio para concentraciones económicas, CNBV para el sector financiero, Comisión Reguladora de Telecomunicaciones para telecomunicaciones, el regulador energético para energía, restricciones por Ley de Inversión Extranjera para participación de capital extranjero en sectores reservados o regulados — indica cuáles has manejado.)
 
 #### 2M-b: Estructura de debida diligencia
 

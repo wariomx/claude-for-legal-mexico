@@ -1,6 +1,6 @@
 {
   "name": "laboral-legal-mexico",
-  "version": "1.0.1",
+  "version": "1.0.5",
   "description": "Práctica laboral mexicana bajo la Ley Federal del Trabajo — análisis de riesgo de terminación, cálculo de liquidación constitucional (3 meses + 20 días/año + proporcionales), conciliación ante el CJFCA, cumplimiento NOM-035/037-STPS, revisión IMSS/INFONAVIT, clasificación de trabajadores de plataformas digitales, redacción de escritos laborales, y calendario de plazos fatales. Incluye agente vigilante-plazos-laborales para monitoreo de vencimientos.",
   "author": {
     "name": "Softlaw S.A. de C.V."

@@ -30,7 +30,7 @@ Este no es un perfil de práctica jurídica — es el mapa de conectividad. Regi
 | Definely | [✓ / ✗ / ⚪] | [FECHA] | |
 | CJJ — boletín público | [✓ / ✗ / ⚪] | [FECHA] | [Sin auth] |
 | CJJ — Portal Ciudadano | [✓ / ✗ / ⚪] | [FECHA] | [Credenciales: [PLACEHOLDER — configuradas / pendientes]] |
-| MXLegal (STJJ) | [✓ / ✗ / ⚪] | [FECHA] | [Sin auth — 82 572 sentencias] |
+| MXLegal (STJJ) | ⛔ no disponible | 2026-12-12 | El STJJ exige reCAPTCHA; conector deshabilitado |
 
 **Leyenda:** ✓ verificado con llamada real · ✗ falla · ⚪ configurado, no probado
 
@@ -55,11 +55,14 @@ Para búsquedas de patentes (arte previo, FTO, análisis de reivindicaciones). N
 
 ### MXLegal (STJJ)
 
-- `search_stjj(page)` — lista sentencias (15/página, 5 505 páginas).
-- `get_stjj_summary(id)` — **texto legible** del resumen IA (~1-3 KB). Usar para leer y analizar.
+**No disponible desde el 12-12-2026.** El backend público de sentencias del STJJ ahora exige reCAPTCHA; un conector automatizado no debe evadirlo, así que las tres herramientas responden con error sin hacer red. Si el STJJ retira el CAPTCHA, se reactiva en `servers/mx-legal/index.js` (`DISABLED`).
+
+Herramientas (deshabilitadas):
+- `search_stjj(page)` — listaba sentencias.
+- `get_stjj_summary(id)` — resumen del STJJ.
 - `get_stjj_download_url(id)` — URL de descarga del PDF. **No descarga ni lee el PDF** — solo provee la URL para que el usuario descargue manualmente si necesita el documento completo.
 
-Al citar una sentencia STJJ, incluir siempre: número de toca, sala, fecha, holding (de `get_stjj_summary`) y URL (de `get_stjj_download_url`).
+Mientras esté deshabilitado: citar sentencias del STJJ solo con los datos que aporte el usuario (toca, sala, fecha, sentido) y marcar `[user provided]` o `[verificar]`.
 
 ### Slack
 
