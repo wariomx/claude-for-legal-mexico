@@ -10,7 +10,7 @@ description: >
   Disparador: "qué publicó el DOF", "novedades DOF", "alertas regulatorias",
   o por calendario semanal.
 model: sonnet
-tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__*"]
+tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__slack_send_message"]
 ---
 
 # Agente Monitor DOF

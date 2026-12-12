@@ -61,11 +61,10 @@ tanto, usar solo el boletín público (`get_boletin`) o pedirle el expediente.
 
 **Base URL:** `https://nilo.cjj.gob.mx/api/v1`
 
-Endpoints de catálogo (para consulta directa vía WebFetch como respaldo):
+Endpoints que usa el servidor CJJ (referencia; no llamarlos por WebFetch ni pedir la contraseña al usuario — el login lo hace solo el servidor con el `userConfig`):
 
 | Endpoint | Auth | Descripción |
 |---|---|---|
-| `POST /auth/sign_in` | Raw token | Login — body: `{"email","password","app_id":2}` |
 | `GET /matters/get_all_matters` | Bearer token | 7 materias judiciales |
 | `GET /catalogs/municipalities` | Raw token | 125 municipios |
 | `GET /judicial_parties/list` | Raw token | 54 partidos judiciales |

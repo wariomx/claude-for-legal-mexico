@@ -16,7 +16,7 @@
 const https = require('https');
 const readline = require('readline');
 
-const SERVER_VERSION = '1.2.0';
+const SERVER_VERSION = '1.3.0';
 const NILO_BASE = 'https://nilo.cjj.gob.mx/api/v1';
 const BOLETIN_BASE = 'https://api.cjj.gob.mx/bulletin';
 const ALLOWED_HOSTS = new Set(['nilo.cjj.gob.mx', 'api.cjj.gob.mx']);
@@ -177,6 +177,11 @@ function buildNiloUrl(path) {
   return url.toString();
 }
 
+// Minúsculas y sin acentos, para comparar nombres de partes.
+function norm(text) {
+  return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
 async function catalogo(path, label) {
   if (!CJJ_PUBLIC_TOKEN) {
     throw new Error('CJJ_PUBLIC_TOKEN no configurado (userConfig cjj_public_token).');
@@ -211,10 +216,20 @@ const TOOLS = [
           pattern: '^\\d{4}-\\d{2}-\\d{2}$',
           description: 'Fecha en formato YYYY-MM-DD',
         },
+        expediente: {
+          type: 'string',
+          description: 'Opcional. Devuelve solo los registros cuyo EXP coincide exactamente (ej. "123/2026").',
+        },
+        parte: {
+          type: 'string',
+          description:
+            'Opcional. Devuelve solo los registros cuyo actor o demandado contiene este texto ' +
+            '(sin distinguir mayúsculas ni acentos). Úsalo siempre que busques a una parte: evita respuestas truncadas.',
+        },
       },
       required: ['judged', 'date'],
     },
-    async call({ judged, date }) {
+    async call({ judged, date, expediente, parte }) {
       if (!JUZGADO_RE.test(String(judged))) {
         throw new Error('judged inválido: usa M01–M10 u OM01–OM09.');
       }
@@ -223,7 +238,45 @@ const TOOLS = [
       }
       const url = `${BOLETIN_BASE}/zmg_date?judged=${encodeURIComponent(judged)}&date=${encodeURIComponent(date)}`;
       const res = await httpRequest(url);
-      return ensureOk(res, 'Boletín API');
+      const body = ensureOk(res, 'Boletín API');
+      const all = Array.isArray(body?.data) ? body.data : null;
+      if (!all) return body;
+      let rows = all;
+      if (expediente) {
+        const exp = String(expediente).trim();
+        rows = rows.filter((x) => String(x.EXP || '').trim() === exp);
+      }
+      if (parte) {
+        const needle = norm(parte);
+        rows = rows.filter((x) => norm(`${x.act_names || ''} ${x.dem_names || ''}`).includes(needle));
+      }
+      // Truncado por registro completo, nunca a media cadena.
+      const kept = [];
+      let size = 0;
+      for (const row of rows) {
+        const len = JSON.stringify(row).length + 1;
+        if (size + len > MAX_OUTPUT_CHARS - 400) break;
+        kept.push(row);
+        size += len;
+      }
+      const omitidos = rows.length - kept.length;
+      return {
+        success: body.success,
+        juzgado: judged,
+        fecha: date,
+        total_del_dia: all.length,
+        coinciden: rows.length,
+        devueltos: kept.length,
+        incompleto: omitidos > 0,
+        ...(omitidos > 0
+          ? {
+              aviso:
+                `BARRIDO INCOMPLETO: se omitieron ${omitidos} registros por tamaño. ` +
+                'Repite la consulta con el filtro `expediente` o `parte`; no reportes "sin coincidencias".',
+            }
+          : {}),
+        data: kept,
+      };
     },
   },
   {
@@ -337,10 +390,10 @@ const TOOLS = [
 const TOOL_MAP = Object.fromEntries(TOOLS.map((t) => [t.name, t]));
 
 function renderResult(tool, result) {
-  let text = typeof result === 'string' ? result : JSON.stringify(result, null, 2);
+  let text = typeof result === 'string' ? result : JSON.stringify(result);
   if (text.length > MAX_OUTPUT_CHARS) {
     const extra = text.length - MAX_OUTPUT_CHARS;
-    text = `${text.slice(0, MAX_OUTPUT_CHARS)}\n…[truncado: ${extra} caracteres]`;
+    text = `${text.slice(0, MAX_OUTPUT_CHARS)}\n…[truncado: ${extra} caracteres — RESPUESTA INCOMPLETA, acota la consulta]`;
   }
   return tool.untrusted ? `${UNTRUSTED_BANNER}\n${text}` : text;
 }

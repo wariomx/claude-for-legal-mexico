@@ -8,7 +8,7 @@ description: >
   Disparador: "vigila los plazos", "que vence esta semana", "revision de
   asuntos laborales", "estado del portafolio laboral", o por calendario.
 model: sonnet
-tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_Slack__*"]
+tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_Slack__slack_send_message"]
 ---
 
 # Agente Vigilante de Plazos Laborales

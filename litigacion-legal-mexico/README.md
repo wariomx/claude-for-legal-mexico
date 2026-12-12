@@ -182,28 +182,28 @@ Disenado para ser util sin nada conectado. Si/cuando quieras obtener documentos 
 
 Copiar `.env.example` a `.env` en la raiz del repositorio y configurar:
 
-```bash
-cp .env.example .env
-# Editar .env con tus valores reales
+Las credenciales del CJJ no van en `.env`: se guardan en la configuracion del plugin de conectores.
+
+```
+/plugin configure conectores-legal-mexico@claude-for-legal-mexico
 ```
 
-| Variable | Requerida | Descripcion |
+(o, desde la terminal, `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico --values-stdin` y pegar un JSON con los valores).
+
+| Valor | Requerido | Descripcion |
 |---|---|---|
-| `CJJ_NILO_EMAIL` | Para Jalisco | Correo del Portal Ciudadano CJJ |
-| `CJJ_NILO_PASSWORD` | Para Jalisco | Contrasena del Portal Ciudadano CJJ |
-| `CJJ_NILO_PUBLIC_TOKEN` | Para Jalisco | Token publico del API Nilo (proporcionado al registrarse en el portal) |
-
-La API key de LegalDataHunter se configura por separado via keychain (ver seccion Integraciones arriba) — no va en `.env`.
-
-**Nunca commitear `.env` al repositorio.** El `.gitignore` ya excluye `.env`, `.env.local` y `.env.production`.
+| `cjj_email` | Para Jalisco | Correo del Portal Ciudadano CJJ |
+| `cjj_password` | Para Jalisco | Contrasena del Portal Ciudadano CJJ |
+| `cjj_public_token` | Para Jalisco | Token publico del API Nilo (proporcionado al registrarse en el portal) |
+| `legaldatahunter_api_key` | Opcional | Clave de LegalDataHunter |
 
 ### Registro en el Portal Ciudadano CJJ
 
 Para usar `revision-expedientes-jalisco` con acceso autenticado:
 
 1. Registrarse en [ciudadano.cjj.gob.mx](https://ciudadano.cjj.gob.mx)
-2. Configurar `CJJ_NILO_EMAIL` y `CJJ_NILO_PASSWORD` en `.env`
-3. El skill obtiene un JWT automaticamente al ejecutarse
+2. Configurar `cjj_email`, `cjj_password` y `cjj_public_token` con `/plugin configure conectores-legal-mexico@claude-for-legal-mexico`
+3. El servidor CJJ obtiene el JWT automaticamente; el acceso es de solo lectura
 
 El skill `boletin-monitor` NO requiere registro — usa la API publica del boletin.
 

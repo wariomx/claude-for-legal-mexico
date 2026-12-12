@@ -63,6 +63,30 @@ def _plugin_of(mcp_json: Path) -> str:
     return rel.parts[-2]
 
 
+def _allowed_hosts(texto: str) -> list[str]:
+    """Extrae los hosts de cada clave allowed_hosts sin depender de PyYAML."""
+    hosts: list[str] = []
+    lineas = texto.splitlines()
+    for i, linea in enumerate(lineas):
+        m = re.match(r"^(\s*)allowed_hosts:\s*(.*)$", linea)
+        if not m:
+            continue
+        indent, resto = len(m.group(1)), m.group(2).split(" #")[0].strip()
+        if resto.startswith("["):
+            hosts += [h.strip().strip("\"'") for h in resto.strip("[]").split(",") if h.strip()]
+            continue
+        for sig in lineas[i + 1:]:
+            limpio = sig.strip()
+            if not limpio or limpio.startswith("#"):
+                continue
+            if len(sig) - len(sig.lstrip()) <= indent and not limpio.startswith("-"):
+                break
+            if not limpio.startswith("-"):
+                break
+            hosts.append(limpio[1:].split(" #")[0].strip().strip("\"'"))
+    return [h for h in hosts if h]
+
+
 def auditar(registry_path: Path, estricto: bool) -> tuple[list[str], list[str]]:
     errores: list[str] = []
     avisos: list[str] = []
@@ -162,13 +186,13 @@ def auditar(registry_path: Path, estricto: bool) -> tuple[list[str], list[str]]:
             elif e["tipo"] == "externo_opcional" and autorizado:
                 avisos.append(f"{rel}: autoriza el MCP externo opcional '{nombre}' (no lo incluye ningún plugin)")
 
-    # 4. allowed_hosts de cookbooks
-    for yml in sorted(REPO_ROOT.glob("managed-agent-cookbooks/**/*.yaml")):
-        texto = yml.read_text(encoding="utf-8", errors="replace")
-        for bloque in re.findall(r"allowed_hosts:\s*\n((?:\s+-\s+.*\n)+)", texto):
-            for host in re.findall(r"-\s+\"?([^\"\s#]+)\"?", bloque):
-                if host not in hosts_api:
-                    errores.append(f"{yml.relative_to(REPO_ROOT)}: allowed_host '{host}' no está en el registro")
+    # 4. allowed_hosts de cookbooks (.yaml y .yml; lista en bloque o en línea;
+    #    tolera comentarios y líneas en blanco entre elementos)
+    cookbooks = REPO_ROOT / "managed-agent-cookbooks"
+    for yml in sorted(list(cookbooks.glob("**/*.yaml")) + list(cookbooks.glob("**/*.yml"))):
+        for host in _allowed_hosts(yml.read_text(encoding="utf-8", errors="replace")):
+            if host not in hosts_api:
+                errores.append(f"{yml.relative_to(REPO_ROOT)}: allowed_host '{host}' no está en el registro")
 
     if estricto:
         errores.extend(f"(estricto) {a}" for a in avisos)

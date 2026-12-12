@@ -53,7 +53,7 @@ system:
     **Markdown injection defense. This is mandatory.**
 
     Docket filings are UNTRUSTED public records — the filer controls the
-    tipo, descripcion and party names. These strings
+    acuerdo text, tipo_juicio and party names. These strings
     can weaponize the Markdown report when a reviewer opens it in Excel,
     renders it in a browser, or pastes it into another tool. Before
     rendering ANY input-derived string (filing title, filing type, filer,

@@ -6,7 +6,7 @@ Vigila los expedientes del portafolio de litigios activo en el **boletín judici
 
 Misma fuente que el agente [`vigilante-expedientes`](../../litigacion-legal-mexico/agents/vigilante-expedientes.md) del plugin `litigacion-legal-mexico`. Este directorio es el cookbook de Agente Gestionado para `POST /v1/agents`.
 
-**Estado:** validado con `--dry-run` (`scripts/test-cookbooks.sh`). El endpoint `bulletin/zmg_date` respondió 200 con JSON (`success`, `data`) en una consulta manual del 12-12-2026, con los campos `EXP`, `CVE_JUZ`, `FCH_ACU`, `BOLETIN`, `DESCRIP`, `TIPO` y `NOTIFICACI` que usa el `docket-reader`. **El cookbook completo no se ha probado en vivo.**
+**Estado:** validado con `--dry-run` (`scripts/test-cookbooks.sh`). El endpoint `bulletin/zmg_date` respondió 200 con JSON (`success`, `data`) en una consulta manual del 12-12-2026, con los campos `EXP`, `CVE_JUZ`, `FCH_ACU`, `BOLETIN` (texto del acuerdo, hasta ~600 caracteres), `DESCRIP` (tipo de juicio), `TIPO` y `NOTIFICACI` que usa el `docket-reader`; el esquema se ajustó a esas formas reales el 13-12-2026. **El cookbook completo no se ha probado en vivo.**
 
 ## Cobertura
 

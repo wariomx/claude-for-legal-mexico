@@ -8,7 +8,7 @@ description: >
   "nuevas actuaciones", "revision de expedientes", "que vence", "estado de
   expedientes", o por calendario.
 model: sonnet
-tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_CJJ__*", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__*"]
+tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_CJJ__*", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__slack_send_message"]
 ---
 
 # Agente Vigilante de Expedientes
@@ -48,7 +48,8 @@ No hay en este repo un MCP del Poder Judicial de la Federación, del Semanario J
    a) **Boletin publico (sin auth):** `mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged, date)`
       - Juzgados mercantiles ZMG: M01-M07, M09-M10, OM01-OM09 (18 juzgados)
       - Devuelve: EXP, CVE_JUZ, FCH_ACU, BOLETIN, DESCRIP, act_names, dem_names, TIPO, NOTIFICACI
-      - Usar para deteccion rapida de nuevas actuaciones por nombre de parte
+      - Pasar siempre el filtro `expediente` (o `parte`): el servidor devuelve solo esos registros
+      - Si la respuesta trae `incompleto: true` o `…[truncado`, el barrido esta incompleto: reportarlo asi, nunca como "sin actuaciones nuevas"
       - Logica compartida con `/litigacion-legal-mexico:boletin-monitor`
 
    b) **Portal Ciudadano CJJ (auth via Nilo):** `mcp__plugin_conectores-legal-mexico_CJJ__fetch(method, path)` / `mcp__plugin_conectores-legal-mexico_CJJ__login()`

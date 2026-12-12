@@ -19,9 +19,10 @@ Revisa el Diario Oficial de la Federación con un calendario, filtra las publica
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
-export GDRIVE_MCP_URL=...   # opcional: donde vive la configuración del equipo
 ../../scripts/deploy-managed-agent.sh reg-monitor
 ```
+
+No requiere variables de MCP: la configuración del equipo se lee del perfil de `regulatorio-legal-mexico` en disco.
 
 ## Eventos de steering
 
@@ -34,7 +35,7 @@ El contenido del DOF es **entrada no confiable** para el agente. Aislamiento en 
 | Nivel | ¿Toca contenido no confiable? | Herramientas | Conectores |
 |---|---|---|---|
 | **`feed-reader`** | **Sí** | `Read`, `Grep`, `web_fetch` (solo `sidof.segob.gob.mx`) | Ninguno |
-| `materiality-filter` / orquestador | No | `Read`, `Grep`, `Glob` (filtro); `Read`, `Grep`, `Glob`, `Agent` (orquestador) | gdrive (solo el orquestador) |
+| `materiality-filter` / orquestador | No | `Read`, `Grep`, `Glob` (filtro); `Read`, `Grep`, `Glob`, `Agent` (orquestador) | Ninguno |
 | **`digest-writer`** (único con Write) | No | `Read`, `Write`, `Edit` | Ninguno |
 
 `feed-reader` devuelve JSON validado por esquema y con longitudes acotadas. `materiality-filter` es cómputo puro sobre ese JSON y la configuración de `regulatorio-legal-mexico` en disco. `digest-writer` produce `./out/reg-digest-<AAAA-MM-DD>.md` y emite un `handoff_request` para la entrega por Slack.

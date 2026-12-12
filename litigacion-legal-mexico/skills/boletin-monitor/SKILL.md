@@ -92,10 +92,14 @@ Obtener del usuario:
 ### Paso 2 — Consulta
 
 Para cada juzgado × fecha:
-1. Llamar `mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged="{código}", date="{fecha}")`
-2. Filtrar registros donde `act_names` o `dem_names` contengan el nombre
-   buscado (búsqueda case-insensitive, matching parcial, tolerante a diacríticos)
-3. Acumular matches
+1. Llamar `mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged="{código}", date="{fecha}", parte="{nombre buscado}")`.
+   El servidor filtra por actor o demandado sin distinguir mayúsculas ni acentos
+   (para un expediente concreto usar `expediente="123/2026"`).
+2. Revisar `incompleto` en la respuesta. Si es `true` (o el texto trae
+   `…[truncado`), el barrido de ese juzgado y fecha está **incompleto**: acotar
+   el filtro y repetir; si sigue incompleto, reportarlo como "barrido incompleto",
+   **nunca** como "sin coincidencias".
+3. Acumular matches (`data`); `total_del_dia` y `coinciden` van al reporte
 
 **Manejo de errores:**
 - Si el endpoint devuelve error o array vacío para un juzgado/fecha, registrar
