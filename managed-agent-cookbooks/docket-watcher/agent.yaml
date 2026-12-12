@@ -1,35 +1,41 @@
-# Docket Watcher — managed-agent cookbook
+# Docket Watcher (vigilante de expedientes) — managed-agent cookbook
 #
-# Same agent as the `docket-watcher` agent in the litigation-legal Claude Code
-# plugin. This manifest resolves the canonical system prompt and skills against
-# the plugin on disk so there is one source of truth.
+# Mismo agente que `vigilante-expedientes` del plugin litigacion-legal-mexico.
+# Este manifiesto resuelve el system prompt y las skills contra el plugin en
+# disco para que exista una sola fuente de verdad.
+#
+# Alcance: SOLO el boletín público del Consejo de la Judicatura de Jalisco
+# (juzgados mercantiles de la ZMG). El Portal Ciudadano autenticado (Nilo) se
+# queda en el agente local del plugin: un worker headless que lee texto judicial
+# no confiable no debe tener credenciales ni un `fetch` de método y ruta libres.
 
 name: docket-watcher
 model: claude-opus-4-7
 
 system:
-  file: ../../litigation-legal/agents/docket-watcher.md
+  file: ../../litigacion-legal-mexico/agents/vigilante-expedientes.md
   append: |
-    You are running headless behind the platform team's workflow engine.
-    Produce files in ./out/; do not assume an interactive session. Prepend the
-    work-product header from the deploying team's litigation-legal CLAUDE.md.
+    Corres headless detrás del motor de flujo de trabajo del equipo de
+    plataforma. Escribe archivos en ./out/; no supongas una sesión interactiva.
+    Antepón el encabezado de producto de trabajo del CLAUDE.md de
+    litigacion-legal-mexico del equipo que despliega.
 
-    Your output is a lead, not a legal conclusion. Computed deadlines are
-    leads, not calendar entries. Court deadline rules vary by jurisdiction,
-    court, judge, and local rule, and are routinely modified by standing
-    order or case-specific case management order. Missing a court deadline
-    has malpractice consequences. A licensed attorney verifies every computed
-    deadline against the court's actual rules and any case-specific orders
-    before it is docketed.
+    En este despliegue la única fuente de actuaciones es el boletín público
+    del CJJ, que consulta el worker `docket-reader`. No hay Portal Ciudadano,
+    ni PJF, ni SCJN: si un asunto no es de un juzgado mercantil de la ZMG
+    (M01–M07, M09–M10, OM01–OM09), repórtalo como "sin fuente en este
+    despliegue" — nunca como "sin actuaciones nuevas".
 
-    Filing classifications are heuristic. A filing the agent misclassifies
-    can produce a wrong deadline rule. The docketing attorney reads the
-    filing. Do not soften these guardrails in the report to make the output
-    read cleaner — loud is correct.
+    Tu salida es una pista, no una conclusión jurídica. Los plazos calculados
+    son pistas, no asientos de agenda: dependen de la vía, la etapa, el juez y
+    los acuerdos del propio expediente. Un abogado con cédula verifica cada
+    plazo contra la ley procesal y los autos antes de asentarlo. Las
+    clasificaciones de actuaciones son heurísticas. No suavices estas
+    advertencias para que el reporte se lea más limpio.
 
 tools:
-  # Orchestrator is scoped to local-only tools; MCP and web_fetch are held by
-  # the subagent leaves (see callable_agents).
+  # El orquestador solo tiene herramientas locales; web_fetch lo tiene la hoja
+  # docket-reader (ver callable_agents).
   - type: agent_toolset_20260401
     default_config: { enabled: false }
     configs:
@@ -37,15 +43,12 @@ tools:
       - { name: grep, enabled: true }
       - { name: glob, enabled: true }
 
-mcp_servers:
-  - { type: url, name: trellis,       url: "${TRELLIS_MCP_URL}" }
-  - { type: url, name: courtlistener, url: "${COURTLISTENER_MCP_URL}" }
-  - { type: url, name: gdrive,        url: "${GDRIVE_MCP_URL}" }
+mcp_servers: []
 
 skills:
-  - { from_plugin: ../../litigation-legal }
+  - { from_plugin: ../../litigacion-legal-mexico }
 
 callable_agents:
   - { manifest: ./subagents/docket-reader.yaml }
   - { manifest: ./subagents/deadline-mapper.yaml }
-  - { manifest: ./subagents/tracker-writer.yaml }   # only leaf with Write
+  - { manifest: ./subagents/tracker-writer.yaml }   # única hoja con Write

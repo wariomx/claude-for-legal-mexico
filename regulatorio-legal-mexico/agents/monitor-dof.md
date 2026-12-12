@@ -27,7 +27,7 @@ Los cambios regulatorios publicados en el DOF crean obligaciones de cumplimiento
 
 ## Integraciones
 
-Requiere MCP de DOF (`mcp__dof__*`) para acceso directo. Si no está disponible, usar `WebFetch` contra `https://www.dof.gob.mx` — advertir al usuario que el acceso directo vía MCP produce resultados más completos.
+Requiere MCP de DOF (`mcp__dof__*`) para acceso directo. Si no está disponible, usar `WebFetch` contra la API pública del SIDOF (Segob): `https://sidof.segob.gob.mx/dof/sidof/notas/DD-MM-AAAA` para el índice del día y `https://sidof.segob.gob.mx/notas/docFuente/<codNota>` para el documento. No usar `www.dof.gob.mx` como fuente automatizada: su certificado falló al consultarlo el 12-12-2026.
 
 Si Slack MCP no está disponible, escribir el reporte en `./out/monitor-dof-<fecha>.md` y notificar al usuario. No fallar silenciosamente.
 

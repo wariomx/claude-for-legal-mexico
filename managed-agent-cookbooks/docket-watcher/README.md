@@ -1,58 +1,58 @@
-# Docket Watcher — managed-agent template
+# Docket Watcher (vigilante de expedientes) — cookbook de agente gestionado
 
-## Overview
+## Resumen
 
-Monitors court dockets for matters in the active litigation portfolio. Trellis covers state trial courts; CourtListener / PACER covers federal. For each active matter the agent pulls new filings since the last check, maps filing types to candidate deadlines, cross-references against the matter's history and open deliverables, and produces a docket status report plus a structured deadline feed.
+Vigila los expedientes del portafolio de litigios activo en el **boletín judicial público del Consejo de la Judicatura del Estado de Jalisco**. Por cada asunto activo obtiene las actuaciones publicadas desde la última revisión, les asigna plazos procesales candidatos, las cruza contra el historial y los entregables del asunto, y produce un reporte de expedientes más un archivo estructurado de plazos.
 
-Same source as the [`docket-watcher`](../../litigation-legal/agents/docket-watcher.md) agent in the litigation-legal Claude Code plugin — this directory is the Managed Agent cookbook for `POST /v1/agents`.
+Misma fuente que el agente [`vigilante-expedientes`](../../litigacion-legal-mexico/agents/vigilante-expedientes.md) del plugin `litigacion-legal-mexico`. Este directorio es el cookbook de Agente Gestionado para `POST /v1/agents`.
 
-## ⚠️ Before you deploy
+**Estado:** validado con `--dry-run` (`scripts/test-cookbooks.sh`). **No se ha probado en vivo.**
 
-- **Computed deadlines are leads, not calendar entries.** Court deadline rules vary by jurisdiction, court, judge, and local rule, and can be modified by standing order or case-specific case management order. Missing a court deadline has malpractice consequences. A licensed attorney verifies every computed deadline against the court's actual rules and any case-specific orders before it is docketed. The agent is upstream of that decision, not a substitute for it.
-- **Filing classifications are heuristic.** A filing the agent misclassifies — an administrative motion read as a dispositive motion, a stipulation read as a discovery dispute — can produce a wrong deadline rule. Read the filing; do not trust the label.
-- **An unknown court is not a default.** If the jurisdiction-rule table does not cover a court, the mapper must produce `confidence: low` + `needs_verification: true`, never a silent default. If you see a confident deadline on an obscure court, treat the rule table as stale until proven otherwise.
-- **A quiet docket is not a clean docket.** Clerks docket late. Minute entries sometimes arrive days after the event. "No new filings" is a statement about the feed, not a statement about the case.
+## Cobertura
 
-## Deploy
+| Fuente | En este cookbook | Dónde sí está |
+|---|---|---|
+| Boletín público del CJJ, juzgados mercantiles de la ZMG (M01–M07, M09–M10, OM01–OM09) | ✅ vía `web_fetch` a `api.cjj.gob.mx`, sin credenciales | — |
+| Portal Ciudadano del CJJ (Nilo, autenticado) | ❌ | Agente local del plugin, con el conector CJJ de `conectores-legal-mexico` |
+| Otros juzgados de Jalisco, tribunales federales (PJF), SCJN | ❌ | No hay fuente por URL disponible; el reporte los marca "sin fuente en este despliegue" |
+
+El portal autenticado queda fuera a propósito: un worker headless que lee texto judicial no confiable no debe tener las credenciales del abogado ni una herramienta `fetch` de método y ruta libres.
+
+## ⚠️ Antes de desplegar
+
+- **Los plazos calculados son pistas, no asientos de agenda.** Dependen de la vía, la etapa, el juez y los acuerdos de cada expediente, que pueden fijar plazos que prevalecen sobre los legales. Perder un plazo procesal tiene consecuencias de responsabilidad profesional. Un abogado con cédula verifica cada plazo antes de asentarlo. Todos los plazos de este pipeline salen con `needs_verification: true`.
+- **La clasificación de actuaciones es heurística.** Lee el acuerdo; no confíes en la etiqueta del boletín.
+- **Un boletín vacío no es un expediente quieto.** Solo dice que no se publicó nada en el boletín consultado.
+- **Datos de terceros.** El boletín trae todos los asuntos del juzgado del día, con nombres de partes. `docket-reader` filtra al expediente del asunto y no devuelve nada más.
+
+## Despliegue
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
-export TRELLIS_MCP_URL=...
-export COURTLISTENER_MCP_URL=...
-export GDRIVE_MCP_URL=...
 ../../scripts/deploy-managed-agent.sh docket-watcher
 ```
 
-## Steering events
+No requiere variables de MCP: la única fuente es el endpoint público del boletín.
 
-See [`steering-examples.json`](./steering-examples.json).
+## Eventos de steering
 
-## Security & handoffs
+Ver [`steering-examples.json`](./steering-examples.json).
 
-Court filings are public records, but they are also UNTRUSTED INPUT. The filer controls the text and can embed prompts, URLs, and instructions aimed at the agent. Three-tier isolation:
+## Seguridad y handoffs
 
-| Tier | Touches filings? | Tools | Connectors |
+El boletín es un registro público, pero también es ENTRADA NO CONFIABLE: quien promueve controla el texto y puede incrustar prompts, URLs e instrucciones. Aislamiento en tres niveles:
+
+| Nivel | ¿Toca el boletín? | Herramientas | Conectores |
 |---|---|---|---|
-| **`docket-reader`** | **Yes** | `Read`, `Grep` only | trellis, courtlistener (read-only) |
-| `deadline-mapper` / Orchestrator | No — sees structured JSON only | `Read`, `Grep`, `Glob`, `Agent` | gdrive (jurisdiction config, read-only) |
-| **`tracker-writer`** (Write-holder) | No | `Read`, `Write`, `Edit` | None |
+| **`docket-reader`** | **Sí** | `Read`, `Grep`, `web_fetch` (solo `api.cjj.gob.mx`) | Ninguno |
+| `deadline-mapper` / orquestador | No: solo ve JSON estructurado | `Read`, `Grep` (mapper); `Read`, `Grep`, `Glob`, `Agent` (orquestador) | Ninguno |
+| **`tracker-writer`** (único con Write) | No | `Read`, `Write`, `Edit` | Ninguno |
 
-`docket-reader` returns length-capped, schema-validated JSON. `deadline-mapper` has no MCP and no web — it applies rules the deploying team has configured. `tracker-writer` produces `./out/docket-report-<date>.md` and `./out/deadlines.yaml` and never sees raw filings.
+`docket-reader` devuelve JSON validado por esquema y con longitudes acotadas. `deadline-mapper` no tiene MCP ni web y solo aplica la tabla de reglas copiada de `vigilante-expedientes` (Código de Comercio, Ley de Amparo, CNPCF, LFT). `tracker-writer` produce `./out/docket-report-<fecha>.md` y `./out/deadlines.yaml` y nunca ve el boletín crudo.
 
-## Adaptation notes
+## Notas de adaptación
 
-This cookbook is a starting point. It will not work in production until you have done the following:
-
-- **Set the MCP URLs.** `TRELLIS_MCP_URL` and `COURTLISTENER_MCP_URL` must point at your deployment's endpoints, with whatever authentication your platform requires. `GDRIVE_MCP_URL` (or a substitute) points at wherever your jurisdiction-rule tables live.
-- **Load the portfolio.** The agent reads `matters/_log.yaml` plus the per-matter `docket_id` and `court` from the deploying team's litigation-legal configuration. If your docketing system is the source of truth, front it with an MCP or a scheduled sync into the config path.
-- **Configure jurisdiction rules.** Ship the deadline-mapper a local-rule table for every court in your portfolio. Federal rules you can encode once; state trial courts and individual judges are where the landmines live. An unknown court should produce `confidence: low` + `needs_verification: true`, never a silent default.
-- **Wire delivery.** Decide where the output goes: your docketing system ingests `./out/deadlines.yaml`; the narrative report goes to Slack, email, or your matter management workspace; critical flags route to whoever you want woken up.
-- **Set the schedule.** Weekly for most matters; daily for anything with a hearing inside 14 days, any `trial` or late-`discovery` posture, or any `risk: critical` matter.
-
-## Computed deadlines are leads, not calendar entries
-
-**The computed deadlines this agent produces require human verification against the controlling local rule, standing order, and case management order before they are calendared. Missing a court deadline has malpractice consequences. This agent surfaces deadlines; a human verifies and dockets them.**
-
-Every deadline carries `confidence` and `needs_verification` fields. The report segregates low-confidence entries and stamps a verification callout on anything not derived from an unambiguous federal rule. Treat that as the minimum — not the ceiling — of human review. Judges override defaults by individual order, local rules change, and the date the clerk actually docketed service may differ from the date the docket displays.
-
-**Not guaranteed:** this agent recommends a deadline; the docketing attorney confirms against the controlling rule and books the date.
+- **Carga el portafolio.** El agente lee `matters/_log.yaml` del perfil de `litigacion-legal-mexico`; cada asunto necesita `expediente` y clave de juzgado (`cve_juz`).
+- **Calendario de días inhábiles.** El mapper no tiene el calendario del tribunal; si lo agregas a la configuración, cítalo en `rule_basis`. Aun así, cada plazo se verifica.
+- **Entrega.** Tu sistema de control de expedientes ingiere `./out/deadlines.yaml`; el reporte narrativo va a Slack, correo o tu espacio de asuntos.
+- **Calendario.** Semanal por defecto; diario para asuntos con audiencia dentro de 14 días, periodo probatorio, plazo de amparo corriendo o `risk: critical`.
