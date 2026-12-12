@@ -34,15 +34,6 @@
       }
     },
     {
-      "name": "corporate-legal",
-      "displayName": "Corporate Legal",
-      "source": "./corporate-legal",
-      "description": "Runs M&A diligence at scale with cited tabular review, builds disclosure schedules and closing checklists, drafts board consents and minutes in house format, and tracks entity compliance deadlines across jurisdictions.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "conectores-legal-mexico",
       "displayName": "Conectores Legal México",
       "source": "./conectores-legal-mexico",
@@ -67,15 +58,6 @@
       "description": "Práctica civil mexicana — revisión de contratos de arrendamiento de inmuebles, compraventa y promesa, contratos civiles (mutuo, comodato, donación, mandato, prestación de servicios, obra), garantías (hipoteca, fianza civil, prenda, obligado solidario) y cómputo de prescripción, con marco legal parametrizado por entidad federativa (código civil local, CCF supletorio) y seguimiento de la transición al CNPCF.",
       "author": {
         "name": "Softlaw S.A. de C.V."
-      }
-    },
-    {
-      "name": "employment-legal",
-      "displayName": "Employment Legal",
-      "source": "./employment-legal",
-      "description": "Reviews hires and terminations for jurisdiction-specific risk flags, classifies workers against the controlling state test, tracks leave deadlines before they're missed, runs internal investigations, and drafts policies with state supplements where the law differs.",
-      "author": {
-        "name": "Anthropic"
       }
     },
     {
@@ -142,15 +124,6 @@
       }
     },
     {
-      "name": "litigation-legal",
-      "displayName": "Litigation Legal",
-      "source": "./litigation-legal",
-      "description": "Manages the litigation portfolio — matters, deadlines, holds, demands, outside counsel — and does the work: claim charts (patent and civil), chronologies, depo prep, privilege logs, brief drafting. Adapts to how you work litigation: in-house, firm, or solo.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "litigacion-legal-mexico",
       "displayName": "Litigación Legal México",
       "source": "./litigacion-legal-mexico",
@@ -182,15 +155,6 @@
       "displayName": "Legal Builder Hub",
       "source": "./legal-builder-hub",
       "description": "Finds, evaluates, and installs community legal skills — with a security review gate before anything lands in your environment.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
-      "name": "ip-legal",
-      "displayName": "IP Legal",
-      "source": "./ip-legal",
-      "description": "Runs first-pass trademark clearance and freedom-to-operate triage, screens invention disclosures for initial patentability, drafts and triages cease-and-desist letters and DMCA takedowns (send and respond), checks open source compliance, reviews IP clauses, and tracks registrations and renewal deadlines.",
       "author": {
         "name": "Anthropic"
       }
