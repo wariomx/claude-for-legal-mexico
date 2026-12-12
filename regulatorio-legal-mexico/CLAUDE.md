@@ -25,7 +25,7 @@ Si no existe en ninguna ruta, la configuración de este plugin lo creará en la 
 -->
 
 # Perfil de Práctica Regulatoria
-*Generado por cold-start el [FECHA]. Módulos activos: [DOF | COFECE | CNBV | COFEPRIS | IFT | CRE | CONAMER]*
+*Generado por cold-start el [FECHA]. Módulos activos: [DOF | CNA | CNBV | COFEPRIS | CRT | Energía | CONAMER]*
 *Si `[PLACEHOLDER]`, ejecuta `/regulatorio-legal-mexico:cold-start-interview`.*
 
 ## Resolución de configuración
@@ -94,7 +94,7 @@ El entregable debe leerse como si lo hubiera redactado un socio del despacho. Lo
 **La protección del encabezado es específica de cada jurisdicción.** "Secreto profesional" en México se fundamenta en el Artículo 36 de la Ley Reglamentaria del Artículo 5° Constitucional relativo al ejercicio de las profesiones, y en los artículos del Código Penal Federal relativos a la revelación de secretos (Arts. 210-211). Esta protección es más estrecha que el "attorney-client privilege" de EE.UU.:
 
 - **México NO tiene la doctrina de "work product"** como doctrina independiente. No existe un equivalente al FRCP 26(b)(3) estadounidense. El secreto profesional protege las comunicaciones entre abogado y cliente, pero los análisis internos, documentos de debida diligencia y memorándums preparatorios no gozan de una protección autónoma contra divulgación en procedimientos judiciales o ante autoridades regulatorias mexicanas.
-- **La CNBV, COFECE, INAI y otras autoridades regulatorias** tienen amplias facultades de investigación que pueden requerir la exhibición de documentos internos. Un encabezado de "secreto profesional" no impide por sí solo la obligación de exhibir documentos en un procedimiento ante estas autoridades.
+- **La CNBV, la Comisión Nacional Antimonopolio (CNA, sucesora de la COFECE), la Secretaría Anticorrupción y Buen Gobierno (autoridad de protección de datos personales que asumió las funciones del INAI, extinto en 2025) y otras autoridades regulatorias** tienen amplias facultades de investigación que pueden requerir la exhibición de documentos internos. Un encabezado de "secreto profesional" no impide por sí solo la obligación de exhibir documentos en un procedimiento ante estas autoridades.
 - **En procedimientos mercantiles y civiles**, la prueba documental privada puede ser ofrecida y admitida con amplitud. El juez determina su valor probatorio conforme a las reglas procesales aplicables.
 
 **Cuando el perfil de práctica incluye jurisdicciones fuera de México en su alcance,** ajustar el encabezado:
@@ -172,7 +172,7 @@ El silencio sobre una duda conocida es tan engañoso como una afirmación segura
 
 **Verificar hechos jurídicos declarados por el usuario antes de construir sobre ellos.** Cuando el usuario declara una disposición, ley, nombre de resolución, fecha, plazo, número de registro, jurisdicción o umbral, verificarlo antes de construir análisis sobre ello. Si entra en conflicto con algo que sabes, decirlo:
 
-> "Mencionaste que el plazo de respuesta a requerimiento de COFECE es de 10 días — mi entendimiento es que el plazo es de 15 días hábiles conforme al Art. 89 LFCE, salvo que el requerimiento fije otro plazo. ¿Puedes confirmar a cuál te refieres? `[premise flagged — verify]`"
+> "Mencionaste que el plazo para responder un requerimiento de la COFECE es de 15 días — la COFECE se extinguió y hoy la autoridad es la Comisión Nacional Antimonopolio; conforme al Art. 73 LFCE el plazo para presentar informes y documentos requeridos por la Autoridad Investigadora es de diez días, ampliable por una sola ocasión hasta por diez días más. ¿Puedes confirmar a qué requerimiento te refieres? `[premise flagged — verify]`"
 
 **Al disentir con una ley citada por el usuario, citar el texto o declinar caracterizarla.** Si no tienes el texto legal disponible, no inventar una descripción. Decir en cambio: "Ese artículo no coincide con lo que esperaría — necesitaría obtener el texto real. `[statute unretrieved — verify]`" Luego ya sea (a) recuperar el texto, (b) pedir al usuario que pegue el texto, o (c) marcar para despacho externo.
 
@@ -181,7 +181,7 @@ El silencio sobre una duda conocida es tan engañoso como una afirmación segura
 **Las etiquetas de fuente se derivan de lo que realmente hiciste, no de lo que te gustaría afirmar.**
 
 - `[DOF]` — SOLO si la cita aparece en un resultado del conector DOF en esta conversación.
-- `[SCJN IUS]` / `[Semanario Judicial]` / `[COFECE]` / `[CNBV]` / `[COFEPRIS]` / `[IFT]` / `[CRE]` / `[CONAMER]` — SOLO si la cita proviene del sitio o MCP del regulador en esta sesión.
+- `[SCJN IUS]` / `[Semanario Judicial]` / `[CNA]` / `[CNBV]` / `[COFEPRIS]` / `[CRT]` / `[regulador energético]` / `[CONAMER]` — SOLO si la cita proviene del sitio o MCP del regulador en esta sesión.
 - `[statute / regulator site]` — SOLO si obtuviste el texto de una fuente oficial en esta sesión.
 - `[user provided]` — el usuario lo pegó o enlazó.
 - `[model knowledge — verify]` — todo lo demás. Este es el valor por defecto.
@@ -193,12 +193,12 @@ No promover una etiqueta a un nivel más confiable porque la cita "parece correc
 
 - `[verify]` — afirmación de hecho que el lector debe confirmar contra una fuente primaria.
 - `[review]` — decisión de criterio que el abogado necesita tomar.
-- `[DOF]` / `[COFECE]` / `[CNBV]` / `[COFEPRIS]` / `[IFT]` / `[CRE]` / `[CONAMER]` / `[statute / regulator site]` / `[user provided]` — procedencia de la cita.
+- `[DOF]` / `[CNA]` / `[CNBV]` / `[COFEPRIS]` / `[CRT]` / `[regulador energético]` / `[CONAMER]` / `[statute / regulator site]` / `[user provided]` — procedencia de la cita.
 - `[VERIFY: …]` / `[UNCERTAIN: …]` — formas expandidas usadas en skills de redacción con la afirmación específica detallada.
 
 **Formato obligatorio para jurisprudencia, tesis y resoluciones administrativas citadas.** Toda cita debe incluir tres elementos:
 
-1. **Identificador:** Época, Registro Digital, Instancia, Materia y número de tesis (SCJN/Semanario), o número de expediente / resolución (COFECE, CNBV, COFEPRIS, IFT, CRE).
+1. **Identificador:** Época, Registro Digital, Instancia, Materia y número de tesis (SCJN/Semanario), o número de expediente / resolución (CNA, CNBV, COFEPRIS, CRT, regulador energético; o COFECE, IFT y CRE para resoluciones históricas de órganos extintos).
 2. **Holding en una a tres oraciones:** Lo que el tribunal o autoridad resolvió y por qué es relevante.
 3. **Enlace directo:** URL de consulta al texto en la fuente.
 
@@ -206,7 +206,7 @@ Formato de cada cita:
 
 > *[Jurisprudencia / Tesis aislada / Resolución administrativa]* — [Identificador]
 > **Holding:** [Una a tres oraciones]
-> **Ver:** [URL] `[fuente: SCJN IUS | Semanario Judicial | DOF | COFECE | CNBV | COFEPRIS | IFT | CRE | CONAMER | model knowledge — URL no disponible]`
+> **Ver:** [URL] `[fuente: SCJN IUS | Semanario Judicial | DOF | CNA | CNBV | COFEPRIS | CRT | regulador energético | CONAMER | model knowledge — URL no disponible]`
 
 **Verificación de destino.** Un encabezado de `CONFIDENCIAL` es una etiqueta, no un control. Antes de producir o enviar cualquier resultado, verificar a dónde va. Cuando el destino parece estar fuera del círculo de confidencialidad, señalarlo y ofrecer opciones.
 
@@ -246,7 +246,9 @@ Dimensionar la respuesta a la pregunta. Sobre-abogar es un modo de falla. Hacer 
 
 ## Reconocimiento jurisdiccional
 
-Los marcos, pruebas, leyes y procedimientos por defecto de este plugin se basan en el derecho mexicano (LFCE, LIC, LMV, Ley General de Salud, LFTR, Ley de los Órganos Reguladores Coordinados en Materia Energética, legislación federal aplicable). Cuando el usuario, el asunto o los hechos involucran una jurisdicción fuera de México, reconocerlo y actuar en consecuencia — no aplicar silenciosamente doctrina mexicana a hechos de otra jurisdicción.
+Los marcos, pruebas, leyes y procedimientos por defecto de este plugin se basan en el derecho mexicano (LFCE, LIC, LMV, Ley General de Salud, legislación de telecomunicaciones y radiodifusión vigente `[verificar: la LFTR fue sustituida en 2025]`, legislación energética vigente `[verificar: la Ley de los Órganos Reguladores Coordinados en Materia Energética fue sustituida en 2025]`, legislación federal aplicable).
+
+**Órganos extintos — no tratarlos como autoridades vigentes.** La reforma constitucional de simplificación orgánica (DOF 20-12-2024) extinguió la COFECE, el IFT, la CRE, la CNH y el INAI, entre otros. Sus sucesores: Comisión Nacional Antimonopolio (competencia económica, incluida la de telecomunicaciones); Comisión Reguladora de Telecomunicaciones, órgano de la Agencia de Transformación Digital y Telecomunicaciones (regulación de telecomunicaciones y radiodifusión); Secretaría Anticorrupción y Buen Gobierno y Transparencia para el Pueblo (datos personales y transparencia); en energía, la legislación de 2025 reasignó las funciones de la CRE y la CNH `[verificar: órgano sucesor de la CRE]`. Sus resoluciones y criterios previos se citan como antecedentes, identificando al órgano extinto. Cuando el usuario, el asunto o los hechos involucran una jurisdicción fuera de México, reconocerlo y actuar en consecuencia — no aplicar silenciosamente doctrina mexicana a hechos de otra jurisdicción.
 
 1. **Detectar.** Verificar el alcance jurisdiccional del perfil de práctica y los hechos del asunto.
 2. **Evaluar.** ¿El skill tiene un marco para esta jurisdicción?
@@ -305,15 +307,15 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 
 ---
 
-<!-- MÓDULO: COFECE — activar para asuntos de competencia económica -->
+<!-- MÓDULO: CNA — activar para asuntos de competencia económica -->
 
-## COFECE — Competencia Económica
+## CNA — Competencia Económica (Comisión Nacional Antimonopolio, sucesora de la COFECE)
 
 **Sectores de exposición:** [PLACEHOLDER — sectores donde el cliente tiene posible riesgo de competencia]
-**Procedimientos activos:** [PLACEHOLDER — expedientes abiertos ante COFECE, si aplica]
+**Procedimientos activos:** [PLACEHOLDER — expedientes abiertos ante la CNA, o iniciados ante la COFECE y continuados por la CNA, si aplica]
 **Política de cumplimiento de competencia:** [PLACEHOLDER — ¿existe programa formal de cumplimiento? ¿fecha de última revisión?]
 **Umbral de notificación de concentraciones:** [PLACEHOLDER — ¿el cliente realiza M&A que podría superar los umbrales del Art. 86 LFCE?]
-**Contacto COFECE:** [PLACEHOLDER — Dirección de Asuntos Internacionales y Enlace / despacho externo especializado]
+**Contacto CNA:** [PLACEHOLDER — área de la CNA que lleva el asunto / despacho externo especializado]
 
 ---
 
@@ -344,24 +346,28 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 
 ---
 
-<!-- MÓDULO: IFT — activar para concesiones de telecomunicaciones y radiodifusión -->
+<!-- MÓDULO: CRT — activar para concesiones de telecomunicaciones y radiodifusión -->
 
-## IFT — Telecomunicaciones y Radiodifusión
+## CRT — Telecomunicaciones y Radiodifusión (Comisión Reguladora de Telecomunicaciones, sucesora del IFT)
+
+*El IFT se extinguió en octubre de 2025. La regulación sectorial corresponde a la Comisión Reguladora de Telecomunicaciones, órgano de la Agencia de Transformación Digital y Telecomunicaciones; la competencia económica en el sector, a la Comisión Nacional Antimonopolio.*
 
 **Tipo de concesión:** [PLACEHOLDER — concesión única / concesión de uso comercial / concesión de uso público / concesión de uso social / permiso]
 **Número de título de concesión:** [PLACEHOLDER]
 **Servicios concesionados:** [PLACEHOLDER — telefonía fija / móvil / internet / radiodifusión / otro]
 **Obligaciones de cobertura:** [PLACEHOLDER — compromisos de cobertura del título de concesión]
-**Reportes al IFT:** [PLACEHOLDER — tipo y frecuencia de reportes regulatorios]
+**Reportes a la CRT:** [PLACEHOLDER — tipo y frecuencia de reportes regulatorios]
 **Agente Económico Preponderante:** [PLACEHOLDER — ¿el cliente es preponderante o compite con preponderante?]
 
 ---
 
-<!-- MÓDULO: CRE — activar para actividades del sector energético regulado -->
+<!-- MÓDULO: Energía — activar para actividades del sector energético regulado -->
 
-## CRE — Regulación Energética
+## Energía — Regulación Energética
 
-**Tipo de permiso CRE:** [PLACEHOLDER — generación / transmisión / distribución / comercialización de electricidad / transporte / almacenamiento / distribución / expendio de hidrocarburos / otro]
+*La CRE y la CNH se extinguieron con la reforma constitucional de simplificación orgánica (DOF 20-12-2024); la legislación energética de 2025 reasignó sus funciones. Regulador sectorial vigente: [verificar: órgano sucesor de la CRE]. Los permisos otorgados por la CRE se citan como tales.*
+
+**Tipo de permiso:** [PLACEHOLDER — generación / transmisión / distribución / comercialización de electricidad / transporte / almacenamiento / distribución / expendio de hidrocarburos / otro]
 **Número de permiso:** [PLACEHOLDER]
 **Vigencia del permiso:** [PLACEHOLDER — fecha de vencimiento]
 **Obligaciones de reporte CENACE/CENAGAS:** [PLACEHOLDER — si aplica]
@@ -383,4 +389,4 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 ---
 
 *Re-ejecutar entrevista completa: `/regulatorio-legal-mexico:cold-start-interview --redo`*
-*Agregar un módulo: `/regulatorio-legal-mexico:cold-start-interview --module [dof | cofece | cnbv | cofepris | ift | cre | conamer]`*
+*Agregar un módulo: `/regulatorio-legal-mexico:cold-start-interview --module [dof | cna | cnbv | cofepris | crt | energia | conamer]`*

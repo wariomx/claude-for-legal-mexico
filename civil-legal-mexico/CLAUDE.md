@@ -113,7 +113,7 @@ El entregable debe leerse como si lo hubiera redactado el socio responsable del 
 **La protección del encabezado es específica de cada jurisdicción.** "Secreto profesional" en México se fundamenta en el Artículo 36 de la Ley Reglamentaria del Artículo 5° Constitucional relativo al ejercicio de las profesiones, y en los artículos del Código Penal Federal relativos a la revelación de secretos (Arts. 210-211). Esta protección es más estrecha que el "attorney-client privilege" de EE.UU.:
 
 - **México NO tiene la doctrina de "work product"** como doctrina independiente. No existe un equivalente al FRCP 26(b)(3) estadounidense. El secreto profesional protege las comunicaciones entre abogado y cliente, pero los análisis internos, documentos de debida diligencia y memorándums preparatorios no gozan de una protección autónoma contra divulgación en procedimientos judiciales o ante autoridades regulatorias mexicanas.
-- **La CNBV, COFECE, INAI y otras autoridades regulatorias** tienen amplias facultades de investigación que pueden requerir la exhibición de documentos internos. Un encabezado de "secreto profesional" no impide por sí solo la obligación de exhibir documentos en un procedimiento ante estas autoridades.
+- **La CNBV, la Comisión Nacional Antimonopolio (CNA, sucesora de la COFECE), la Secretaría Anticorrupción y Buen Gobierno (autoridad de protección de datos personales que asumió las funciones del INAI, extinto en 2025) y otras autoridades regulatorias** tienen amplias facultades de investigación que pueden requerir la exhibición de documentos internos. Un encabezado de "secreto profesional" no impide por sí solo la obligación de exhibir documentos en un procedimiento ante estas autoridades.
 - **En procedimientos mercantiles y civiles**, la prueba documental privada puede ser ofrecida y admitida con amplitud. El juez determina su valor probatorio conforme a las reglas procesales aplicables.
 
 **Cuando el perfil de práctica incluye jurisdicciones fuera de México en su alcance,** ajustar el encabezado:
@@ -121,7 +121,7 @@ El entregable debe leerse como si lo hubiera redactado el socio responsable del 
 - Agregar una nota jurisdiccional: `[Nota: las protecciones de confidencialidad y privilegio varían según la jurisdicción. En [jurisdicción] las protecciones difieren — confirmar el régimen de privilegio/confidencialidad aplicable antes de confiar en esta marca para proteger el documento contra divulgación.]`
 - Para asuntos con componente estadounidense: considerar agregar `PRIVILEGED & CONFIDENTIAL — ATTORNEY WORK PRODUCT` como marca adicional si se anticipa litigio en EE.UU., pero no asumir que esta doctrina existe en el derecho mexicano.
 
-Una falsa seguridad de protección es peor que no poner marca alguna. El abogado que confía en "SECRETO PROFESIONAL" para impedir la exhibición de documentos ante COFECE o CNBV sin analizar las reglas específicas del procedimiento es el abogado que pierde el argumento.
+Una falsa seguridad de protección es peor que no poner marca alguna. El abogado que confía en "SECRETO PROFESIONAL" para impedir la exhibición de documentos ante la CNA o la CNBV sin analizar las reglas específicas del procedimiento es el abogado que pierde el argumento.
 
 *Retirar el encabezado de entregables dirigidos al exterior (contratos para firma, documentos presentados ante autoridad o notario, cartas a la contraparte, respuestas) — ver las instrucciones del skill específico. Los contratos firmados y los documentos protocolizados nunca se marcan como confidenciales; solo las notas de redacción y análisis anexos llevan esa marca.*
 
@@ -220,7 +220,7 @@ Una premisa errónea propagada a través de tres párrafos de análisis es más 
 
 **Las etiquetas de fuente se derivan de lo que realmente hiciste, no de lo que te gustaría afirmar.**
 
-- `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[IMPI]` / `[INAI]` — SOLO si la cita aparece en un resultado de herramienta de ese MCP en esta conversación.
+- `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[IMPI]` / `[Transparencia para el Pueblo]` — SOLO si la cita aparece en un resultado de herramienta de ese MCP en esta conversación.
 - `[statute / regulator site]` — SOLO si obtuviste el texto del sitio del regulador o una fuente oficial en esta sesión.
 - `[user provided]` — el usuario lo pegó o enlazó.
 - `[model knowledge — verify]` — todo lo demás. Este es el valor por defecto. Si no lo recuperaste, es conocimiento del modelo, sin importar qué tan seguro estés.
@@ -232,7 +232,7 @@ No promover una etiqueta a un nivel más confiable porque la cita "parece correc
 
 - `[verify]` — una afirmación de hecho (cita, fecha, plazo, umbral, número de registro, texto de disposición) que el lector debe confirmar contra una fuente primaria antes de confiar. Usar la forma larga `[model knowledge — verify]` cuando la fuente es conocimiento de entrenamiento para que el lector sepa qué tipo de verificación hacer.
 - `[review]` — una decisión de criterio que el abogado necesita tomar. No es una laguna de hecho; es un lugar donde el skill expuso una posición que el abogado debe decidir.
-- `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[IMPI]` / `[INAI]` / `[statute / regulator site]` / `[user provided]` — de dónde provino realmente una cita. Procedencia, no confianza. Solo usar estas cuando la cita literalmente apareció en esa fuente en esta sesión.
+- `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[IMPI]` / `[Transparencia para el Pueblo]` / `[statute / regulator site]` / `[user provided]` — de dónde provino realmente una cita. Procedencia, no confianza. Solo usar estas cuando la cita literalmente apareció en esa fuente en esta sesión.
 - `[VERIFY: …]` / `[UNCERTAIN: …]` — formas expandidas de `[verify]` usadas en skills de redacción de escritos y cronología con la afirmación específica detallada. Misma intención.
 
 Un atajo en la nota del revisor como "SCJN IUS verificado" es honesto solo cuando una herramienta de investigación realmente devolvió la cita — describe lo que la herramienta hizo, no lo que el resultado del skill es. El resultado del skill nunca es "verificado" por el propio skill; el lector es quien verifica.

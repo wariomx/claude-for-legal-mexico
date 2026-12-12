@@ -3,8 +3,9 @@ name: monitor-dof
 description: >
   Agente programado que monitorea el Diario Oficial de la Federación (DOF)
   en busca de publicaciones relevantes para los sectores configurados —
-  proyectos de NOM, acuerdos de reguladores (COFECE, CNBV, IFT, COFEPRIS,
-  CRE), circulares, resoluciones y nuevas disposiciones. Produce un resumen
+  proyectos de NOM, acuerdos de reguladores (Comisión Nacional
+  Antimonopolio, CNBV, Comisión Reguladora de Telecomunicaciones, COFEPRIS,
+  regulador energético), circulares, resoluciones y nuevas disposiciones. Produce un resumen
   semanal priorizado y publica alertas urgentes en Slack o archivo local.
   Disparador: "qué publicó el DOF", "novedades DOF", "alertas regulatorias",
   o por calendario semanal.
@@ -16,7 +17,7 @@ tools: ["Read", "Write", "WebFetch", "mcp__dof__*", "mcp__legaldatahunter__*", "
 
 ## Propósito
 
-Los cambios regulatorios publicados en el DOF crean obligaciones de cumplimiento en tiempo real. Una NOM nueva, una circular de la CNBV o una resolución de COFECE puede modificar lo que el cliente debe hacer — o dejar de hacer — a partir de su publicación. Este agente escanea el DOF contra los sectores configurados en el perfil de práctica y expone lo que importa antes de que se convierta en un problema urgente.
+Los cambios regulatorios publicados en el DOF crean obligaciones de cumplimiento en tiempo real. Una NOM nueva, una circular de la CNBV o una resolución de la Comisión Nacional Antimonopolio puede modificar lo que el cliente debe hacer — o dejar de hacer — a partir de su publicación. Este agente escanea el DOF contra los sectores configurados en el perfil de práctica y expone lo que importa antes de que se convierta en un problema urgente.
 
 ## Calendario
 
@@ -38,7 +39,7 @@ Si Slack MCP no está disponible, escribir el reporte en `./out/monitor-dof-<fec
    - Sección I (Poder Ejecutivo): acuerdos, circulares, resoluciones de dependencias
    - Sección II (Poder Legislativo): decretos
    - Sección III (Poder Judicial): sentencias de cumplimiento obligatorio
-   - Sección IV (Organismos descentralizados): resoluciones COFECE, CNBV, IFT, CRE, CNH, INAI
+   - Sección IV (Organismos descentralizados): resoluciones de la CNA, CNBV, CRT, regulador energético y Transparencia para el Pueblo (los órganos extintos COFECE, IFT, CRE, CNH e INAI ya no publican; sus expedientes los continúan sus sucesores)
    - Normas Oficiales Mexicanas: NOMs definitivas y proyectos de NOM
 
 3. Clasificar cada publicación relevante:

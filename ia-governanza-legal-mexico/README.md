@@ -7,7 +7,7 @@ Gobernanza legal de inteligencia artificial para organizaciones en México con a
 Este plugin ayuda a equipos jurídicos y de cumplimiento a gestionar las obligaciones legales derivadas del uso de sistemas de inteligencia artificial, con dos marcos regulatorios en paralelo:
 
 - **EU AI Act (Reglamento 2024/1689):** aplica a organizaciones mexicanas con nexo europeo — clientes, empleados, filiales o contratos en la Unión Europea.
-- **Marco mexicano de IA:** en 2026 no existe una ley de IA aprobada en México; las obligaciones se derivan de LGPDPPSP, LFPDPPP, LFT Art. 163, COFECE, CCF y LFDA.
+- **Marco mexicano de IA:** en 2026 no existe una ley de IA aprobada en México; las obligaciones se derivan de la LFPDPPP (ley de 2025), la LGPDPPSO (sector público), LFT Art. 163, la LFCE (Comisión Nacional Antimonopolio), CCF y LFDA.
 
 **El campo regulatorio está en evolución.** Toda referencia a fechas de aplicación, artículos y guías del EU AI Act requiere verificación contra fuentes primarias. Los skills lo marcan explícitamente.
 

@@ -82,7 +82,7 @@
       "name": "regulatorio-legal-mexico",
       "displayName": "Regulatorio Legal México",
       "source": "./regulatorio-legal-mexico",
-      "description": "Monitorea el entorno regulatorio federal mexicano — COFECE, CNBV, COFEPRIS, IFT, CRE y CONAMER — extrae cambios del DOF relevantes para tu sector, triaja nuevas reglas contra la política interna, redacta comentarios a consultas públicas y respuestas a requerimientos de reguladores, y da seguimiento a brechas de cumplimiento y plazos de respuesta. Incluye agente monitor-dof para vigilancia semanal del DOF.",
+      "description": "Monitorea el entorno regulatorio federal mexicano — Comisión Nacional Antimonopolio, CNBV, COFEPRIS, Comisión Reguladora de Telecomunicaciones, regulador energético y CONAMER — extrae cambios del DOF relevantes para tu sector, triaja nuevas reglas contra la política interna, redacta comentarios a consultas públicas y respuestas a requerimientos de reguladores, y da seguimiento a brechas de cumplimiento y plazos de respuesta. Incluye agente monitor-dof para vigilancia semanal del DOF.",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }
@@ -172,7 +172,7 @@
       "name": "privacidad-legal-mexico",
       "displayName": "Privacidad Legal México",
       "source": "./privacidad-legal-mexico",
-      "description": "Gestiona cumplimiento de protección de datos personales bajo la LGPDPPSP y LFPDPPP ante el INAI — redacción y revisión de avisos de privacidad, gestión de solicitudes ARCO con cómputo de plazos hábiles, transferencias internacionales, evaluaciones de impacto (EIPD), notificación de vulneraciones de seguridad en 72 horas, revisión de contratos de encargados, y preparación de procedimientos ante el INAI.",
+      "description": "Gestiona el cumplimiento de protección de datos personales bajo la LFPDPPP y la LGPDPPSO de 2025 ante la Secretaría Anticorrupción y Buen Gobierno — redacción y revisión de avisos de privacidad, gestión de solicitudes ARCO con cómputo de plazos hábiles, transferencias, evaluaciones de impacto (EIPD), aviso inmediato a titulares ante vulneraciones de seguridad, revisión de contratos con encargados, y preparación de procedimientos de protección de derechos, verificación y sanciones.",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }

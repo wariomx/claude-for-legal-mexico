@@ -63,8 +63,10 @@ Para cada referencia a un artículo específico (ej., "Art. 1378 Código de Come
 Verificar que las referencias a organismos sean correctas:
 - IMPI (no "INPI" — ese es Brasil/Francia)
 - INDAUTOR (no "Dirección General de Derechos de Autor" — se reestructuró)
-- INAI (verificar si sigue existiendo o fue absorbido — reforma 2024)
-- COFECE (no "CFC" — esa fue la anterior)
+- INAI — EXTINTO (reforma constitucional de simplificación orgánica, DOF 20-12-2024; decreto DOF 20-03-2025). Protección de datos personales: Secretaría Anticorrupción y Buen Gobierno; transparencia: Transparencia para el Pueblo. Señalar cualquier mención del INAI como autoridad vigente.
+- COFECE — EXTINTA. Competencia económica: Comisión Nacional Antimonopolio (CNA), reforma a la LFCE DOF 16-07-2025, en funciones desde el 17-10-2025. Señalar también "CFC" (la predecesora de la COFECE).
+- IFT — EXTINTO (octubre 2025). Telecomunicaciones: Comisión Reguladora de Telecomunicaciones (CRT); competencia en el sector: CNA.
+- CRE y CNH — EXTINTAS por la misma reforma constitucional; sucesor en energía `[verificar: órgano sucesor de la CRE]`.
 - STPS (verificar competencia vs. tribunales laborales post-reforma 2019)
 - CJF, SCJN, tribunales colegiados — jerarquía correcta
 
@@ -88,7 +90,9 @@ Verificar uso correcto de términos técnicos:
   - LFPPI 2020 (sustituyó la LPI)
   - CNPCF (Código Nacional — ¿ya entró en vigor en la materia referida?)
   - Reforma judicial 2024-2025 (elección de jueces, reorganización)
-  - INAI — status post-reforma de organismos autónomos
+  - Organismos autónomos extintos (INAI, COFECE, IFT, CRE, CNH) y sus sucesores — ver sección 3
+  - LFPDPPP 2025 (DOF 20-03-2025) — abrogó la de 2010 y renumeró sus artículos; señalar citas con la numeración anterior
+  - LFCE reformada (DOF 16-07-2025) — cambiaron umbrales de concentración, multas y plazos
 
 ## Flujo de trabajo
 

@@ -34,11 +34,11 @@ México **NO tiene la doctrina de _work product_ (producto del trabajo)** del de
 
 - NO existe una protección generalizada de "documentos preparados en anticipación de litigio" (no hay _work product_).
 - Los análisis internos, memoranda, evaluaciones de riesgo y documentos preparados por el equipo legal interno NO tienen protección automática — su protección depende de si constituyen comunicaciones confidenciales entre abogado y cliente.
-- Las autoridades regulatorias mexicanas (COFECE, CNBV, INAI, SAT) tienen amplias facultades de investigación y pueden compeler la producción de documentos internos.
+- Las autoridades regulatorias mexicanas (Comisión Nacional Antimonopolio, CNBV, Secretaría Anticorrupción y Buen Gobierno, SAT) tienen amplias facultades de investigación y pueden compeler la producción de documentos internos.
 
 ### Información confidencial protegida por ley
 
-- **LGPDPPSP (Ley General de Protección de Datos Personales en Posesión de Particulares)** — datos personales y datos personales sensibles tienen protección especial. Su transferencia requiere consentimiento y aviso de privacidad.
+- **LFPDPPP (Ley Federal de Protección de Datos Personales en Posesión de los Particulares, DOF 20-03-2025)** — datos personales y datos personales sensibles (estos últimos requieren consentimiento expreso y por escrito, Art. 8) tienen protección especial. Su transferencia requiere comunicar el aviso de privacidad y, por regla general, consentimiento, salvo los supuestos del Art. 36 (Arts. 35-36). Para sujetos obligados del sector público aplica la LGPDPPSO.
 - **LFPPI (Ley Federal de Protección a la Propiedad Industrial)** — secretos industriales y comerciales están protegidos. Arts. 163-169 LFPPI.
 - **Ley del Mercado de Valores / regulación CNBV** — información privilegiada y reservada en materia bursátil.
 - **Ley General de Transparencia / LFTAIP** — información reservada y confidencial del sector público.
@@ -46,11 +46,11 @@ México **NO tiene la doctrina de _work product_ (producto del trabajo)** del de
 
 ### Facultades de autoridades regulatorias
 
-**COFECE** (competencia económica): Puede realizar visitas de verificación (_dawn raids_), requerir información y documentos, y sancionar la no cooperación. Los documentos internos del equipo legal NO están automáticamente protegidos. La Ley Federal de Competencia Económica (Arts. 73-77) otorga amplias facultades de investigación.
+**Comisión Nacional Antimonopolio — CNA** (competencia económica; sucesora de la COFECE desde 2025): Puede realizar visitas de verificación (_dawn raids_), requerir información y documentos, y sancionar la no cooperación. Los documentos internos del equipo legal NO están automáticamente protegidos. La Ley Federal de Competencia Económica (Arts. 73-77) otorga amplias facultades de investigación.
 
 **CNBV** (supervisión financiera): Facultades amplias de inspección y vigilancia bajo la Ley del Mercado de Valores y la Ley de Instituciones de Crédito.
 
-**INAI** (protección de datos): Puede realizar procedimientos de verificación y requerir documentación sobre tratamiento de datos personales bajo la LGPDPPSP.
+**Secretaría Anticorrupción y Buen Gobierno** (protección de datos personales; asumió las funciones del INAI, extinto en 2025): Puede realizar procedimientos de verificación, con acceso a la información y documentación que considere necesaria, sobre tratamiento de datos personales bajo la LFPDPPP (Arts. 54-56).
 
 **SAT** (fiscal): Facultades de auditoría y requerimiento de documentación contable y fiscal.
 
@@ -61,7 +61,7 @@ México **NO tiene la doctrina de _work product_ (producto del trabajo)** del de
 Antes de trabajar con documentos de litigio, preguntar: "¿Alguno de estos documentos fue obtenido a través de un procedimiento judicial o administrativo?" Si sí:
 
 - Verificar si existe alguna orden de confidencialidad del juzgador sobre los documentos del expediente.
-- Verificar si los documentos contienen datos personales protegidos por la LGPDPPSP.
+- Verificar si los documentos contienen datos personales protegidos por la LFPDPPP (o la LGPDPPSO si provienen de un sujeto obligado del sector público).
 - Verificar si los documentos contienen secretos industriales protegidos por la LFPPI.
 - Confirmar: "Este uso es dentro del procedimiento en el que los documentos fueron obtenidos, o tengo permiso/consentimiento, o los documentos son públicos." Si no se confirma, señalar: "⚠️ Los documentos pueden tener restricciones de uso. Confirme que este uso está permitido antes de proceder."
 
@@ -116,7 +116,7 @@ Cuando este skill cita una norma, variante local o autoridad para una clasificac
 ### Confidencial (✅) — mantener clasificación, sin señalamiento
 
 - Comunicación directa entre abogado y cliente buscando/proporcionando asesoría jurídica (secreto profesional — Art. 36 Ley Reg. Art. 5°)
-- Documentos que contienen datos personales sensibles protegidos por LGPDPPSP
+- Documentos que contienen datos personales sensibles protegidos por la LFPDPPP (Art. 8)
 - Documentos que contienen secretos industriales protegidos por LFPPI (Arts. 163-169)
 - Comunicaciones internas del equipo legal sobre estrategia del asunto
 - Información reservada clasificada por la organización conforme a normatividad aplicable
@@ -129,8 +129,8 @@ El valor por defecto para cualquier cosa que no esté confiadamente en ✅ o ❌
 - **Tercero presente** — ¿el tercero está dentro del círculo de confidencialidad (co-abogado, perito contratado) o su presencia compromete la protección? Mantener la clasificación; señalar para el abogado.
 - **Documentos de propósito mixto** — parte legal, parte comercial. ¿Redacción parcial? ¿Retención completa? ¿Producción? Mantener la clasificación; señalar para que el abogado decida el tratamiento.
 - **Anexos** — analizar por separado y mantener la clasificación de cada anexo a menos que sea confiadamente ❌; señalar los que dependan de una clasificación subjetiva.
-- **Documentos ante regulador** — las facultades de investigación de COFECE, CNBV, INAI u otro regulador pueden superar la protección de confidencialidad. Señalar: "Este documento puede ser compelido por [regulador] bajo [ley]. Señalar para revisión por especialista en la materia regulatoria."
-- **Datos personales en contexto procesal** — verificar si la LGPDPPSP permite la transferencia en el contexto específico.
+- **Documentos ante regulador** — las facultades de investigación de la Comisión Nacional Antimonopolio, la CNBV, la Secretaría Anticorrupción y Buen Gobierno u otro regulador pueden superar la protección de confidencialidad. Señalar: "Este documento puede ser compelido por [regulador] bajo [ley]. Señalar para revisión por especialista en la materia regulatoria."
+- **Datos personales en contexto procesal** — verificar si la LFPDPPP permite la transferencia sin consentimiento en el contexto específico (por ejemplo, Art. 36, frac. VI: transferencia precisa para el reconocimiento, ejercicio o defensa de un derecho en un proceso judicial; frac. V: procuración o administración de justicia).
 
 Cada señalamiento registra la pregunta abierta específica y la evidencia que corta en cada dirección, para que el abogado pueda decidir sin releer el documento en frío.
 

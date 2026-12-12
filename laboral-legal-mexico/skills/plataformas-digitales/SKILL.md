@@ -77,7 +77,7 @@ argument-hint: "[nombre de la plataforma o slug del asunto]"
    - [ ] Seguro personal de accidentes vigente (Art. 291-G LFT)
    - [ ] Registro IMSS Modalidad 3A activo si ingresos > 1 SMGDF `[model knowledge — verify]`
    - [ ] Política de asignación algorítmica transparente y disponible para el trabajador
-   - [ ] Aviso de privacidad para trabajadores de plataforma (LGPDPPSP) `[review]`
+   - [ ] Aviso de privacidad para trabajadores de plataforma (LFPDPPP, Arts. 14-17) `[review]`
 
    **Si hay riesgo de reclasificación a relación laboral ordinaria:**
    - [ ] Revisar y reformar el contrato para eliminar cláusulas de subordinación

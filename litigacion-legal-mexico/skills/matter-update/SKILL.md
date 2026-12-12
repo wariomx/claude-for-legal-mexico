@@ -103,7 +103,7 @@ Ciertos tipos de evento fuerzan una re-verificacion de materialidad. Cuando el t
 | Sustantivo (hechos nuevos, documento clave, resolucion sobre el fondo) | "Este evento es sustantivo. Empuja la `materialidad`? Actual: `[actual]`. Opciones: `provisionado / revelado / monitoreado / ninguno`. Cambiar?" |
 | Estrategia (cambio de postura, oferta de convenio hecha o recibida) | "Actividad de convenio frecuentemente detona reclasificacion de materialidad. Actual: `[actual]`. Si la oferta, contraoferta o aceptacion mueve la exposicion o cambia de controvertido a probable-y-cuantificable, reclasificar." |
 | Re-evaluacion de riesgo (severidad o probabilidad cambio) | "El riesgo se movio. La materialidad debe acompanar. Actual: `[actual]`. Reclasificar?" |
-| Desarrollo regulatorio / cumplimiento forzoso | "Accion regulatoria (requerimiento de informacion de COFECE, oficio de investigacion de CNBV, resolucion de INAI, requerimiento de PROFECO, procedimiento de IMPI, acta de inspeccion de STPS) generalmente detona analisis de revelacion. Actual: `[actual]`. Cambiar?" |
+| Desarrollo regulatorio / cumplimiento forzoso | "Accion regulatoria (requerimiento de informacion de la Comision Nacional Antimonopolio, oficio de investigacion de CNBV, resolucion de la Secretaria Anticorrupcion y Buen Gobierno en datos personales, requerimiento de PROFECO, procedimiento de IMPI, acta de inspeccion de STPS) generalmente detona analisis de revelacion. Actual: `[actual]`. Cambiar?" |
 
 Respuestas aceptables incluyen `sin cambio` — pero `sin cambio` debe ser explicito, no implicado por silencio. Capturar en la entrada del historial:
 

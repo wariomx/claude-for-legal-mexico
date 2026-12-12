@@ -93,7 +93,7 @@ El entregable debe leerse como si lo hubiera redactado un socio del despacho. Lo
 **La protección del encabezado es específica de cada jurisdicción.** "Secreto profesional" en México se fundamenta en el Artículo 36 de la Ley Reglamentaria del Artículo 5° Constitucional relativo al ejercicio de las profesiones, y en los artículos del Código Penal Federal relativos a la revelación de secretos (Arts. 210-211). Esta protección es más estrecha que el "attorney-client privilege" de EE.UU.:
 
 - **México NO tiene la doctrina de "work product"** como doctrina independiente. No existe un equivalente al FRCP 26(b)(3) estadounidense. El secreto profesional protege las comunicaciones entre abogado y cliente, pero los análisis internos, dictámenes de gobernanza de IA, evaluaciones de impacto y memorándums preparatorios no gozan de una protección autónoma contra divulgación en procedimientos judiciales o ante autoridades regulatorias mexicanas.
-- **La CNBV, COFECE, INAI y otras autoridades regulatorias** tienen amplias facultades de investigación que pueden requerir la exhibición de documentos internos. Un encabezado de "secreto profesional" no impide por sí solo la obligación de exhibir documentos en un procedimiento ante estas autoridades.
+- **La CNBV, la Comisión Nacional Antimonopolio (CNA, sucesora de la COFECE), la Secretaría Anticorrupción y Buen Gobierno (autoridad de protección de datos personales que asumió las funciones del INAI, extinto en 2025) y otras autoridades regulatorias** tienen amplias facultades de investigación que pueden requerir la exhibición de documentos internos. Un encabezado de "secreto profesional" no impide por sí solo la obligación de exhibir documentos en un procedimiento ante estas autoridades.
 - **En procedimientos mercantiles y civiles**, la prueba documental privada puede ser ofrecida y admitida con amplitud. El juez determina su valor probatorio conforme a las reglas procesales aplicables.
 
 **Cuando el perfil de práctica incluye jurisdicciones fuera de México en su alcance,** ajustar el encabezado:
@@ -181,7 +181,7 @@ Una premisa errónea propagada a través de tres párrafos de análisis es más 
 
 **Las etiquetas de fuente se derivan de lo que realmente hiciste, no de lo que te gustaría afirmar.**
 
-- `[LegalDataHunter]` / `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[INAI]` — SOLO si la cita aparece en un resultado de herramienta de ese MCP en esta conversación.
+- `[LegalDataHunter]` / `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[Transparencia para el Pueblo]` — SOLO si la cita aparece en un resultado de herramienta de ese MCP en esta conversación.
 - `[EUR-Lex]` / `[statute / regulator site]` — SOLO si obtuviste el texto del sitio oficial o una fuente primaria en esta sesión.
 - `[user provided]` — el usuario lo pegó o enlazó.
 - `[model knowledge — verify]` — todo lo demás. Este es el valor por defecto.
@@ -193,7 +193,7 @@ No promover una etiqueta a un nivel más confiable porque la cita "parece correc
 
 - `[verify]` — una afirmación de hecho (cita, fecha, plazo, umbral, clasificación de riesgo, texto de disposición) que el lector debe confirmar contra una fuente primaria antes de confiar. Usar la forma larga `[model knowledge — verify]` cuando la fuente es conocimiento de entrenamiento.
 - `[review]` — una decisión de criterio que el abogado necesita tomar. No es una laguna de hecho; es un lugar donde el skill expuso una posición que el abogado debe decidir.
-- `[EUR-Lex]` / `[LegalDataHunter]` / `[DOF]` / `[INAI]` / `[statute / regulator site]` / `[user provided]` — de dónde provino realmente una cita. Procedencia, no confianza.
+- `[EUR-Lex]` / `[LegalDataHunter]` / `[DOF]` / `[Transparencia para el Pueblo]` / `[statute / regulator site]` / `[user provided]` — de dónde provino realmente una cita. Procedencia, no confianza.
 - `[VERIFY: …]` / `[UNCERTAIN: …]` — formas expandidas de `[verify]` usadas en skills de evaluación de impacto y triaje con la afirmación específica detallada.
 
 **Formato obligatorio para jurisprudencia, tesis y sentencias citadas.** Toda cita de jurisprudencia, tesis aislada, sentencia o precedente debe incluir tres elementos — sin excepción:
@@ -246,7 +246,7 @@ Dimensionar la respuesta a la pregunta. Un "¿podemos usar ChatGPT para redactar
 
 ## Reconocimiento jurisdiccional
 
-Los marcos, pruebas, leyes y procedimientos por defecto de este plugin se basan en el EU AI Act (Reglamento 2024/1689), LGPDPPSP, LFPDPPP, LFDA, CCF, LFT Art. 163, y el marco mexicano de IA emergente. Cuando el usuario, el asunto o los hechos involucran una jurisdicción fuera de México o la UE, reconocerlo y actuar en consecuencia — no aplicar silenciosamente doctrina mexicana o europea a hechos de otra jurisdicción.
+Los marcos, pruebas, leyes y procedimientos por defecto de este plugin se basan en el EU AI Act (Reglamento 2024/1689), LFPDPPP (ley de 2025, DOF 20-03-2025; sector privado), LGPDPPSO (ley de 2025; sector público), LFDA, CCF, LFT Art. 163, y el marco mexicano de IA emergente. Cuando el usuario, el asunto o los hechos involucran una jurisdicción fuera de México o la UE, reconocerlo y actuar en consecuencia — no aplicar silenciosamente doctrina mexicana o europea a hechos de otra jurisdicción.
 
 1. **Detectar.** Verificar el alcance jurisdiccional del perfil de práctica. Verificar los hechos del asunto (ley aplicable, ubicación de las partes, dónde opera el sistema IA, dónde están los usuarios afectados).
 2. **Evaluar.** ¿El skill tiene un marco para esta jurisdicción? El EU AI Act aplica extraterritorialmente bajo ciertas condiciones; el marco mexicano aplica cuando los efectos se producen en México.
@@ -310,9 +310,9 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 ### Marco mexicano de IA
 
 **Marco legal vigente en México (2026):** No existe una ley de IA aprobada y vigente en México a la fecha `[model knowledge — verify: estado de iniciativas legislativas de IA en México]`. La Política Nacional de IA 2021 es un documento de política pública no vinculante. Las obligaciones aplicables a sistemas de IA en México se derivan principalmente de:
-- LGPDPPSP / LFPDPPP: cuando el sistema IA procesa datos personales
+- LFPDPPP (particulares) / LGPDPPSO (sector público), ambas de 2025: cuando el sistema IA procesa datos personales
 - LFT Art. 163: cuando el sistema IA genera invenciones de empleados
-- COFECE: cuando el sistema IA podría generar prácticas anticompetitivas (pricing algorithms, data sharing)
+- Comisión Nacional Antimonopolio (CNA, sucesora de la COFECE): cuando el sistema IA podría generar prácticas anticompetitivas (pricing algorithms, data sharing)
 - Responsabilidad civil (CCF): para daños causados por outputs de IA
 - Derechos de autor (LFDA): autoría de obras generadas por IA (no reconocida como tal bajo LFDA)
 

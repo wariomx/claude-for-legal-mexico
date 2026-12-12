@@ -119,7 +119,7 @@ capacidades de escritura ni inventar nombres de herramientas MCP.
   caracterizar la protección de un agente, ingeniero o consultor.
 - **Un encabezado no crea inmunidad.** Una marca de confidencialidad no decide
   por sí sola deberes de exhibición, admisibilidad ni protección frente a IMPI,
-  INDAUTOR, COFECE o tribunales; analizar la regla procesal aplicable.
+  INDAUTOR, la Comisión Nacional Antimonopolio o tribunales; analizar la regla procesal aplicable.
 
 **Cuando el perfil de práctica incluye jurisdicciones fuera de México en su alcance** (ej., filings en USPTO, EUIPO, OMPI vía Protocolo de Madrid), ajustar el encabezado:
 - Mantener `CONFIDENCIAL` (las marcas de confidencialidad son significativas en todas partes).

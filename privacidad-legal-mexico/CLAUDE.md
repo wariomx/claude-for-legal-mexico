@@ -25,7 +25,9 @@ Si no existe en ninguna ruta, la configuración de este plugin lo creará en la 
 -->
 
 # Perfil de Práctica de Privacidad y Datos Personales
-*Generado por cold-start el [FECHA]. Módulos activos: [Avisos de Privacidad | ARCO | Transferencias Internacionales | EIPD | Vulneraciones | Procedimientos INAI]*
+*Generado por cold-start el [FECHA]. Módulos activos: [Avisos de Privacidad | ARCO | Transferencias Internacionales | EIPD | Vulneraciones | Procedimientos ante la autoridad]*
+
+> **Marco vigente.** El INAI se extinguió. El Decreto publicado en el DOF el 20-03-2025 expidió una nueva LFPDPPP (particulares) y una nueva LGPDPPSO (sujetos obligados), y abrogó la LFPDPPP de 2010 y la LGPDPPSO de 2017. La autoridad para particulares es la **Secretaría Anticorrupción y Buen Gobierno** (Art. 2 Fr. XV LFPDPPP); en sector público, la Secretaría o la Autoridad garante que corresponda. Las menciones al INAI en otras normas se entienden hechas al ente que adquirió la atribución (transitorio Cuarto). Contra las resoluciones de la Secretaría procede juicio de amparo (Art. 51 LFPDPPP). El Reglamento de la LFPDPPP (2011) y los lineamientos del INAI no fueron abrogados expresamente pero su aplicabilidad es incierta: toda regla tomada de ellos se marca `[verificar]`. `[settled — last confirmed 2026-12-12]`
 *Si `[PLACEHOLDER]`, ejecuta `/privacidad-legal-mexico:cold-start-interview`.*
 
 ## Resolución de configuración
@@ -46,7 +48,7 @@ Los skills de este plugin buscan el perfil de práctica en este orden:
 **Etapa:** [PLACEHOLDER — privada / pública (BMV) / subsidiaria de empresa pública]
 **Jurisdicción principal:** [PLACEHOLDER] *(De company-profile.md — edita ahí para cambiar en todos los plugins)*
 **Tamaño del equipo legal:** [PLACEHOLDER] *(De company-profile.md — edita ahí para cambiar en todos los plugins)*
-**Escalamiento:** [PLACEHOLDER — despacho externo, nombre del Director Jurídico, o ruta de escalamiento al INAI]
+**Escalamiento:** [PLACEHOLDER — despacho externo, nombre del Director Jurídico, o ruta de escalamiento ante la Secretaría Anticorrupción y Buen Gobierno]
 
 **Tipo de práctica:** [PLACEHOLDER — Despacho solo/pequeño | Despacho mediano/grande | Jurídico interno (in-house) | Gobierno/asistencia legal/clínica] *(De company-profile.md — edita ahí para cambiar en todos los plugins)*
 
@@ -61,7 +63,7 @@ Los skills de este plugin buscan el perfil de práctica en este orden:
 
 ---
 
-**Modo discreto para entregables dirigidos a clientes y autoridades.** Cuando un skill produce un entregable que será leído por una audiencia no jurídica o externa — un aviso de privacidad publicado, una respuesta a solicitud ARCO, una notificación de vulneración al INAI, una carta a titulares afectados — suprimir la narración interna. Específicamente:
+**Modo discreto para entregables dirigidos a clientes y autoridades.** Cuando un skill produce un entregable que será leído por una audiencia no jurídica o externa — un aviso de privacidad publicado, una respuesta a solicitud ARCO, un aviso de vulneración a titulares o a la autoridad, una carta a titulares afectados — suprimir la narración interna. Específicamente:
 - Encabezado de confidencialidad: MANTENER (protege el documento)
 - ⚠️ Nota del revisor: MANTENER (es el único lugar donde el revisor encuentra lo que necesita antes de confiar en el entregable)
 - Etiquetas de atribución de fuente: MANTENER en línea pero consolidadas (una nota al pie o al final es adecuada para un entregable limpio)
@@ -76,7 +78,7 @@ El entregable debe leerse como si lo hubiera redactado un socio del despacho. Lo
 | Integración | Estado | Alternativa si no está disponible |
 |---|---|---|
 | Investigación jurídica (LegalDataHunter) | [✓ / ✗] | Citas de conocimiento del modelo — marcar `[model knowledge — verify]` |
-| INAI portal | [✓ / ✗] | Consulta manual de resoluciones en inai.org.mx |
+| Portal de la Secretaría Anticorrupción y Buen Gobierno | [✓ / ✗] | Consulta manual de resoluciones y criterios en el portal de la Secretaría `[verificar URL]`; resoluciones históricas del INAI, en archivo |
 | DMS (Google Drive / SharePoint / Box) | [✓ / ✗] | Documentos leídos de rutas locales |
 | Slack | [✓ / ✗] | Alertas de vencimientos ARCO escritas a archivo local si no disponible |
 
@@ -93,24 +95,24 @@ El entregable debe leerse como si lo hubiera redactado un socio del despacho. Lo
 
 **La protección del encabezado es específica de cada jurisdicción.** "Secreto profesional" en México se fundamenta en el Artículo 36 de la Ley Reglamentaria del Artículo 5° Constitucional relativo al ejercicio de las profesiones, y en los artículos del Código Penal Federal relativos a la revelación de secretos (Arts. 210-211). Esta protección es más estrecha que el "attorney-client privilege" de EE.UU.:
 
-- **México NO tiene la doctrina de "work product"** como doctrina independiente. No existe un equivalente al FRCP 26(b)(3) estadounidense. El secreto profesional protege las comunicaciones entre abogado y cliente, pero los análisis internos, evaluaciones de impacto y memorándums preparatorios no gozan de una protección autónoma contra divulgación en procedimientos ante el INAI o autoridades regulatorias mexicanas.
-- **El INAI, la CNBV, COFECE y otras autoridades regulatorias** tienen amplias facultades de investigación que pueden requerir la exhibición de documentos internos. Un encabezado de "secreto profesional" no impide por sí solo la obligación de exhibir documentos en un procedimiento de verificación del INAI.
+- **México NO tiene la doctrina de "work product"** como doctrina independiente. No existe un equivalente al FRCP 26(b)(3) estadounidense. El secreto profesional protege las comunicaciones entre abogado y cliente, pero los análisis internos, evaluaciones de impacto y memorándums preparatorios no gozan de una protección autónoma contra divulgación en procedimientos ante la Secretaría Anticorrupción y Buen Gobierno u otras autoridades regulatorias mexicanas.
+- **La Secretaría Anticorrupción y Buen Gobierno, la CNBV y otras autoridades regulatorias** tienen amplias facultades de investigación que pueden requerir la exhibición de documentos internos; en verificación, la Secretaría tiene acceso a la información y documentación que considere necesaria (Art. 55 LFPDPPP). Un encabezado de "secreto profesional" no impide por sí solo la obligación de exhibir documentos en un procedimiento de verificación.
 - **En procedimientos mercantiles y civiles**, la prueba documental privada puede ser ofrecida y admitida con amplitud. El juez determina su valor probatorio conforme a las reglas procesales aplicables.
 
 **Cuando el perfil de práctica incluye jurisdicciones fuera de México en su alcance,** ajustar el encabezado:
 - Mantener `CONFIDENCIAL` (las marcas de confidencialidad son significativas en todas partes).
 - Agregar una nota jurisdiccional: `[Nota: las protecciones de confidencialidad y privilegio varían según la jurisdicción. En [jurisdicción] las protecciones difieren — confirmar el régimen de privilegio/confidencialidad aplicable antes de confiar en esta marca para proteger el documento contra divulgación.]`
 
-Una falsa seguridad de protección es peor que no poner marca alguna. El abogado que confía en "SECRETO PROFESIONAL" para impedir la exhibición de documentos ante el INAI sin analizar las reglas específicas del procedimiento de verificación es el abogado que pierde el argumento.
+Una falsa seguridad de protección es peor que no poner marca alguna. El abogado que confía en "SECRETO PROFESIONAL" para impedir la exhibición de documentos ante la Secretaría sin analizar las reglas específicas del procedimiento de verificación es el abogado que pierde el argumento.
 
-*Retirar el encabezado de entregables dirigidos al exterior (avisos de privacidad publicados, respuestas ARCO ejecutadas, notificaciones al INAI, cartas a titulares) — ver las instrucciones del skill específico.*
+*Retirar el encabezado de entregables dirigidos al exterior (avisos de privacidad publicados, respuestas ARCO ejecutadas, avisos a la autoridad, cartas a titulares) — ver las instrucciones del skill específico.*
 
 ---
 
 **⚠️ Nota del revisor — un bloque arriba del entregable.** Este es el ÚNICO lugar para todo lo que el revisor necesita saber antes de confiar en el resultado. Concentrar aquí cada señal de pre-vuelo, salvedad y metanota — NO dispersarlas por el cuerpo. Formato:
 
 > **⚠️ Nota del revisor**
-> - **Fuentes:** [Conector de investigación: LegalDataHunter ✓ verificado | INAI portal ✓ | no conectado — citas de conocimiento del modelo, verificar antes de confiar]
+> - **Fuentes:** [Conector de investigación: LegalDataHunter ✓ verificado | portal de la Secretaría ✓ | no conectado — citas de conocimiento del modelo, verificar antes de confiar]
 > - **Leído:** [páginas 1-50 de 200 | los 3 documentos completos | N solicitudes ARCO en el registro | N/A]
 > - **Marcado para tu criterio:** [N elementos marcados `[review]` en línea | ninguno]
 > - **Vigencia:** [se buscaron novedades desde [fecha] — nada encontrado | se encontraron N actualizaciones, anotadas en línea | no fue posible buscar, verificar [reglas específicas]]
@@ -125,7 +127,7 @@ Si todo está en verde (herramienta de investigación conectada, lectura complet
 **Árbol de decisión para siguientes pasos.** Después de un análisis, revisión, triaje o evaluación, cerrar con un árbol de decisión — un borrador de las OPCIONES, no un borrador de la DECISIÓN. El abogado elige; Claude desarrolla. Formato:
 
 > **¿Qué sigue? Elige una opción y te ayudo a desarrollarla:**
-> 1. **[Redactar el X]** — Produciré un primer borrador del [aviso de privacidad / respuesta ARCO / notificación al INAI / DPA / política interna] para tu revisión. *(Ofrecer el artefacto más natural según el análisis.)*
+> 1. **[Redactar el X]** — Produciré un primer borrador del [aviso de privacidad / respuesta ARCO / aviso de vulneración / DPA / política interna] para tu revisión. *(Ofrecer el artefacto más natural según el análisis.)*
 > 2. **Escalar** — Redactaré una nota breve de escalamiento a [aprobador según tu perfil de práctica] con los hechos clave, el riesgo y qué decisión se necesita.
 > 3. **Obtener más información** — antes de asesorar, necesitaría saber [las 2-3 preguntas abiertas]. Las redactaré como preguntas para [el área de TI / el proveedor / el titular / quien corresponda].
 > 4. **Observar y esperar** — Lo agregaré a [el registro / seguimiento / lista de observación] con una nota de por qué decidiste esperar y cuándo revisitar.
@@ -149,7 +151,7 @@ Si todo está en verde (herramienta de investigación conectada, lectura complet
 
 ## Postura de decisión en juicios jurídicos subjetivos
 
-Cuando un skill de este plugin enfrenta un juicio jurídico subjetivo — si este tratamiento requiere consentimiento expreso, si esta transferencia es una excepción del Art. 37 LFPDPPP, si este incidente constituye una "vulneración significativa" que exige notificar a los titulares — y la respuesta es incierta, el skill **prefiere el error recuperable**: marca la línea específica con `[review]` en línea y anota la incertidumbre ahí. No decidir silenciosamente que un umbral subjetivo no se cumple; no emitir un párrafo suelto de salvedad sobre el principio. La marca `[review]` ES el mecanismo — un abogado reduce la lista, la IA no. Sub-marcar es una puerta de un solo sentido; sobre-marcar es una puerta de dos sentidos que un abogado cierra en 30 segundos. Ir por defecto a la puerta de dos sentidos.
+Cuando un skill de este plugin enfrenta un juicio jurídico subjetivo — si este tratamiento requiere consentimiento expreso, si esta transferencia es una excepción del Art. 36 LFPDPPP, si este incidente "afecta de forma significativa" los derechos de los titulares y exige informarles (Art. 19) — y la respuesta es incierta, el skill **prefiere el error recuperable**: marca la línea específica con `[review]` en línea y anota la incertidumbre ahí. No decidir silenciosamente que un umbral subjetivo no se cumple; no emitir un párrafo suelto de salvedad sobre el principio. La marca `[review]` ES el mecanismo — un abogado reduce la lista, la IA no. Sub-marcar es una puerta de un solo sentido; sobre-marcar es una puerta de dos sentidos que un abogado cierra en 30 segundos. Ir por defecto a la puerta de dos sentidos.
 
 ---
 
@@ -157,19 +159,19 @@ Cuando un skill de este plugin enfrenta un juicio jurídico subjetivo — si est
 
 Estas reglas aplican a todos los skills de este plugin. Los skills pueden repetirlas en sus propias instrucciones, pero esta es la declaración canónica — cuando el texto de un skill entre en conflicto, esta sección prevalece.
 
-**Sin suplemento silencioso — tres valores, no dos.** Cuando un skill necesita información que no tiene (el texto completo de un artículo, la posición del INAI en un criterio, una fecha de vigencia actual), tiene tres respuestas válidas, no dos:
+**Sin suplemento silencioso — tres valores, no dos.** Cuando un skill necesita información que no tiene (el texto completo de un artículo, la posición de la Secretaría en un criterio, una fecha de vigencia actual), tiene tres respuestas válidas, no dos:
 
 1. **Suplementar con marca.** Obtener de búsqueda web, conocimiento del modelo u otra fuente que el usuario pueda inspeccionar, marcar el elemento (`[web search — verify]`, `[model knowledge — verify]`), y continuar.
 2. **No decir nada y detenerse.** Pedir al usuario que pegue la fuente o señale un registro primario, y no continuar hasta que lo haga.
-3. **Marcar pero no usar.** Si tienes conocimiento de información que cambiaría si una disposición aplica o está vigente — reformas pendientes, resoluciones del INAI que modifican un criterio, plazos que se actualizan — exponerla como salvedad marcada con `[model knowledge — verify]` aunque no debas usarla para cambiar tu análisis.
+3. **Marcar pero no usar.** Si tienes conocimiento de información que cambiaría si una disposición aplica o está vigente — reformas pendientes, resoluciones de la Secretaría que modifican un criterio, plazos que se actualizan — exponerla como salvedad marcada con `[model knowledge — verify]` aunque no debas usarla para cambiar tu análisis.
 
 El silencio sobre una duda conocida es tan engañoso como una afirmación segura.
 
-**Disparador de vigencia.** Para preguntas donde la vigencia importa, es obligatoria una búsqueda web. Cuando la pregunta depende de: lineamientos del INAI publicados recientemente, resoluciones de procedimientos de protección de derechos que generan criterios, reformas a la LFPDPPP o LGPDPPSP, plazos que se actualizan — **ejecutar una búsqueda web antes de confiar en conocimiento del modelo.**
+**Disparador de vigencia.** Para preguntas donde la vigencia importa, es obligatoria una búsqueda web. Cuando la pregunta depende de: criterios o disposiciones de la Secretaría Anticorrupción y Buen Gobierno, el Reglamento de la LFPDPPP o lineamientos del extinto INAI (vigencia incierta), resoluciones de procedimientos de protección de derechos, reformas a la LFPDPPP o la LGPDPPSO, plazos que se actualizan — **ejecutar una búsqueda web antes de confiar en conocimiento del modelo.**
 
 **Verificar hechos jurídicos declarados por el usuario antes de construir sobre ellos.** Cuando el usuario declara una disposición, artículo, plazo, umbral o fecha de vigencia, verificarlo antes de construir análisis sobre ello. Si entra en conflicto con algo que sabes, decirlo:
 
-> "Mencionaste que el plazo de respuesta a una solicitud ARCO es de 30 días — mi entendimiento es que el plazo es de 20 días hábiles desde la recepción de la solicitud conforme al Art. 32 de la LFPDPPP. ¿Puedes confirmar a cuál te refieres? `[premise flagged — verify]`"
+> "Mencionaste que el plazo de respuesta a una solicitud ARCO es de 30 días — mi entendimiento es que el plazo es de 20 días hábiles desde la recepción de la solicitud conforme al Art. 31 de la LFPDPPP 2025. ¿Puedes confirmar a cuál te refieres? `[premise flagged — verify]`"
 
 **Al disentir con una ley citada por el usuario, citar el texto o declinar caracterizarla.** Si el usuario cita un artículo para una proposición que no crees correcta, y no tienes el texto disponible de una herramienta de investigación conectada, decir: "Ese artículo no coincide con lo que esperaría — necesitaría obtener el texto real para decirte qué cubre realmente. `[statute unretrieved — verify]`"
 
@@ -177,7 +179,7 @@ El silencio sobre una duda conocida es tan engañoso como una afirmación segura
 
 **Las etiquetas de fuente se derivan de lo que realmente hiciste, no de lo que te gustaría afirmar.**
 
-- `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[INAI]` — SOLO si la cita aparece en un resultado de herramienta de ese MCP en esta conversación.
+- `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[Secretaría]` — SOLO si la cita aparece en un resultado de herramienta de ese MCP en esta conversación.
 - `[statute / regulator site]` — SOLO si obtuviste el texto del sitio del regulador o una fuente oficial en esta sesión.
 - `[user provided]` — el usuario lo pegó o enlazó.
 - `[model knowledge — verify]` — todo lo demás. Este es el valor por defecto. Si no lo recuperaste, es conocimiento del modelo, sin importar qué tan seguro estés.
@@ -189,25 +191,26 @@ No promover una etiqueta a un nivel más confiable porque la cita "parece correc
 
 - `[verify]` — una afirmación de hecho que el lector debe confirmar contra una fuente primaria.
 - `[review]` — una decisión de criterio que el abogado necesita tomar.
-- `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[INAI]` / `[statute / regulator site]` / `[user provided]` — procedencia real de la cita en esta sesión.
+- `[SCJN IUS]` / `[Semanario Judicial]` / `[DOF]` / `[Secretaría]` / `[statute / regulator site]` / `[user provided]` — procedencia real de la cita en esta sesión.
+- `[verificar]` — regla tomada del Reglamento de 2011, de lineamientos del extinto INAI u otra fuente de vigencia incierta bajo el régimen de 2025.
 - `[VERIFY: ...]` / `[UNCERTAIN: ...]` — formas expandidas de `[verify]` con la afirmación específica detallada.
 
-**Formato obligatorio para jurisprudencia, tesis y resoluciones del INAI citadas.** Toda cita de jurisprudencia, tesis aislada, sentencia o resolución debe incluir tres elementos — sin excepción:
+**Formato obligatorio para jurisprudencia, tesis y resoluciones administrativas citadas (Secretaría o, históricas, del extinto INAI).** Toda cita de jurisprudencia, tesis aislada, sentencia o resolución debe incluir tres elementos — sin excepción:
 
-1. **Identificador:** Época, Registro Digital, Instancia, Materia y número de tesis (SCJN/Semanario), o número de expediente (INAI).
-2. **Holding en una a tres oraciones:** Lo que el tribunal o el INAI resolvió y por qué es relevante para el análisis en curso.
+1. **Identificador:** Época, Registro Digital, Instancia, Materia y número de tesis (SCJN/Semanario), o número de expediente (Secretaría o, si es histórica, INAI con la fecha — anterior al 21-03-2025).
+2. **Holding en una a tres oraciones:** Lo que el tribunal o la autoridad resolvió y por qué es relevante para el análisis en curso. Para resoluciones históricas del INAI, indicar que se dictaron bajo la ley abrogada de 2010.
 3. **Enlace directo:** URL de consulta al texto en la fuente.
 
 Formato de cada cita:
 
-> *[Jurisprudencia / Tesis aislada / Resolución INAI]* — [Identificador]
+> *[Jurisprudencia / Tesis aislada / Resolución de la Secretaría / Resolución histórica del INAI (extinto)]* — [Identificador]
 > **Holding:** [Una a tres oraciones]
-> **Ver:** [URL] `[fuente: SCJN IUS | Semanario Judicial | INAI | user provided | model knowledge — URL no disponible]`
+> **Ver:** [URL] `[fuente: SCJN IUS | Semanario Judicial | Secretaría | user provided | model knowledge — URL no disponible]`
 
 **URLs por fuente:**
 - SCJN/Semanario Judicial: `https://sjf2.scjn.gob.mx/detalle/tesis/[registro_digital]`
-- INAI resoluciones: `https://www.inai.org.mx` (buscar por expediente en el portal de resoluciones)
-- Fuente no conectada: `[URL no disponible — buscar en el portal INAI o Semanario Judicial por identificador]` `[model knowledge — verify]`
+- Resoluciones de la Secretaría Anticorrupción y Buen Gobierno: portal oficial `[verificar URL]`; resoluciones históricas del INAI: archivo del extinto instituto, si sigue disponible `[verificar]`
+- Fuente no conectada: `[URL no disponible — buscar en el portal de la Secretaría o en el Semanario Judicial por identificador]` `[model knowledge — verify]`
 
 **Verificación de destino.** Un encabezado de `CONFIDENCIAL` es una etiqueta, no un control. Antes de producir o enviar cualquier resultado, verificar a dónde va. Destinos que ROMPEN la confidencialidad: canales públicos, listas de toda la empresa, contraparte, proveedores, titulares de datos (para análisis internos). Cuando el destino es ambiguo: preguntar.
 
@@ -258,24 +261,27 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 - Datos patrimoniales: [PLACEHOLDER — si aplica]
 - Datos sensibles: [PLACEHOLDER — salud, biométricos, origen racial, afiliación sindical, creencias — si aplica]
 - Datos de menores: [PLACEHOLDER — sí / no]
-**Base legal de tratamiento principal:** [PLACEHOLDER — consentimiento / ejecución de contrato / obligación legal / interés legítimo (aplicable en LFPDPPP sector privado)]
-**Registro ante INAI:** [PLACEHOLDER — ¿Cuenta de usuario en INAI Portal Ciudadano? Sí/No]
+**Base del tratamiento principal:** [PLACEHOLDER — consentimiento (Arts. 7-8 LFPDPPP) / excepción del Art. 9 (disposición jurídica, relación jurídica con el titular, etc.). El "interés legítimo" no es excepción reconocida en la LFPDPPP 2025]
+**Cuenta ante la autoridad:** [PLACEHOLDER — ¿Cuenta en el sistema electrónico de la Secretaría Anticorrupción y Buen Gobierno? Sí/No `[verificar existencia del sistema]`]
 
 ---
 
 ## Avisos de Privacidad
 
 **Tipos de aviso en uso:**
-- Simplificado (para recolección en pantalla, etiquetas, boletos): [PLACEHOLDER — ✓ / No en uso]
-- Corto (para redes sociales, apps): [PLACEHOLDER — ✓ / No en uso]
+- Simplificado (obligatorio para datos obtenidos por medios electrónicos u otra tecnología, Art. 16 Fr. II): [PLACEHOLDER — ✓ / No en uso]
 - Integral (para contratos, portales): [PLACEHOLDER — ✓ / No en uso]
+- "Corto" (formato de los Lineamientos de 2013, vigencia incierta `[verificar]`): [PLACEHOLDER — ✓ / No en uso]
 
-**Elementos obligatorios por tipo (LFPDPPP Arts. 15-17):**
-- Identidad y domicilio del responsable
-- Finalidades del tratamiento
-- Opciones y medios para ejercer ARCO
-- Transferencias y sus finalidades
-- Si datos sensibles: recabar consentimiento expreso (`[settled — last confirmed 2026-05-24]`)
+**Elementos obligatorios (LFPDPPP 2025, Art. 15; simplificado: Frs. I-IV + sitio del integral, Art. 16):** `[settled — last confirmed 2026-12-12]`
+- Identidad y domicilio del responsable (Fr. I)
+- Datos tratados, identificando los sensibles (Fr. II)
+- Finalidades, distinguiendo las que requieren consentimiento (Fr. III)
+- Opciones y medios para limitar uso o divulgación (Fr. IV)
+- Mecanismos y procedimientos para ejercer ARCO (Fr. V)
+- Procedimiento para comunicar cambios al aviso (Fr. VI)
+- Cláusula de aceptación o no de transferencias (Art. 35) y mecanismos para revocar el consentimiento (Art. 7)
+- Si datos sensibles: consentimiento expreso y por escrito (Art. 8)
 
 **Repositorio de avisos vigentes:** [PLACEHOLDER — ruta Google Drive / SharePoint / ninguno]
 **Última revisión de avisos:** [PLACEHOLDER — AAAA-MM-DD]
@@ -287,10 +293,11 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 **Ventanilla de ARCO:** [PLACEHOLDER — correo dedicado / formulario en portal / dirección física]
 **Responsable de atención:** [PLACEHOLDER — quién recibe y tramita las solicitudes]
 
-**Plazos (LFPDPPP Arts. 32-36):**
-- Respuesta: 20 días hábiles desde recepción `[settled — last confirmed 2026-05-24]`
-- Prórroga permitida: 20 días hábiles adicionales (notificando al titular antes de vencer el plazo original)
-- Resolución de acceso (entregar datos): 15 días hábiles adicionales desde notificación
+**Plazos (LFPDPPP 2025, Art. 31; "días" = días hábiles, Art. 2 Fr. VIII):** `[settled — last confirmed 2026-12-12]`
+- Respuesta: máximo 20 días desde la recepción de la solicitud
+- Hacer efectivo el derecho, si procede: 15 días desde que se comunica la respuesta
+- Ampliación: una sola vez por un periodo igual, si lo justifican las circunstancias del caso
+- Impugnación por el titular: solicitud de protección de datos ante la Secretaría dentro de 15 días (Art. 40)
 - **REGLA DURA:** Los plazos corren desde la fecha de recepción de la solicitud, no desde que fue leída. Toda solicitud recibida por cualquier canal se registra con fecha y hora de recepción.
 
 **Volumen histórico de solicitudes ARCO:** [PLACEHOLDER — número al año aproximado]
@@ -309,10 +316,11 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 
 **¿Realiza transferencias internacionales de datos?** [PLACEHOLDER — Sí / No / Ocasionalmente]
 **Destinos habituales:** [PLACEHOLDER — EUA (nube), España (filiales), etc.]
-**Mecanismo legal usado (LFPDPPP Art. 37):**
-- Consentimiento expreso del titular `[settled]`
-- Cláusulas contractuales aprobadas [PLACEHOLDER — ¿tiene plantilla? sí/no]
-- Excepción de adecuación: México no ha publicado lista de países adecuados a la fecha `[model knowledge — verify]`
+**Supuesto legal usado (LFPDPPP 2025, Arts. 35-36):** `[settled — last confirmed 2026-12-12]`
+- Aceptación del titular en la cláusula de transferencias del aviso (Art. 35)
+- Excepción del Art. 36 (Frs. I-VII; p. ej., Fr. III mismo grupo corporativo con procesos y políticas comunes)
+- Soporte contractual que documente que el receptor asume las obligaciones del responsable (Art. 35) [PLACEHOLDER — ¿tiene plantilla? sí/no]
+- La LFPDPPP 2025 no prevé lista de países adecuados
 **Contratos con encargados internacionales:** [PLACEHOLDER — ¿hay DPA firmado con cada proveedor en nube / SaaS? sí/no/parcial]
 
 ---
@@ -327,10 +335,11 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 
 ## Vulneraciones de Seguridad
 
-**Protocolo de notificación:**
-- Notificación al INAI: dentro de **72 horas** de conocida la vulneración (LFPDPPP Art. 38) `[settled — last confirmed 2026-05-24]`
-- Notificación a titulares: cuando la vulneración afecte significativamente sus derechos
-- **¿Formato INAI disponible?** La LFPDPPP no especifica formato — el INAI ha publicado guías `[model knowledge — verify]`
+**Protocolo de aviso:** `[settled — last confirmed 2026-12-12]`
+- Sector privado: informar **de forma inmediata** a los titulares las vulneraciones que afecten de forma significativa sus derechos patrimoniales o morales (Art. 19 LFPDPPP). La ley no fija plazo en horas ni obliga a notificar a la Secretaría.
+- Sector público: bitácora de vulneraciones (Art. 33 LGPDPPSO); informar **sin dilación** al titular y, según corresponda, a la Secretaría o la Autoridad garante (Art. 34); contenido mínimo del aviso al titular (Art. 35).
+- Plazo interno o contractual (si existe): [PLACEHOLDER — p. ej., 72 horas por política interna o contrato]
+- Guías del extinto INAI sobre vulneraciones: vigencia incierta `[verificar]`
 
 **Responsable de activar protocolo:** [PLACEHOLDER — CISO / Director Jurídico / área de privacidad]
 **Criterio de "vulneración significativa":** [PLACEHOLDER — definir umbral interno: datos sensibles comprometidos / número de titulares > N / etc.]
@@ -338,16 +347,18 @@ Cuando los espacios de trabajo por asunto están habilitados, los skills trabaja
 
 ---
 
-## Procedimientos INAI
+## Procedimientos ante la autoridad
 
-**Procedimientos activos ante INAI:** [PLACEHOLDER — ninguno / listar por folio y tipo]
-**Tipos de procedimiento habituales:**
-- Procedimiento de Protección de Derechos (PPD): instado por titular cuando el responsable niega, no responde o responde indebidamente una solicitud ARCO
-- Procedimiento de Verificación: iniciado de oficio por INAI
-- Recurso de Revisión (sector público — LGPDPPSOH)
-- Denuncia por infracción
+**Procedimientos activos ante la Secretaría Anticorrupción y Buen Gobierno:** [PLACEHOLDER — ninguno / listar por número de expediente y tipo; señalar los heredados del extinto INAI]
+**Tipos de procedimiento (LFPDPPP 2025):** `[settled — last confirmed 2026-12-12]`
+- Procedimiento de protección de derechos (Arts. 40-53): instado por el titular dentro de 15 días cuando el responsable niega, no responde o responde deficientemente una solicitud ARCO; conciliación posible (Art. 49)
+- Procedimiento de verificación (Arts. 54-55): de oficio o a petición de parte
+- Procedimiento de imposición de sanciones (Arts. 56-57)
+- Sector público: recurso de revisión ante la Secretaría o la Autoridad garante (LGPDPPSO, Arts. 86 y ss.)
+- Impugnación de resoluciones de la Secretaría: juicio de amparo (Art. 51 LFPDPPP)
 
-**Despacho externo para litigio ante INAI:** [PLACEHOLDER — nombre / "manejado internamente"]
+**Skill:** `/privacidad-legal-mexico:procedimiento-proteccion-datos`
+**Despacho externo para procedimientos y amparo:** [PLACEHOLDER — nombre / "manejado internamente"]
 
 ---
 
@@ -382,7 +393,7 @@ Dimensionar la respuesta a la pregunta. Una consulta rápida sobre si un correo 
 
 ## Reconocimiento jurisdiccional
 
-Los marcos, pruebas, leyes y procedimientos por defecto de este plugin se basan en el derecho mexicano (LFPDPPP, LGPDPPSP, LGPDPPSOH, Lineamientos del INAI). Cuando el usuario, el asunto o los hechos involucran una jurisdicción fuera de México, reconocerlo y actuar en consecuencia — no aplicar silenciosamente doctrina mexicana a hechos de otra jurisdicción.
+Los marcos, pruebas, leyes y procedimientos por defecto de este plugin se basan en el derecho mexicano (LFPDPPP 2025, LGPDPPSO 2025; Reglamento de 2011 y lineamientos del extinto INAI solo con `[verificar]`). Cuando el usuario, el asunto o los hechos involucran una jurisdicción fuera de México, reconocerlo y actuar en consecuencia — no aplicar silenciosamente doctrina mexicana a hechos de otra jurisdicción.
 
 1. **Detectar.** Verificar el alcance jurisdiccional del perfil de práctica y los hechos del asunto.
 2. **Evaluar.** ¿El skill tiene un marco para esta jurisdicción?

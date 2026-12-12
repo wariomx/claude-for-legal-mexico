@@ -1,146 +1,166 @@
 ---
 description: >
-  Prepara la postura y documentos para procedimientos ante el INAI —
-  requerimiento de cumplimiento, recurso de revisión (Art. 49 LFPDPPP),
-  recurso de inconformidad, y comparecencia ante el Pleno. Identifica los
-  plazos del procedimiento y la estrategia de defensa del responsable.
-argument-hint: "[--tipo requerimiento|recurso-revision|verificacion|inconformidad]"
+  Prepara la postura y los escritos del responsable en procedimientos ante la
+  Secretaría Anticorrupción y Buen Gobierno conforme a la LFPDPPP 2025 —
+  procedimiento de protección de derechos (Arts. 40-53), verificación
+  (Arts. 54-55) e imposición de sanciones (Arts. 56-61), incluida la
+  conciliación (Art. 49). Para sujetos obligados del sector público, recurso de
+  revisión bajo la LGPDPPSO 2025. Calcula plazos e identifica defensas.
+argument-hint: "[--tipo proteccion-derechos|verificacion|sanciones|recurso-revision]"
 ---
 
-# /inai-procedimiento
+# /procedimiento-proteccion-datos
+
+## Marco vigente — leer antes de todo
+
+- **El INAI se extinguió.** El Decreto publicado en el DOF el 20 de marzo de 2025 (edición vespertina) expidió una nueva Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), abrogó la LFPDPPP del 5 de julio de 2010 y la LGPDPPSO de 2017, y expidió una nueva Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (LGPDPPSO). `[settled — last confirmed 2026-12-12]`
+- **Autoridad para particulares:** la Secretaría Anticorrupción y Buen Gobierno ("la Secretaría", Art. 2 Fr. XV LFPDPPP). Conoce y resuelve los procedimientos de protección de derechos y de verificación e impone sanciones (Art. 39 Fr. VI). `[settled — last confirmed 2026-12-12]`
+- **Menciones al INAI en otras normas** se entienden hechas al ente que adquirió la atribución (transitorio Cuarto del Decreto). Los asuntos en trámite ante el INAI pasaron a la Secretaría. `[settled — last confirmed 2026-12-12]`
+- **Impugnación:** contra las resoluciones de la Secretaría procede **juicio de amparo** ante jueces y tribunales especializados (Art. 51 LFPDPPP). Ya no hay juicio de nulidad ante el TFJA para estas resoluciones. `[settled — last confirmed 2026-12-12]`
+- **Días:** la LFPDPPP define "días" como días hábiles (Art. 2 Fr. VIII). El calendario de días inhábiles de la Secretaría debe confirmarse para cada cómputo. `[verificar]`
+- **Reglamento:** el Reglamento de la LFPDPPP (DOF 21-12-2011) no fue abrogado expresamente; el transitorio Décimo Segundo ordenó adecuarlo en 90 días y no se localizó un reglamento nuevo. Varios artículos de la Ley remiten al Reglamento (identidad del titular, conciliación, verificación, sanciones). Cualquier regla tomada del Reglamento de 2011 se marca `[verificar]` — su aplicabilidad bajo la ley de 2025 es incierta.
 
 ## Cuándo se ejecuta
 
-El responsable ha recibido una notificación del INAI (requerimiento, apertura de procedimiento de verificación, o traslado de recurso de revisión interpuesto por un titular), o está considerando la interposición de un recurso. El skill ayuda a clasificar el procedimiento, calcular plazos, identificar defensas, y redactar la respuesta o postura.
+El responsable recibió una notificación de la Secretaría (traslado de una solicitud de protección de datos presentada por un titular, inicio de un procedimiento de verificación o de imposición de sanciones), o necesita evaluar su exposición. El skill clasifica el procedimiento, calcula plazos, identifica defensas y redacta la respuesta.
 
 ## Instrucciones
 
 ### 1. Leer el perfil de práctica
 
 Leer `~/.claude/plugins/config/claude-for-legal/privacidad-legal-mexico/CLAUDE.md`. Extraer:
-- Tipo de responsable (sector privado / público) — determina la ley aplicable y los recursos disponibles
-- Sector o industria — factores sectoriales que el INAI puede considerar al graduar sanciones
-- Historial de procedimientos ante el INAI (folio y tipo)
-- Despacho externo designado para litigio ante INAI
+- Tipo de responsable (sector privado / público) — determina la ley aplicable (LFPDPPP o LGPDPPSO) y la vía
+- Sector o industria — factores que la Secretaría puede ponderar al fundar y motivar sanciones (Art. 60)
+- Historial de procedimientos (folio y tipo)
+- Despacho externo designado para procedimientos y amparo
 
 Si el perfil no existe, continuar con advertencia: "Sin perfil de práctica configurado — responderé con el marco general. Para análisis calibrado a tu organización, ejecuta `/privacidad-legal-mexico:cold-start-interview`."
 
-### 2. Clasificar el tipo de procedimiento
+### 2. Clasificar el procedimiento
 
-Si `--tipo` no fue especificado, preguntar: "¿Qué notificación recibiste del INAI? Puedes pegar el encabezado del oficio o describirme el procedimiento."
+Si `--tipo` no fue especificado, preguntar: "¿Qué notificación recibiste de la Secretaría Anticorrupción y Buen Gobierno? Puedes pegar el encabezado del oficio o describirme el procedimiento."
 
-**Tipos de procedimiento y sus características:**
+Si el oficio está emitido por el INAI con fecha anterior al 21 de marzo de 2025, tratarlo como asunto heredado: identificar en qué etapa quedó y confirmar ante la Secretaría quién lo sustancia y bajo qué reglas. `[review: régimen aplicable a asuntos iniciados antes del Decreto]`
 
-#### A. Requerimiento de cumplimiento (Art. 52 LFPDPPP)
-El INAI solicita al responsable que corrija una conducta. El plazo de respuesta está indicado en el oficio de requerimiento. `[review: plazo ARCO — verificar plazo específico en el oficio de requerimiento]`
-- Estrategia: responder dentro del plazo con evidencia de cumplimiento o argumentos de improcedencia.
-- Si el responsable no cumple: el INAI puede imponer medidas correctivas y abrir procedimiento de infracción.
+#### A. Procedimiento de protección de derechos (Arts. 40-53 LFPDPPP) `[settled — last confirmed 2026-12-12]`
 
-#### B. Recurso de revisión interpuesto por titular (Art. 49 LFPDPPP)
-El titular impugna ante el INAI la respuesta del responsable a su solicitud ARCO (la negó, no respondió, o respondió indebidamente). El responsable tiene **15 días hábiles** para remitir al INAI el expediente ARCO completo y sus argumentos de defensa. `[settled — last confirmed 2026-05-24]`
-- El INAI tiene 40 días hábiles para resolver. `[model knowledge — verify plazo actual de resolución]`
-- Estrategia: demostrar que la respuesta ARCO fue oportuna, completa y correcta, o que aplica una excepción legal.
+Lo inicia el titular o su representante cuando el responsable negó, no respondió o respondió deficientemente una solicitud ARCO.
+- **Plazo del titular:** 15 días siguientes a que se le comunicó la respuesta; si no hubo respuesta, desde que venció el plazo del responsable (Art. 40).
+- **Traslado al responsable:** 15 días para emitir respuesta, ofrecer pruebas y manifestar lo que a su derecho convenga (Art. 40). Concluido el desahogo de pruebas, alegatos dentro de 5 días.
+- **Falta de respuesta ARCO:** si la solicitud se presentó por omisión del responsable, la Secretaría da vista para que en no más de 10 días acredite haber respondido o responda (Art. 50).
+- **Resolución:** plazo máximo de 50 días desde la presentación de la solicitud, ampliable una vez por un periodo igual (Art. 42).
+- **Si la resolución es favorable al titular:** el responsable debe hacer efectivo el derecho en 10 días (o el plazo mayor que fije la resolución) y dar cuenta por escrito a la Secretaría dentro de los 10 días siguientes (Art. 43).
+- **Conciliación:** la Secretaría puede buscarla en cualquier momento; el acuerdo es vinculante y deja sin materia la solicitud (Art. 49). El procedimiento de conciliación remite al Reglamento `[verificar]`.
+- **Estrategia:** demostrar que la respuesta ARCO fue oportuna, completa y correcta, o que aplica una causa legal de negativa (Art. 33) o de no cancelación (Art. 25).
 
-#### C. Procedimiento de verificación (Art. 55 LFPDPPP)
-Investigación iniciada de oficio por el INAI para verificar el cumplimiento general de la LFPDPPP. Puede surgir de una denuncia, de medios de comunicación, o de inspección sectorial.
-- Estrategia: colaborar con el INAI, presentar evidencia de cumplimiento, y demostrar buena fe.
+#### B. Procedimiento de verificación (Arts. 54-55 LFPDPPP) `[settled — last confirmed 2026-12-12]`
 
-#### D. Recurso de inconformidad (LGPDPPSOH)
-Disponible cuando el responsable es un sujeto obligado del sector público (dependencia o entidad de la APF, estado o municipio). `[model knowledge — verify aplicabilidad al caso concreto y si la LGPDPPSOH es la ley vigente]`
-- Ante el Pleno del INAI como órgano garante.
+La Secretaría verifica el cumplimiento de oficio o a petición de parte. De oficio procede cuando se incumplen resoluciones de protección de derechos o se presume fundada y motivadamente una violación (Art. 54). La Secretaría tiene acceso a la información y documentación que considere necesaria (Art. 55). Forma, términos y plazos: Reglamento `[verificar]`.
+- **Estrategia:** colaborar, documentar el cumplimiento y la buena fe, y delimitar la información entregada al objeto de la resolución que motiva la verificación.
+
+#### C. Procedimiento de imposición de sanciones (Arts. 56-57 LFPDPPP) `[settled — last confirmed 2026-12-12]`
+
+Se inicia si, en un procedimiento de protección de derechos o de verificación, la Secretaría advierte un presunto incumplimiento (Art. 56).
+- **Plazo del presunto infractor:** 15 días desde la notificación para rendir pruebas y manifestar por escrito; alegatos dentro de 5 días tras el desahogo (Art. 57).
+- **Resolución:** dentro de 50 días desde el inicio del procedimiento, ampliable una vez por un periodo igual (Art. 57).
+
+#### D. Sector público — recurso de revisión (LGPDPPSO 2025) `[settled — last confirmed 2026-12-12]`
+
+Si el responsable es un sujeto obligado, la vía es el recurso de revisión ante la Secretaría o la Autoridad garante que corresponda (Art. 86 LGPDPPSO), dentro de 15 días desde la notificación de la respuesta, o desde el vencimiento del plazo si no hubo respuesta (Art. 95). Las resoluciones son vinculantes, definitivas e inatacables para los responsables; los titulares pueden impugnarlas por amparo (Art. 107 LGPDPPSO). Ya no existe recurso de inconformidad ante un organismo nacional.
 
 ### 3. Extracción de hechos del expediente
 
-Pedir al usuario que comparta (o describa) el expediente disponible y extraer:
-
 | Elemento del expediente | Valor |
 |---|---|
-| Número de folio / expediente INAI | |
+| Número de expediente / folio de la Secretaría | |
 | Fecha de notificación al responsable | |
+| Tipo de procedimiento | Protección de derechos / Verificación / Sanciones / Recurso de revisión |
 | Nombre del titular (si aplica) | |
 | Derecho ejercido en la solicitud ARCO original | Acceso / Rectificación / Cancelación / Oposición |
 | Fecha de la solicitud ARCO original | |
 | ¿El responsable respondió? | Sí (fecha: ) / No / Extemporáneamente |
 | Contenido de la respuesta del responsable | |
-| Argumentos del titular en el recurso | |
-| Fundamento legal invocado por el INAI | |
+| Argumentos del titular | |
+| Preceptos que la Secretaría estima vulnerados | |
 
-### 4. Análisis de defensas procedimentales y de fondo
+### 4. Análisis de defensas
 
 **Defensas procedimentales — verificar primero:**
 
-- ¿La solicitud ARCO original fue presentada conforme al Art. 29 LFPDPPP? (por el canal correcto, con identificación del titular, con descripción suficiente del derecho ejercido)
-- ¿El responsable respondió dentro del plazo de 20 días hábiles? `[settled — last confirmed 2026-05-24]`
-- ¿El recurso de revisión fue presentado por el titular dentro del plazo de 15 días hábiles posteriores a la respuesta del responsable o al vencimiento del plazo? `[model knowledge — verify plazo del titular para interponer recurso]`
-- ¿El recurso de revisión fue presentado ante el órgano competente?
+- ¿La solicitud de protección de datos se presentó dentro de los 15 días del Art. 40? Si es extemporánea, procede el desechamiento (Art. 47 Fr. VI). `[settled — last confirmed 2026-12-12]`
+- ¿El titular o su representante acreditaron identidad y personalidad (Art. 47 Fr. II)? La forma de acreditarla remite al Reglamento `[verificar]`.
+- ¿Hay otro medio de defensa en trámite ante tribunales contra el mismo acto (Art. 47 Fr. IV)?
+- ¿La Secretaría ya resolvió en definitiva contra el mismo acto y recurrente (Art. 47 Fr. III)?
+- ¿La solicitud ARCO original reunió los requisitos del Art. 28?
+- ¿El responsable respondió en el plazo de 20 días del Art. 31 (o en la ampliación)?
 
-**Defensas de fondo — aplicar si las procedimentales no son suficientes:**
+**Defensas de fondo — causas legales de negativa:**
 
-Verificar si aplica alguna de las excepciones de los Arts. 34-36 LFPDPPP `[model knowledge — verify excepciones aplicables al caso concreto]`:
+| Fundamento | Supuesto | ¿Aplica? | Evidencia |
+|---|---|---|---|
+| Art. 33 Fr. I | Titular o representante no acreditados | `[review]` | |
+| Art. 33 Fr. II | Los datos no están en posesión del responsable | `[review]` | |
+| Art. 33 Fr. III | Se lesionan derechos de un tercero | `[review]` | |
+| Art. 33 Fr. IV | Impedimento legal o resolución de autoridad competente | `[review]` | |
+| Art. 33 Fr. V | La rectificación, cancelación u oposición ya se realizó | `[review]` | |
+| Art. 25 Fr. I-VII | No obligación de cancelar (contrato, disposición legal, actuaciones judiciales o fiscales, interés del titular, interés público, obligación del titular, salud) | `[review]` | |
+| Art. 26, último párrafo | Oposición improcedente si el tratamiento es necesario para cumplir una obligación legal | `[review]` | |
 
-| Excepción | ¿Aplica? | Evidencia de soporte |
-|---|---|---|
-| Los datos son necesarios para cumplir una obligación legal | `[review]` | |
-| Los datos son necesarios para la ejecución de un contrato con el titular | `[review]` | |
-| Existe resolución judicial o administrativa que ordena conservar los datos | `[review]` | |
-| Los datos son necesarios para la defensa en procedimiento judicial | `[review]` | |
-| La cancelación puede causar perjuicio a terceros | `[review]` | |
-| Los datos forman parte de expediente médico (para cancelación) | `[review]` | |
-| Investigación en curso por organismos públicos competentes | `[review]` | |
-
-Marcar cada excepción con `[review]` — la determinación de si una excepción aplica es un juicio jurídico que requiere criterio del abogado y respaldo documental.
+`[settled — last confirmed 2026-12-12]` para el texto de los artículos. La determinación de si cada supuesto aplica es un juicio del abogado: marcar cada fila con `[review]`.
 
 ### 5. Estructura del escrito de respuesta
 
-Producir el borrador con la siguiente estructura:
+1. **Encabezado:** Secretaría Anticorrupción y Buen Gobierno (unidad que tramita, según el oficio), número de expediente, datos del responsable, domicilio para notificaciones.
+2. **Hechos:** narración cronológica — solicitud ARCO, respuesta, contenido, argumentos del titular.
+3. **Derecho:** defensas procedimentales primero; de fondo en subsidio; cada causa con artículo y fracción.
+4. **Pruebas:** acuse de la solicitud ARCO, respuesta enviada, evidencia de cumplimiento o de la causa legal.
+5. **Puntos petitorios:** desechamiento o sobreseimiento (Arts. 47-48), o confirmación de la respuesta del responsable (Art. 46). Valorar si conviene proponer conciliación (Art. 49).
 
-1. **Encabezado:** Autoridad a quien se dirige, folio del expediente, datos del responsable, domicilio para notificaciones.
-2. **Hechos:** Narración cronológica objetiva — fecha de solicitud ARCO, fecha de respuesta, contenido de la respuesta, argumentos del titular en el recurso.
-3. **Argumentos de derecho:** Defensas procedimentales primero; defensas de fondo en subsidio; excepciones legales aplicables con cita de artículo y fracción.
-4. **Pruebas ofrecidas:** Lista de documentos que se acompañan — acuse de recibo de la solicitud ARCO, respuesta enviada al titular, evidencia del cumplimiento o la excepción, otros.
-5. **Puntos petitorios:** Solicitar expresamente que se declare improcedente el recurso / que se confirme la respuesta del responsable / que se archive el expediente.
-
-Marcar con `[review]` cada argumento cuya procedencia dependa de hechos no confirmados o de criterios discrecionales del INAI.
+Marcar con `[review]` cada argumento que dependa de hechos no confirmados o de criterios discrecionales de la Secretaría.
 
 ### 6. Calendario de plazos
 
-Calcular y listar todos los plazos críticos del procedimiento:
-
-| Evento | Fecha | Plazo |
+| Evento | Fecha | Fundamento |
 |---|---|---|
-| Fecha de notificación al responsable | | |
-| Vencimiento del plazo de respuesta | | `[review: plazo ARCO — verificar días hábiles y días inhábiles INAI]` |
-| Fecha estimada de resolución del INAI | | `[model knowledge — verify plazo actual]` |
-| Plazo para impugnar resolución del INAI (si desfavorable) | | `[model knowledge — verify recurso disponible y plazo]` |
+| Notificación al responsable | | |
+| Vence respuesta, pruebas y manifestaciones (15 días) | | Art. 40 / Art. 57 `[review: confirmar días inhábiles de la Secretaría]` |
+| Vence vista por falta de respuesta ARCO (10 días) | | Art. 50 |
+| Plazo máximo de resolución (50 días, ampliable) | | Art. 42 / Art. 57 |
+| Cumplimiento de resolución favorable al titular (10 días) e informe (10 días) | | Art. 43 |
+| Amparo contra la resolución | | Art. 51 LFPDPPP — plazo conforme a la Ley de Amparo `[verificar]` |
 
-**REGLA DURA:** Los plazos ante el INAI son de días hábiles conforme al calendario de la institución — verificar el calendario de días inhábiles publicado por el INAI. Missing a deadline generally means losing the argument regardless of merit.
+**REGLA DURA:** los plazos de la LFPDPPP se computan en días hábiles (Art. 2 Fr. VIII). Confirmar el calendario de días inhábiles publicado por la Secretaría antes de dar por buena una fecha. Un plazo vencido normalmente significa perder el argumento sin importar el fondo.
 
-### 7. Exposición a sanciones
+### 7. Exposición a sanciones (Arts. 58-60 LFPDPPP) `[settled — last confirmed 2026-12-12]`
 
-Si el procedimiento puede derivar en sanción, informar el rango aplicable:
-
-- Arts. 63-64 LFPDPPP establecen multas de hasta 320,000 días de salario mínimo general vigente en el Distrito Federal para las infracciones más graves. `[model knowledge — verify valor actual de la UMA y el factor de días aplicable]`
-- Factores de graduación: gravedad de la infracción, carácter intencional o culposo, antecedentes del responsable, capacidad económica, daño causado a los titulares.
-- Para datos sensibles o de menores: el INAI aplica el rango más alto de la escala.
+- **Apercibimiento** para atender la solicitud del titular: infracción de la Fr. I del Art. 58 (incumplir una solicitud ARCO sin razón fundada) — Art. 59 Fr. I.
+- **Multa de 100 a 160,000 veces la UMA:** infracciones de las Frs. II a VII del Art. 58 — Art. 59 Fr. II.
+- **Multa de 200 a 320,000 veces la UMA:** infracciones de las Frs. VIII a XVIII del Art. 58 — Art. 59 Fr. III.
+- **Multa adicional de 100 a 320,000 veces la UMA** por infracciones reiteradas — Art. 59 Fr. IV.
+- **Datos sensibles:** las sanciones pueden incrementarse hasta por dos veces los montos — Art. 59, último párrafo.
+- **Factores (Art. 60):** naturaleza del dato, notoria improcedencia de la negativa, carácter intencional o no, capacidad económica del responsable, reincidencia.
+- El valor diario de la UMA vigente debe confirmarse con la publicación del INEGI en el DOF. `[verificar]`
+- Las sanciones son sin perjuicio de responsabilidad civil o penal (Art. 61); delitos en Arts. 62-64.
 
 ### 8. Nota del revisor
 
 > **⚠️ Nota del revisor**
 > - **Fuentes:** [LegalDataHunter ✓ / no conectado — citas de conocimiento del modelo, verificar]
-> - **Folio INAI:** [número de expediente]
-> - **Tipo de procedimiento:** [requerimiento / recurso de revisión / verificación / inconformidad]
-> - **Plazo crítico:** `[review: plazo vence AAAA-MM-DD — verificar calendario INAI y días inhábiles]`
+> - **Expediente:** [número]
+> - **Tipo de procedimiento:** [protección de derechos / verificación / sanciones / recurso de revisión]
+> - **Plazo crítico:** `[review: vence AAAA-MM-DD — verificar calendario de días inhábiles de la Secretaría]`
+> - **Reglamento:** [no se usó / se usó el Reglamento de 2011 en: … `[verificar]`]
 > - **Defensas identificadas:** [N procedimentales / N de fondo / ninguna — solo mitigación]
 > - **Marcado para tu criterio:** [N elementos marcados `[review]` en línea]
-> - **Antes de presentar el escrito:** Confirmar plazo exacto con el oficio de notificación, verificar que se adjuntan todas las pruebas, aprobar con [responsable según perfil o despacho externo]
+> - **Antes de presentar:** confirmar plazo con el oficio, adjuntar todas las pruebas, aprobar con [responsable según perfil o despacho externo]
 
 ### 9. Árbol de decisión
 
 > **¿Qué sigue? Elige una opción:**
-> 1. **Finalizar el escrito de respuesta** — Revisaré el borrador y produciré la versión final para firma y presentación ante el INAI.
-> 2. **Profundizar en una defensa** — Desarrollo el argumento legal de la excepción más sólida con más detalle y referencia a resoluciones del INAI en casos similares.
-> 3. **Evaluar si hay base para allanarse** — Analizo si conviene reconocer el incumplimiento, comprometerse a corregirlo, y solicitar al INAI un trato atenuado.
-> 4. **Preparar la presentación ante el Pleno** — Si el procedimiento llegó a esa instancia, redacto los puntos de comparecencia y la estrategia de exposición oral.
+> 1. **Finalizar el escrito de respuesta** — Produciré la versión final para firma y presentación ante la Secretaría.
+> 2. **Profundizar en una defensa** — Desarrollo la causa legal más sólida con más detalle.
+> 3. **Explorar conciliación (Art. 49)** — Preparo una propuesta de acuerdo con el titular y su efecto sobre el procedimiento.
+> 4. **Preparar la estrategia de amparo (Art. 51)** — Si la resolución puede ser desfavorable, identifico actos reclamables, plazo y tribunal especializado competente.
 > 5. **Algo diferente** — dime qué necesitas.
 
 ---

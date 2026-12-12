@@ -1,7 +1,7 @@
 {
   "name": "privacidad-legal-mexico",
-  "version": "1.0.0",
-  "description": "Gestiona cumplimiento de protección de datos personales bajo la LGPDPPSP y LFPDPPP ante el INAI — redacción y revisión de avisos de privacidad, gestión de solicitudes ARCO con cómputo de plazos hábiles, transferencias internacionales, evaluaciones de impacto (EIPD), notificación de vulneraciones de seguridad en 72 horas, revisión de contratos de encargados, y preparación de procedimientos ante el INAI.",
+  "version": "1.1.0",
+  "description": "Gestiona el cumplimiento de protección de datos personales bajo la LFPDPPP y la LGPDPPSO de 2025 ante la Secretaría Anticorrupción y Buen Gobierno — redacción y revisión de avisos de privacidad, gestión de solicitudes ARCO con cómputo de plazos hábiles, transferencias, evaluaciones de impacto (EIPD), aviso inmediato a titulares ante vulneraciones de seguridad, revisión de contratos con encargados, y preparación de procedimientos de protección de derechos, verificación y sanciones.",
   "author": {
     "name": "Softlaw S.A. de C.V."
   },

@@ -129,8 +129,8 @@ Mostrar menú de selección. Marcar `(no instalado)` los plugins que no están p
 > [ ] **Litigación** — Juicio Ordinario/Ejecutivo Mercantil, Amparo, etapa probatoria
 > [ ] **Propiedad Intelectual** — marcas, patentes, derechos de autor, OSS
 > [ ] **Laboral** — LFT, liquidación, CJFCA, NOM-035/037, IMSS/INFONAVIT
-> [ ] **Privacidad** — LGPDPPSP/LFPDPPP, avisos, ARCO, INAI, EIPDs
-> [ ] **Regulatorio** — COFECE, CNBV, COFEPRIS, IFT, DOF, CONAMER
+> [ ] **Privacidad** — LFPDPPP/LGPDPPSO (2025), avisos, ARCO, Secretaría Anticorrupción y Buen Gobierno, EIPDs
+> [ ] **Regulatorio** — Comisión Nacional Antimonopolio, CNBV, COFEPRIS, Comisión Reguladora de Telecomunicaciones, DOF, CONAMER
 > [ ] **Fiscal** — SAT, CFDI 4.0, auditorías, TFJA, PRODECON
 > [ ] **Seguros y Fianzas** — LCS, LISF, CNSF, siniestros, reaseguro, CONDUSEF
 > [ ] **IA y Gobernanza** — EU AI Act, riesgo IA, políticas, contratos IA

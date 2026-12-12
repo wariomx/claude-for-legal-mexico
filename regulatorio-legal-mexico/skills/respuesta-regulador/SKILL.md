@@ -76,11 +76,11 @@ Documentar buena fe, primera infracción, corrección inmediata y cooperación c
 
 ### Paso 4: notas por regulador
 
-- **COFECE:** procedimiento bajo LFCE Arts. 69-75; derecho a ofrecer pruebas dentro de 30 días hábiles desde notificación del pliego de presuntas responsabilidades `[model knowledge — verify LFCE Arts. vigentes]`
+- **CNA (Comisión Nacional Antimonopolio, sucesora de la COFECE):** en la investigación (Arts. 66-78 LFCE), los requeridos tienen diez días para presentar informes y documentos, ampliables por una sola ocasión hasta por diez días más (Art. 73 LFCE). Emitido el dictamen de probable responsabilidad, en el procedimiento seguido en forma de juicio el emplazado tiene cuarenta y cinco días improrrogables para manifestarse, adjuntar pruebas documentales y ofrecer pruebas; los hechos no contestados se tienen por ciertos salvo prueba en contrario (Art. 83, frac. I LFCE). `[statute — LFCE reformada DOF 16-07-2025; verificar cómputo en días hábiles]`
 - **CNBV:** procedimientos bajo LIC/LMV con plazos acotados — los oficios de la CNBV especifican el plazo exacto; verificar `[model knowledge — verify por sub-sector regulado]`
 - **COFEPRIS:** procedimiento sancionatorio bajo Ley General de Salud Arts. 414 y siguientes `[model knowledge — verify]`
-- **IFT:** procedimiento bajo LFTR (Ley Federal de Telecomunicaciones y Radiodifusión) `[model knowledge — verify]`
-- **CRE:** procedimiento bajo Ley de los Órganos Reguladores Coordinados en Materia Energética `[model knowledge — verify]`
+- **CRT (Comisión Reguladora de Telecomunicaciones, sucesora del IFT):** procedimiento bajo la legislación de telecomunicaciones y radiodifusión vigente `[verificar: ley que sustituyó a la LFTR en 2025 y su procedimiento sancionador]`
+- **Energía (antes CRE):** procedimiento bajo la legislación energética vigente `[verificar: órgano sucesor de la CRE y ley procesal aplicable]`
 
 ### Paso 5: producir borrador de respuesta y checklist
 

@@ -38,7 +38,7 @@ Si no se puede obtener el contenido del DOF: "No tengo acceso al DOF para la fec
 ### Paso 2: filtrar publicaciones relevantes
 
 Leer el contenido del DOF y filtrar las publicaciones que:
-1. Provienen de los reguladores configurados (COFECE, CNBV, COFEPRIS, IFT, CRE, CONAMER, SHCP, SAT, SE, SADER, SSA, u otros relevantes).
+1. Provienen de los reguladores configurados (Comisión Nacional Antimonopolio, CNBV, COFEPRIS, Comisión Reguladora de Telecomunicaciones, regulador energético, CONAMER, SHCP, SAT, SE, SADER, SSA, u otros relevantes).
 2. Mencionan los sectores monitoreados.
 3. Coinciden con las palabras clave de alerta.
 4. Son disposiciones de aplicación general (normas, circulares, acuerdos, decretos) — no solo avisos administrativos de baja relevancia.

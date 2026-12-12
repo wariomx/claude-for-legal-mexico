@@ -43,7 +43,7 @@ Para cada punto del checklist, identificar si la cláusula relevante existe, qu�
 
 **Por qué importa:**
 - Los datos del cliente pueden ser información confidencial o secretos comerciales
-- Si los datos incluyen datos personales, el uso para entrenamiento requiere base legal bajo LGPDPPSP (consentimiento, o justificación de interés legítimo) y posiblemente un DPA
+- Si los datos incluyen datos personales, el uso para entrenamiento requiere consentimiento de los titulares o encuadrar en una excepción del Art. 9 LFPDPPP (la ley no reconoce el "interés legítimo" como base autónoma), debe ser compatible con las finalidades del aviso de privacidad (Art. 11) y posiblemente requiere un DPA
 - Bajo el EU AI Act, los proveedores de sistemas de alto riesgo deben documentar los datos de entrenamiento (Art. 10); usar datos del cliente sin control puede complicar el cumplimiento
 - Una vez en el modelo del proveedor, los datos son prácticamente irrecuperables
 
@@ -136,7 +136,7 @@ Negociar un cap mayor vinculado al riesgo del caso de uso específico, o excluir
 **Qué buscar:** ¿En qué plazo y bajo qué circunstancias notificará el proveedor al cliente si hay un incidente de seguridad, fuga de datos, o falla del sistema?
 
 **Por qué importa:**
-- LGPDPPSP requiere notificación al INAI dentro de plazos establecidos cuando hay una brecha de datos personales; el proveedor debe notificar al cliente con suficiente anticipación para que el cliente cumpla sus obligaciones
+- La LFPDPPP obliga al responsable a informar de forma inmediata a los titulares las vulneraciones de seguridad que afecten de forma significativa sus derechos patrimoniales o morales (Art. 19); la ley no prevé una notificación a la autoridad. El proveedor debe notificar al cliente sin demora para que el cliente pueda cumplir.
 - Si hay nexo europeo, el RGPD requiere notificación a la autoridad en 72 horas
 - Una notificación tardía del proveedor puede hacer que el cliente incumpla sus propias obligaciones regulatorias
 
@@ -150,7 +150,7 @@ Negociar un cap mayor vinculado al riesgo del caso de uso específico, o excluir
 
 **Por qué importa:**
 - Datos del cliente en los sistemas del proveedor después de la terminación crean riesgo de fuga y uso no autorizado
-- LGPDPPSP da al titular de datos el derecho de cancelación; si hay datos personales, deben eliminarse
+- La LFPDPPP da al titular el derecho de cancelación (Art. 24); si hay datos personales, deben eliminarse
 - Si el proveedor usó datos del cliente para entrenamiento (aunque no debería bajo el punto 1), la eliminación puede ser técnicamente difícil — el contrato debe abordar esto
 
 **Verificar:**
@@ -174,7 +174,7 @@ Producir el reporte con el encabezado de confidencialidad del perfil de práctic
 **Tipo de sistema:** [LLM / vision / prediction / otro]
 **Tipo de documento revisado:** [MSA / DPA / ToS / otro]
 **Fecha de revisión:** [fecha]
-**Ley aplicable:** [LGPDPPSP / EU AI Act / ambas / solo México]
+**Ley aplicable:** [LFPDPPP / EU AI Act / ambas / solo México]
 
 | # | Cláusula | Posición actual | Riesgo | Recomendación |
 |---|---|---|---|---|

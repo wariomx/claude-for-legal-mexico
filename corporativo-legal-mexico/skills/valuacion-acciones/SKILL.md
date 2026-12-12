@@ -14,7 +14,7 @@ Este skill guía al asesor de M&A en la valuación de series estatutarias de acc
 - LGSM Art. 206 — derecho de separación del accionista disidente (base de valuación para el precio de reembolso)
 - LGSM Arts. 232-249 — disolución y liquidación; orden de prelación en la distribución
 - LISR Art. 22 — costo promedio por acción (piso fiscal en transmisión de acciones)
-- Ley Federal de Competencia Económica Art. 86 — umbrales de notificación previa ante COFECE
+- Ley Federal de Competencia Económica Art. 86 (reformado DOF 16-07-2025) — umbrales de autorización previa ante la Comisión Nacional Antimonopolio (CNA, sucesora de la COFECE)
 
 ---
 
@@ -26,7 +26,7 @@ Este skill produce un **análisis de valuación de referencia**, no una opinión
 - Calcula impuestos de la transacción (ISR por enajenación de acciones — remitir al plugin fiscal)
 - Valúa acciones cotizadas en BMV o BIVA
 - Emite carta de fairness opinion al Consejo de Administración
-- Determina si la operación requiere notificación previa a COFECE (señala el umbral; el abogado decide)
+- Determina si la operación requiere autorización previa de la CNA (señala el umbral; el abogado decide)
 
 ---
 
@@ -223,7 +223,7 @@ Señalar las que apliquen, usando la escala canónica de severidad:
 
 > 🔴 **Derecho de separación — LGSM Art. 206:** Hay accionistas minoritarios. Si la operación implica una modificación estatutaria que afecte derechos fundamentales de los socios (cambio de objeto, fusión, transformación, traslado de domicilio al extranjero), los disidentes pueden ejercer su derecho de separación. El precio de reembolso se determina conforme a los estatutos o, en su defecto, por perito valuador. `[review — confirmar si la operación activa Art. 206]`
 
-> 🟠 **COFECE — notificación previa:** Verificar si la operación supera los umbrales de concentración de la Ley Federal de Competencia Económica Art. 86 (umbral de valor de operación y umbral de participación de mercado). La notificación previa es obligatoria y su omisión es sancionable. `[review — verificar umbrales con datos actualizados]` `[model knowledge — verificar umbrales contra reglas vigentes de COFECE]`
+> 🟠 **CNA — autorización previa de concentración:** Verificar si la operación supera los umbrales del Art. 86 LFCE, expresados en veces el valor diario de la UMA: (I) operación por más de 16 millones de UMA; (II) acumulación del 30 % o más de activos o acciones de un agente con ventas o activos en México por más de 16 millones de UMA; (III) acumulación de activos o capital por más de 7.4 millones de UMA con participación de agentes cuyas ventas o activos en México sumen, conjunta o separadamente, más de 40 millones de UMA. La autorización es obligatoria antes del cierre; los actos sin ella no producen efectos jurídicos y la omisión se sanciona con multa de hasta el 8 % de los ingresos (Art. 127, frac. VIII LFCE). `[review — convertir con el valor de la UMA vigente]` `[statute — LFCE reformada DOF 16-07-2025]`
 
 > 🟠 **Fiscal — LISR Art. 22:** El precio pactado por acción debe compararse con el costo promedio por acción del vendedor. Si hay pérdida fiscal, confirmar limitaciones de deducción. Remitir al plugin fiscal para análisis ISR. `[review]`
 

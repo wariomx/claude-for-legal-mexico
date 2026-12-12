@@ -83,9 +83,9 @@ Si el sistema ES un modelo de propósito general (LLM como GPT-4, Gemini, Claude
 
 Independientemente del nexo europeo, verificar:
 
-- **LGPDPPSP / LFPDPPP:** ¿El sistema procesa datos personales de personas en México? Si sí → requiere base de procesamiento, Aviso de Privacidad, y posiblemente EIPD bajo LGPDPPSP si hay decisiones automatizadas significativas.
+- **LFPDPPP (ley de 2025; o LGPDPPSO si el responsable es del sector público):** ¿El sistema procesa datos personales de personas en México? Si sí → requiere consentimiento o una excepción del Art. 9 LFPDPPP, Aviso de Privacidad (Arts. 14-17), y atención al derecho de oposición frente a tratamientos automatizados con efectos significativos (Art. 26, frac. II). La LFPDPPP no impone expresamente una evaluación de impacto a particulares; recomendarla como buena práctica `[review]`.
 - **LFT Art. 163:** ¿El sistema involucra creaciones o invenciones de empleados mexicanos? → reglas de titularidad aplicables.
-- **COFECE:** ¿El sistema podría coordinarse con competidores (pricing algorithms, data sharing con competidores)? → riesgo de prácticas anticompetitivas.
+- **Comisión Nacional Antimonopolio (CNA, sucesora de la COFECE):** ¿El sistema podría coordinarse con competidores (pricing algorithms, data sharing con competidores)? → riesgo de prácticas anticompetitivas.
 - **CCF (responsabilidad civil):** ¿El sistema podría causar daños a terceros con outputs incorrectos? → verificar si la cadena de responsabilidad está clara.
 - **LFDA:** ¿El sistema genera obras (textos, imágenes, código)? → la autoría de obras generadas por IA no está reconocida bajo LFDA; el output puede no estar protegido por derechos de autor.
 
@@ -93,7 +93,7 @@ Independientemente del nexo europeo, verificar:
 
 Determinar si se requiere Evaluación de Impacto de IA:
 
-- **Obligatoria** si: el sistema es alto riesgo bajo EU AI Act (con nexo europeo), o si procesa datos personales en escala y toma decisiones automatizadas con efectos significativos sobre personas (LGPDPPSP Art. 22).
+- **Obligatoria** si: el sistema es alto riesgo bajo EU AI Act (con nexo europeo), o si procesa datos personales en escala y toma decisiones automatizadas con efectos significativos sobre personas (derecho de oposición al tratamiento automatizado, Art. 26, frac. II LFPDPPP).
 - **Recomendada** si: el sistema afecta a grupos vulnerables, tiene alto potencial de discriminación, o el proveedor no puede garantizar explicabilidad.
 - **No requerida** si: riesgo mínimo, sin datos personales, sin decisiones sobre personas.
 
@@ -109,7 +109,7 @@ Producir la ficha con el encabezado de confidencialidad del perfil de práctica,
 **Proveedor:** [proveedor]
 **Fecha de triaje:** [fecha]
 **Clasificación EU AI Act:** [prohibido / alto riesgo / riesgo limitado / riesgo mínimo / GPAI / no aplica (sin nexo europeo)] `[model knowledge — verify: EU AI Act guidance]`
-**Marco mexicano — riesgos identificados:** [LGPDPPSP / COFECE / CCF / LFDA / LFT / ninguno]
+**Marco mexicano — riesgos identificados:** [LFPDPPP / LFCE (CNA) / CCF / LFDA / LFT / ninguno]
 
 | Dimensión | Hallazgo | Severidad | Acción requerida |
 |---|---|---|---|

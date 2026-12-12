@@ -150,8 +150,8 @@ Este repositorio incluye plugins adaptados al sistema jurídico mexicano. Cada p
 | **[litigacion-legal-mexico](./litigacion-legal-mexico/)** | Portafolio de litigios, plazos procesales, cuadros de elementos, cronologías, plantillas de demanda (7 tipos), redacción de escritos, preparación de pruebas, monitoreo de boletín judicial CJJ | 22 | 2 |
 | **[propiedad-intelectual-legal-mexico](./propiedad-intelectual-legal-mexico/)** | Portafolio de PI ante IMPI e INDAUTOR, FTO, clearance de marca, cartas de requerimiento, derechos morales (LFDA Art. 19), reservas de derechos | 13 | 1 |
 | **[laboral-legal-mexico](./laboral-legal-mexico/)** | Práctica laboral bajo la LFT — riesgo de terminación, cálculo de liquidación constitucional, conciliación CJFCA, cumplimiento NOM-035/037-STPS, IMSS/INFONAVIT, plataformas digitales | 11 | 1 |
-| **[privacidad-legal-mexico](./privacidad-legal-mexico/)** | Cumplimiento de la LGPDPPSP/LFPDPPP ante el INAI — avisos de privacidad, solicitudes ARCO, transferencias internacionales, EIPD, notificación de vulneraciones | 9 | — |
-| **[regulatorio-legal-mexico](./regulatorio-legal-mexico/)** | Práctica regulatoria federal — COFECE, CNBV, COFEPRIS, CONAMER, respuesta a requerimientos, comentarios públicos. Incluye agente monitor-dof | 8 | 1 |
+| **[privacidad-legal-mexico](./privacidad-legal-mexico/)** | Cumplimiento de la LFPDPPP y la LGPDPPSO de 2025 ante la Secretaría Anticorrupción y Buen Gobierno — avisos de privacidad, solicitudes ARCO, transferencias, EIPD, aviso de vulneraciones a titulares | 9 | — |
+| **[regulatorio-legal-mexico](./regulatorio-legal-mexico/)** | Práctica regulatoria federal — Comisión Nacional Antimonopolio, CNBV, COFEPRIS, CONAMER, respuesta a requerimientos, comentarios públicos. Incluye agente monitor-dof | 8 | 1 |
 | **[fiscal-legal-mexico](./fiscal-legal-mexico/)** | Práctica fiscal — revisión de CFDI 4.0, requerimientos SAT, auditorías, litigación ante el TFJA, procedimientos PRODECON, planeación fiscal | 8 | — |
 | **[ia-governanza-legal-mexico](./ia-governanza-legal-mexico/)** | Gobernanza de IA — clasificación de riesgo EU AI Act, evaluaciones de impacto, revisión de contratos con proveedores de IA, políticas internas de uso | 7 | — |
 | **[seguros-legal-mexico](./seguros-legal-mexico/)** | Seguros y fianzas bajo la LGSF — revisión de pólizas, trámites CNSF, análisis de cobertura, disputas de siniestros, reaseguro, solvencia RCS, recursos CONDUSEF | 10 | — |
@@ -231,8 +231,8 @@ civil-legal-mexico/       # arrendamiento de inmuebles por entidad federativa, J
 litigacion-legal-mexico/  # portafolio de litigios, plazos, escritos, boletín CJJ — derecho mexicano
 propiedad-intelectual-legal-mexico/ # PI ante IMPI/INDAUTOR, FTO, marcas, derechos morales — derecho mexicano
 laboral-legal-mexico/     # LFT, liquidación, CJFCA, NOM-035/037, IMSS/INFONAVIT — derecho mexicano
-privacidad-legal-mexico/  # LGPDPPSP, avisos de privacidad, ARCO, INAI — derecho mexicano
-regulatorio-legal-mexico/ # COFECE, CNBV, COFEPRIS, CONAMER, DOF — derecho mexicano
+privacidad-legal-mexico/  # LFPDPPP/LGPDPPSO 2025, avisos de privacidad, ARCO — derecho mexicano
+regulatorio-legal-mexico/ # CNA, CNBV, COFEPRIS, CONAMER, DOF — derecho mexicano
 fiscal-legal-mexico/      # SAT, CFDI, TFJA, PRODECON — derecho mexicano
 ia-governanza-legal-mexico/ # gobernanza de IA, EU AI Act, proveedores de IA — con nexo mexicano
 seguros-legal-mexico/     # LGSF, CNSF, pólizas, siniestros, reaseguro — derecho mexicano
@@ -760,12 +760,12 @@ El mapa completo a través de todos los plugins. La entrevista de configuración
 | Comando | Skill | Qué hace |
 |---|---|---|
 | `/privacidad-legal-mexico:cold-start-interview` | cold-start-interview | Entrevista de configuración — perfil de práctica de privacidad |
-| `/privacidad-legal-mexico:aviso-privacidad` | aviso-privacidad | Redacta y revisa avisos de privacidad bajo la LGPDPPSP y LFPDPPP |
+| `/privacidad-legal-mexico:aviso-privacidad` | aviso-privacidad | Redacta y revisa avisos de privacidad bajo la LFPDPPP 2025 |
 | `/privacidad-legal-mexico:arco-response` | arco-response | Gestiona solicitudes ARCO con cómputo de plazos hábiles |
 | `/privacidad-legal-mexico:contrato-datos` | contrato-datos | Revisa y redacta contratos con encargados de tratamiento |
 | `/privacidad-legal-mexico:eipd` | eipd | Evaluación de Impacto en la Protección de Datos (EIPD) |
-| `/privacidad-legal-mexico:gap-analysis` | gap-analysis | Análisis de brecha de cumplimiento contra la LGPDPPSP/LFPDPPP |
-| `/privacidad-legal-mexico:inai-procedimiento` | inai-procedimiento | Preparación de procedimientos ante el INAI |
+| `/privacidad-legal-mexico:gap-analysis` | gap-analysis | Análisis de brecha de cumplimiento contra la LFPDPPP/LGPDPPSO 2025 |
+| `/privacidad-legal-mexico:procedimiento-proteccion-datos` | procedimiento-proteccion-datos | Procedimientos de protección de derechos, verificación y sanciones ante la Secretaría Anticorrupción y Buen Gobierno |
 | `/privacidad-legal-mexico:transferencias-internacionales` | transferencias-internacionales | Análisis y documentación de transferencias internacionales de datos |
 | `/privacidad-legal-mexico:vulneracion-notificacion` | vulneracion-notificacion | Notificación de vulneraciones de seguridad en 72 horas |
 | `/privacidad-legal-mexico:customize` | customize | Personaliza el perfil de práctica sin re-entrevista |
@@ -775,7 +775,7 @@ El mapa completo a través de todos los plugins. La entrevista de configuración
 | Comando | Skill | Qué hace |
 |---|---|---|
 | `/regulatorio-legal-mexico:cold-start-interview` | cold-start-interview | Entrevista de configuración — reguladores vigilados, umbral de materialidad |
-| `/regulatorio-legal-mexico:cofece-triage` | cofece-triage | Triaje de asuntos de competencia económica bajo la LFCE |
+| `/regulatorio-legal-mexico:competencia-triage` | competencia-triage | Triaje de asuntos de competencia económica bajo la LFCE ante la Comisión Nacional Antimonopolio |
 | `/regulatorio-legal-mexico:cofepris-tramite` | cofepris-tramite | Preparación de trámites sanitarios ante la COFEPRIS |
 | `/regulatorio-legal-mexico:dof-digest` | dof-digest | Resumen y análisis de publicaciones relevantes del DOF |
 | `/regulatorio-legal-mexico:comentarios-regulatorios` | comentarios-regulatorios | Redacta comentarios públicos a proyectos normativos |

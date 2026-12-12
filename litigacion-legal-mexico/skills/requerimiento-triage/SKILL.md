@@ -6,7 +6,7 @@ description: >
   marco de objeciones, plan de cumplimiento y calendario de plazos procesales. Usar cuando el
   usuario diga "nos llegó un requerimiento", "nos notificaron", "recibimos un exhorto", o
   comparta un requerimiento judicial, citatorio, exhorto o requerimiento de autoridad regulatoria
-  (COFECE, CNBV, INAI, IMPI, etc.) para evaluar.
+  (Comisión Nacional Antimonopolio, CNBV, Secretaría Anticorrupción y Buen Gobierno, IMPI, etc.) para evaluar.
 argument-hint: "[ruta-al-requerimiento] [--slug=slug-personalizado]"
 ---
 
@@ -36,7 +36,7 @@ México opera bajo un sistema de derecho civil codificado. No existe el concepto
 - **Requerimiento judicial** — orden del juzgador para hacer, dejar de hacer o entregar algo (documentos, informes, bienes). Regulado por el código procesal aplicable (CFPC, Código de Comercio, CNPCF, Ley de Amparo).
 - **Citatorio** — notificación judicial formal para comparecer o ser notificado personalmente. Regulado por las reglas de notificación del código procesal aplicable.
 - **Exhorto** — solicitud de un tribunal a otro de distinta jurisdicción para que practique diligencias. Arts. 293-301 CFPC; Arts. 1071-1075 Código de Comercio.
-- **Requerimiento regulatorio** — solicitud de información o documentación de una autoridad regulatoria (COFECE, CNBV, INAI, IMPI, SAT, PROFECO, STPS, etc.) en ejercicio de sus facultades de investigación o verificación.
+- **Requerimiento regulatorio** — solicitud de información o documentación de una autoridad regulatoria (Comisión Nacional Antimonopolio, CNBV, Secretaría Anticorrupción y Buen Gobierno en datos personales, IMPI, SAT, PROFECO, STPS, etc.) en ejercicio de sus facultades de investigación o verificación.
 
 ## Supuesto de jurisdicción
 
@@ -60,7 +60,7 @@ Este skill es inherentemente defensivo — un requerimiento ha sido recibido y l
 
 **Sin complemento silencioso.** Si una consulta de investigación a la herramienta de investigación jurídica configurada (SCJN IUS, Semanario Judicial, DOF, plataforma del despacho) devuelve pocos o ningún resultado para la norma del foro, variante o punto específico, reportar lo encontrado y detenerse. NO llenar el vacío con búsqueda web o conocimiento del modelo sin preguntar. Decir: "La búsqueda devolvió [N] resultados de [herramienta]. La cobertura parece escasa para [norma / foro / variante]. Opciones: (1) ampliar la consulta de búsqueda, (2) probar otra herramienta de investigación, (3) buscar en web — los resultados se etiquetarán `[búsqueda web — verificar]` y deben verificarse contra fuente primaria antes de confiar, o (4) detenerse aquí. ¿Cuál prefiere?" El abogado decide si acepta fuentes de menor confianza; el skill no decide por él.
 
-**Atribución de fuentes.** Etiquetar cada referencia normativa, tesis, jurisprudencia, ley y reglamento en el producto del triaje con su procedencia: `[SCJN IUS]`, `[Semanario Judicial]`, `[DOF]`, `[IMPI]`, `[INAI]`, o el nombre de la herramienta MCP para citas recuperadas de un conector de investigación jurídica; `[búsqueda web — verificar]` para citas de búsqueda web; `[conocimiento del modelo — verificar]` para citas recordadas de datos de entrenamiento; `[proporcionado por usuario]` para citas que el usuario suministró. Las citas etiquetadas `verificar` tienen mayor riesgo de fabricación y deben verificarse primero. Nunca eliminar ni colapsar las etiquetas — son la señal más rápida del abogado sobre qué citas verificar antes de actuar.
+**Atribución de fuentes.** Etiquetar cada referencia normativa, tesis, jurisprudencia, ley y reglamento en el producto del triaje con su procedencia: `[SCJN IUS]`, `[Semanario Judicial]`, `[DOF]`, `[IMPI]`, `[Transparencia para el Pueblo]`, o el nombre de la herramienta MCP para citas recuperadas de un conector de investigación jurídica; `[búsqueda web — verificar]` para citas de búsqueda web; `[conocimiento del modelo — verificar]` para citas recordadas de datos de entrenamiento; `[proporcionado por usuario]` para citas que el usuario suministró. Las citas etiquetadas `verificar` tienen mayor riesgo de fabricación y deben verificarse primero. Nunca eliminar ni colapsar las etiquetas — son la señal más rápida del abogado sobre qué citas verificar antes de actuar.
 
 ### Paso 1: Clasificar
 
@@ -69,7 +69,7 @@ Los requerimientos vienen en tipos con reglas distintas; confirmar los detalles 
 - **Requerimiento judicial (civil/mercantil)** — orden del juez para producir documentos, informes, o realizar algún acto procesal. Puede ser dentro de un juicio en el que somos parte o como tercero ajeno al juicio. Categorías de objeción: improcedencia, incompetencia, secreto profesional, información confidencial, carga desproporcionada.
 - **Citatorio** — notificación judicial formal para comparecer o ser notificado personalmente. Verificar si cumple requisitos de forma (Art. 282 CFPC, Arts. 1068-1070 Código de Comercio). Si hay vicios en la notificación, puede impugnarse la diligencia.
 - **Exhorto** — solicitud inter-jurisdiccional de un tribunal a otro. Verificar que el exhorto cumpla los requisitos formales (identificación del tribunal exhortante, objeto de la diligencia, documentos anexos). Si el exhorto proviene de tribunal extranjero, aplican las reglas de cooperación judicial internacional y tratados.
-- **Requerimiento regulatorio** — de COFECE (investigación de prácticas monopólicas), CNBV (supervisión financiera), INAI (verificación de protección de datos), IMPI (investigación de PI), SAT (auditoría fiscal), PROFECO (verificación de consumo), STPS (inspección laboral), u otra autoridad. Cada regulador tiene su propia ley orgánica con facultades, plazos y consecuencias distintas.
+- **Requerimiento regulatorio** — de la Comisión Nacional Antimonopolio (investigación de prácticas monopólicas; sucesora de la COFECE), CNBV (supervisión financiera), Secretaría Anticorrupción y Buen Gobierno (verificación de protección de datos, Arts. 54-56 LFPDPPP; sucesora del INAI), IMPI (investigación de PI), SAT (auditoría fiscal), PROFECO (verificación de consumo), STPS (inspección laboral), u otra autoridad. Cada regulador tiene su propia ley orgánica con facultades, plazos y consecuencias distintas.
 - **Orden penal (ministerial/judicial)** — orden de cateo, decomiso, aseguramiento o similar derivada de procedimiento penal. Escalar inmediatamente a abogado penalista; fuera del alcance de este skill.
 
 ### Paso 2: Extraer campos clave
@@ -105,7 +105,7 @@ Los requerimientos vienen en tipos con reglas distintas; confirmar los detalles 
 
 **Confidencialidad y secreto profesional**
 - ¿Se implica secreto profesional del abogado? (Art. 36 Ley Reglamentaria del Art. 5° Constitucional; Arts. 210-211 CPF — revelación de secretos.)
-- ¿Se implica información confidencial? (Datos personales protegidos por LGPDPPSP, secretos industriales protegidos por LFPPI, información financiera reservada ante CNBV.)
+- ¿Se implica información confidencial? (Datos personales protegidos por la LFPDPPP —o la LGPDPPSO si el titular del archivo es sujeto obligado del sector público—, secretos industriales protegidos por LFPPI, información financiera reservada ante CNBV.)
 - ¿Se requiere una clasificación de documentos confidenciales? — señalar el formato según `~/.claude/plugins/config/claude-for-legal/litigacion-legal-mexico/CLAUDE.md`
 
 **Otros fundamentos de objeción**
@@ -301,7 +301,7 @@ Toda referencia normativa, tesis, jurisprudencia, ley y reglamento en este triaj
 >
 > [Generar un resumen de 1 página: tipo de requerimiento, autoridad emisora, plazos, alcance de lo solicitado, marco de objeciones y fortaleza, cuestiones de confidencialidad y carga, postura de respuesta propuesta, qué podría salir mal, qué preguntar al abogado.]
 >
-> Si necesita encontrar un abogado litigante con licencia en su jurisdicción: el Colegio de Abogados o la Barra Mexicana de Abogados son un buen punto de partida. Para asuntos regulatorios especializados, buscar despachos con experiencia ante la autoridad específica (COFECE, CNBV, INAI, etc.).
+> Si necesita encontrar un abogado litigante con licencia en su jurisdicción: el Colegio de Abogados o la Barra Mexicana de Abogados son un buen punto de partida. Para asuntos regulatorios especializados, buscar despachos con experiencia ante la autoridad específica (Comisión Nacional Antimonopolio, CNBV, Secretaría Anticorrupción y Buen Gobierno, etc.).
 
 No proceder más allá de esta puerta sin un sí explícito. El triaje, la clasificación y el calendario interno no requieren la puerta — la respuesta a la autoridad emisora sí.
 

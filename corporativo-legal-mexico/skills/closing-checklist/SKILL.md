@@ -40,7 +40,7 @@ last_updated: [FECHA]
 
 conditions_precedent:
   - id: CS-001
-    item: "Resolución favorable de COFECE sobre la notificación de concentración"
+    item: "Autorización de la Comisión Nacional Antimonopolio (CNA) sobre la notificación de concentración"
     category: "Regulatory"
     responsible: "Abogados del comprador"
     due: 2026-04-15
@@ -82,7 +82,7 @@ Leer el contrato de compraventa de acciones (CCA) firmado (o en versión casi fi
 
 Cada uno se convierte en un elemento del checklist con una cita a la sección del contrato como fuente.
 
-**Investigar las obligaciones antes de llenar elementos regulatorios/de aprobación.** Las autorizaciones antimonopolio, de inversión extranjera y sectoriales (por ejemplo, notificación de concentración a COFECE bajo la LFCE, autorización de la Comisión Nacional de Inversiones Extranjeras bajo la Ley de Inversión Extranjera, reguladores sectoriales como CNBV, CRE o IFT) tienen mecánicas, umbrales y plazos específicos por jurisdicción que cambian. Extraer el nombre de cada condición regulatoria del CCA, luego investigar las mecánicas actualmente vigentes (quién presenta, cuándo, qué detona una revisión de segunda fase, cuál es el plazo de revisión). Citar fuentes primarias y verificar vigencia. No llenar una suposición de tiempos de memoria.
+**Investigar las obligaciones antes de llenar elementos regulatorios/de aprobación.** Las autorizaciones antimonopolio, de inversión extranjera y sectoriales (por ejemplo, notificación de concentración a la Comisión Nacional Antimonopolio bajo la LFCE —la CNA sustituyó a la COFECE en 2025 y la reforma cambió umbrales y plazos—, autorización de la Comisión Nacional de Inversiones Extranjeras bajo la Ley de Inversión Extranjera, reguladores sectoriales como la CNBV, la Comisión Reguladora de Telecomunicaciones o el regulador energético que sustituyó a la CRE) tienen mecánicas, umbrales y plazos específicos por jurisdicción que cambian. Extraer el nombre de cada condición regulatoria del CCA, luego investigar las mecánicas actualmente vigentes (quién presenta, cuándo, qué detona una revisión de segunda fase, cuál es el plazo de revisión). Citar fuentes primarias y verificar vigencia. No llenar una suposición de tiempos de memoria.
 
 **Condiciones de cierre por efecto material adverso (EMA).** Extraer el término definido del CCA — la redacción del EMA es negociada, no estándar. Investigar la interpretación bajo la ley aplicable del lenguaje específico utilizado (la legislación mexicana no tiene jurisprudencia consolidada sobre cláusulas EMA como en jurisdicciones de common law — analizar la redacción contractual conforme a los principios generales de interpretación de contratos del Código Civil Federal y del Código de Comercio) antes de señalar un evento como posible detonante de EMA.
 

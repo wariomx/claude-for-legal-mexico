@@ -35,7 +35,7 @@ Si no está en el perfil o si `--nueva`:
 
 - **¿Qué herramientas de IA usa actualmente el personal?** (ChatGPT, Copilot, Gemini, Claude, herramientas sectoriales específicas — ser específico)
 - **¿Cuáles son los usos de IA que más preocupan al equipo de liderazgo?** (ej., datos de clientes en LLMs externos, alucinaciones en documentos legales o médicos, deepfakes, decisiones automatizadas sobre empleados)
-- **¿Hay sectores regulados que imponen restricciones adicionales?** (financiero — CNBV; salud — COFEPRIS; datos personales — INAI)
+- **¿Hay sectores regulados que imponen restricciones adicionales?** (financiero — CNBV; salud — COFEPRIS; datos personales — Secretaría Anticorrupción y Buen Gobierno, que asumió las funciones del INAI)
 - **¿Quién aprueba el uso de nuevas herramientas de IA actualmente?** (¿hay un proceso, aunque sea informal?)
 - **¿El personal ha recibido capacitación sobre IA?** ¿Se contempla en el presupuesto?
 - **¿La organización tiene nexo europeo que active el EU AI Act?**
@@ -100,7 +100,7 @@ El objetivo es permitir que la organización aproveche las capacidades de la IA 
 
 **4. Datos personales y confidencialidad**
 
-**4.1 Datos personales:** El uso de datos personales (de clientes, empleados, o cualquier persona identificable) en sistemas de IA está sujeto a las obligaciones de la Ley General de Protección de Datos Personales en Posesión de Particulares (LGPDPPSP) y a los avisos de privacidad vigentes. Antes de usar datos personales con un sistema de IA:
+**4.1 Datos personales:** El uso de datos personales (de clientes, empleados, o cualquier persona identificable) en sistemas de IA está sujeto a las obligaciones de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, DOF 20-03-2025) y a los avisos de privacidad vigentes. Antes de usar datos personales con un sistema de IA:
 
 a) Verificar que existe base legal para el procesamiento con IA (consentimiento, ejecución de contrato, interés legítimo debidamente justificado).
 b) Verificar que el Aviso de Privacidad informa sobre el uso de IA para el tratamiento de los datos.
@@ -156,7 +156,7 @@ Debe reportarlo a [correo / sistema de tickets / persona] dentro de [plazo]. Los
 
 **9. Actualizaciones y revisión**
 
-Esta Política se revisará anualmente o antes si hay cambios significativos en el marco regulatorio (ej., nuevas guías del EU AI Act, reformas a LGPDPPSP, nueva legislación mexicana de IA) o en el uso de IA en la organización. Los cambios materiales se comunicarán a todo el personal y requerirán nueva aceptación. `[model knowledge — verify: estado de iniciativas legislativas de IA en México]`
+Esta Política se revisará anualmente o antes si hay cambios significativos en el marco regulatorio (ej., nuevas guías del EU AI Act, reformas a la LFPDPPP, nueva legislación mexicana de IA) o en el uso de IA en la organización. Los cambios materiales se comunicarán a todo el personal y requerirán nueva aceptación. `[model knowledge — verify: estado de iniciativas legislativas de IA en México]`
 
 ---
 
@@ -171,8 +171,8 @@ Leer la política existente y evaluar contra:
 - ¿La política cubre los sistemas GPAI y sus consideraciones de copyright?
 
 **Brechas frente al marco mexicano:**
-- ¿La política cubre las obligaciones de LGPDPPSP para decisiones automatizadas?
-- ¿Hay referencias al derecho de explicación (LGPDPPSP Art. 22)?
+- ¿La política cubre las obligaciones de la LFPDPPP frente a tratamientos automatizados?
+- ¿Hay referencias al derecho de oposición al tratamiento automatizado con efectos significativos (Art. 26, frac. II LFPDPPP)?
 - ¿La política aborda la autoría de outputs generados por IA bajo LFDA?
 
 **Brechas generales:**
