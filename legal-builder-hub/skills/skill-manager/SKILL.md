@@ -35,9 +35,9 @@ files inside a first-party plugin.
 
 The 12 core plugins that ship with claude-for-legal are off-limits from this
 command. The canonical list lives in the hub's CLAUDE.md under "Built-in
-plugins." Examples include `commercial-legal`, `corporate-legal`,
-`employment-legal`, `privacy-legal`, `product-legal`, `regulatory-legal`,
-`ai-governance-legal`, `litigation-legal`, `litigation-legal`,
+plugins." Examples include `commercial-legal`, `product-legal`,
+`law-student`, `legal-clinic`, `legal-builder-hub` and the `-legal-mexico`
+plugins (`corporativo-`, `litigacion-`, `privacidad-`, `laboral-`, and others),
 `law-student`, `legal-clinic`, and the hub itself (`legal-builder-hub`). If
 the caller names a skill that resolves into any of these, refuse.
 

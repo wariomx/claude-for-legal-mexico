@@ -89,7 +89,7 @@ cold-start interview and without hand-editing YAML.
   the plugin / team that picks it up.
 - **Flag internal inconsistency.** If the change would make the profile
   inconsistent (e.g., AI-feature claims scrutiny on + no AI policy
-  commitments set in `/ai-governance-legal`; or "fast SLA" + "every
+  commitments set in `ai-governance-legal` (official marketplace) or `ia-governanza-legal-mexico`; or "fast SLA" + "every
   launch requires GC sign-off"), flag the tension.
 - **Flag guardrail degradation.** The `[review]` flag, source attribution
   tags, and `[verify]` tags on cited regulations are load-bearing — do not

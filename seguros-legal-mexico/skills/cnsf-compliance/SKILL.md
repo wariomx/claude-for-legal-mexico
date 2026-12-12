@@ -15,7 +15,7 @@ argument-hint: "[tipo de institución o área de cumplimiento a analizar]"
 
 La CNSF supervisa aseguradoras y afianzadoras con facultades de inspección ordinaria, especial y permanente (LISF Art. 299 y ss.). Los hallazgos de una visita de inspección derivan en recomendaciones con plazos de atención que, si se incumplen, escalan a medidas cautelares, sanciones administrativas (LISF Art. 459-479) y hasta revocación de la autorización. Este skill mapea el estado de cumplimiento antes de que la CNSF lo haga.
 
-**Nota:** Este skill cubre solo la capa de supervisión CNSF. Las aseguradoras que forman parte de conglomerados financieros supervisados también por CNBV deben complementar con `/regulatorio-legal-mexico:cnbv-compliance`.
+**Nota:** Este skill cubre solo la capa de supervisión CNSF. Las aseguradoras que forman parte de conglomerados financieros supervisados también por CNBV deben complementar con una revisión de la regulación de la CNBV: `regulatorio-legal-mexico` la cubre en su módulo CNBV (no tiene una skill dedicada de cumplimiento CNBV; para requerimientos, `/regulatorio-legal-mexico:respuesta-regulador`).
 
 ## Marco regulatorio
 

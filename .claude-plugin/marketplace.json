@@ -73,7 +73,7 @@
       "name": "fiscal-legal-mexico",
       "displayName": "Fiscal Legal México",
       "source": "./fiscal-legal-mexico",
-      "description": "Práctica fiscal mexicana — revisión de CFDI 4.0, análisis de discrepancias y requerimientos SAT, preparación para auditorías (visita domiciliaria, revisión de gabinete, revisión electrónica), litigación contencioso-administrativa ante el TFJA (demanda de nulidad y amparo fiscal), gestión de procedimientos PRODECON (acuerdo conclusivo, queja), y análisis de opciones de planeación fiscal lícita con atención a tratados de doble imposición vigentes.",
+      "description": "Asistencia fiscal mexicana — revisión de CFDI 4.0, análisis de discrepancias y requerimientos SAT, preparación para auditorías de gabinete y visitas domiciliarias, litigación contencioso-administrativa ante el TFJA (demanda de nulidad y amparo fiscal), gestión de procedimientos PRODECON, y análisis de opciones de planeación fiscal lícita con atención a tratados vigentes.",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }
@@ -136,7 +136,7 @@
       "name": "propiedad-intelectual-legal-mexico",
       "displayName": "Propiedad Intelectual Legal México",
       "source": "./propiedad-intelectual-legal-mexico",
-      "description": "Gestiona el portafolio de propiedad intelectual ante IMPI e INDAUTOR, ejecuta triaje de libertad de operación y evaluación de invenciones, búsqueda de disponibilidad de marca, revisión de cláusulas de PI con atención a derechos morales inalienables (LFDA Art. 19), redacción de cartas de requerimiento y notificaciones de infracción, revisión de cumplimiento de código abierto, gestión de reservas de derechos, y seguimiento de plazos de renovación.",
+      "description": "Gestiona propiedad intelectual ante IMPI e INDAUTOR con aislamiento por asunto, procedencia jurídica verificable, comprobación de capacidades MCP y vigilancia determinística de renovaciones; incluye FTO, invenciones, marcas, cláusulas, enforcement, OSS y reservas de derechos.",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }

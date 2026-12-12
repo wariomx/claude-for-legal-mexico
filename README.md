@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/51394f0a-5277-4fe2-b81c-5c5e9ac876b5
 
 Los plugins en este repositorio están licenciados bajo dos términos diferentes:
 
-- **Plugins upstream** (commercial-legal, privacy-legal, product-legal, corporate-legal, employment-legal, regulatory-legal, ai-governance-legal, litigation-legal, law-student, legal-clinic, legal-builder-hub, ip-legal, cocounsel-legal) — **Apache 2.0**. Ver el archivo `LICENSE` raíz y `NOTICE`.
+- **Plugins upstream** (commercial-legal, product-legal, law-student, legal-clinic, legal-builder-hub, cocounsel-legal) — **Apache 2.0**. Ver el archivo `LICENSE` raíz y `NOTICE`. Los plugins upstream que tienen equivalente mexicano (corporate, employment, ip, litigation, privacy, regulatory y ai-governance) no se incluyen en este marketplace; siguen disponibles en el marketplace oficial `anthropics/claude-for-legal`.
 
 - **Plugins México** (conectores-legal-mexico, corporativo-legal-mexico, civil-legal-mexico, litigacion-legal-mexico, propiedad-intelectual-legal-mexico, laboral-legal-mexico, privacidad-legal-mexico, regulatorio-legal-mexico, fiscal-legal-mexico, ia-governanza-legal-mexico, seguros-legal-mexico) — **AGPLv3+**. Libres de usar, modificar y distribuir bajo la Licencia Pública General de Affero GNU v3.0 o posterior — incluyendo uso comercial, siempre que las modificaciones se compartan bajo los mismos términos. Una licencia comercial (sin el requisito de compartir de la AGPLv3) está disponible — contactar **wario@soft.law**. Ver `LICENSE` y `LICENSE-EXCEPTIONS.md` en cada directorio de plugin.
 
@@ -30,7 +30,7 @@ Lo que hay en el repositorio:
 
 - **Plugins por área de práctica** que cubren trabajo legal de jurídico interno, despacho y académico — cada uno construido alrededor de una entrevista de configuración que aprende tu manual de práctica y un perfil de práctica `CLAUDE.md` que todas las skills leen.
 - **Cookbooks de agentes gestionados** para los flujos de trabajo con monitoreo programado (vigilante de renovaciones, vigilante de expedientes, monitor de feeds regulatorios, revisión de data room, radar de lanzamientos).
-- **Conectores MCP** en productividad general (Slack, Google Drive, Box) y sistemas específicos para legal (Ironclad, DocuSign, iManage, Everlaw, CourtListener, y más).
+- **Conectores MCP** en productividad general (Slack, Google Drive, Box) y sistemas específicos para legal (LegalDataHunter, Poder Judicial de Jalisco, iManage, Ironclad, DocuSign, y más).
 - **[Agentes con nombre](#agentes)** — agentes de flujo de trabajo completo con nombres por tipo de trabajo y un único comando para ejecutar cada uno.
 
 ## Agentes
@@ -46,70 +46,35 @@ Cada agente recibe el nombre del flujo de trabajo que ejecuta. Son la superficie
 | **Debrief de Cierre** | Barrido semanal de acuerdos firmados con desviaciones del playbook | `commercial-legal` | agente programado |
 | **Monitor de Playbook** | Vigila el registro de desviaciones y propone actualizaciones cuando una cláusula ha derivado | `commercial-legal` | agente programado |
 | **Enrutador de Escaladas** | Enruta asuntos contractuales al aprobador correcto y redacta la solicitud | `commercial-legal` | `/commercial-legal:escalation-flagger` |
-| **Revisión Tabular de Debida Diligencia** | Revisión tabular de un data room con una fila por documento y cada celda citada | `corporate-legal` | `/corporate-legal:tabular-review` |
-| **Extractor de Hallazgos** | Lee documentos de VDR y extrae hallazgos por categorías y umbrales de la casa | `corporate-legal` | `/corporate-legal:diligence-issue-extraction` |
-| **Redactor de Consentimiento del Consejo** | Redacta consentimientos escritos unánimes en formato casa con búsqueda de precedentes | `corporate-legal` | `/corporate-legal:written-consent` |
-| **Constructor de Calendario de Contratos Materiales** | Construye el anexo de revelaciones a partir de hallazgos de debida diligencia | `corporate-legal` | `/corporate-legal:material-contract-schedule` |
-| **Rastreador de Cumplimiento de Entidades** | Calcula fechas de presentación por jurisdicción y tipo de entidad | `corporate-legal` | `/corporate-legal:entity-compliance` |
-| **Conductor de Lista de Cierre** | Rastrea cada condición, consentimiento, documento y presentación que bloquea el cierre | `corporate-legal` | `/corporate-legal:closing-checklist` |
-| **Manual de Integración** | Plan de integración post-cierre por fases con seguimiento de consentimientos | `corporate-legal` | `/corporate-legal:integration-management` |
-| **Vigilante de Data Room** | Monitorea el VDR por nuevas cargas y publica el estatus de la lista de cierre | `corporate-legal` | agente programado |
-| **Revisor de Terminaciones** | Ejecuta una terminación propuesta contra indicadores de riesgo por jurisdicción | `employment-legal` | `/employment-legal:termination-review` |
-| **Revisor de Contrataciones** | Revisa cartas de oferta y cláusulas restrictivas con verificación de jurisdicción | `employment-legal` | `/employment-legal:hiring-review` |
-| **Clasificador de Trabajadores** | Evalúa un contrato propuesto contra el test de la jurisdicción aplicable | `employment-legal` | `/employment-legal:worker-classification` |
-| **Rastreador de Ausencias** | Monitorea ausencias abiertas con alertas de plazos FMLA/CFRA/PFL/ADA | `employment-legal` | agente programado |
-| **Director de Investigaciones** | Abre, rastrea, complementa y resume asuntos de investigación interna | `employment-legal` | `/employment-legal:investigation-open` |
-| **Redactor de Políticas** | Redacta políticas laborales con suplementos estatales donde la ley difiere | `employment-legal` | `/employment-legal:policy-drafting` |
-| **Planificador de Expansión Internacional** | Inicia la planificación EOR vs. entidad para un nuevo país | `employment-legal` | `/employment-legal:expansion-kickoff` |
-| **Q&A de Salarios y Jornada** | Q&A laboral consciente de jurisdicción para el canal de "preguntas rápidas" | `employment-legal` | `/employment-legal:wage-hour-qa` |
-| **Respondedor de DSAR** | Redacta acuses de recibo y respuestas de DSAR dentro de los plazos legales | `privacy-legal` | `/privacy-legal:dsar-response` |
-| **Revisor de DPA** | Revisa un DPA contra tu playbook como responsable o encargado | `privacy-legal` | `/privacy-legal:dpa-review` |
-| **Generador de PIA** | Genera una Evaluación de Impacto de Privacidad en formato casa | `privacy-legal` | `/privacy-legal:pia-generation` |
-| **Triador de Privacidad** | Decide si una actividad de tratamiento necesita PIA, DPIA de GDPR, o puede proceder | `privacy-legal` | `/privacy-legal:use-case-triage` |
-| **Verificador de Brechas de Privacidad** | Coteja una regulación nueva contra la política y práctica actual de privacidad | `privacy-legal` | `/privacy-legal:reg-gap-analysis` |
-| **Monitor de Política de Privacidad** | Barre PIAs, revisiones de DPA y resultados de triaje por desviación de política | `privacy-legal` | `/privacy-legal:policy-monitor` |
 | **Revisor de Lanzamientos** | Revisa un lanzamiento de producto contra tu calibración de riesgo | `product-legal` | `/product-legal:launch-review` |
 | **Verificador de Claims de Marketing** | Señala copias que necesitan sustentación, reencuadre o eliminación | `product-legal` | `/product-legal:marketing-claims-review` |
 | **Triaje "¿Esto es un problema?"** | Respuesta rápida para la pregunta de Slack — coincide patrones con tu calibración | `product-legal` | `/product-legal:is-this-a-problem` |
 | **Vigilante de Lanzamientos** | Vigila el rastreador de lanzamientos por lanzamientos próximos que necesitan revisión | `product-legal` | agente programado |
-| **Vigilante de Feeds Regulatorios** | Consulta feeds regulatorios y redacta el resumen del lunes | `regulatory-legal` | agente programado |
-| **Verificación Regulatoria a Demanda** | Consulta feeds regulatorios ahora y reporta novedades | `regulatory-legal` | `/regulatory-legal:reg-feed-watcher` |
-| **Diff de Política** | Coteja un cambio regulatorio contra la biblioteca de políticas | `regulatory-legal` | `/regulatory-legal:policy-diff` |
-| **Rastreador de Brechas** | Rastreador de brechas abiertas — qué está señalado y aún no cerrado | `regulatory-legal` | `/regulatory-legal:gaps` |
-| **Redactor de Políticas Regulatorias** | Borrador de política cerrando una brecha — propuesta para revisión, no edición directa | `regulatory-legal` | `/regulatory-legal:policy-redraft` |
-| **Rastreador de Comentarios NPRM** | Revisa períodos abiertos de comentarios de NPRM, registra decisiones, rastrea plazos | `regulatory-legal` | `/regulatory-legal:comments` |
-| **Triador de Casos de Uso de IA** | Clasifica casos de uso de IA propuestos contra tu registro | `ai-governance-legal` | `/ai-governance-legal:use-case-triage` |
-| **Evaluador de Impacto de IA** | Ejecuta una evaluación de impacto de IA en los regímenes en alcance | `ai-governance-legal` | `/ai-governance-legal:aia-generation` |
-| **Revisor de IA de Proveedores** | Revisa términos de IA por entrenamiento sobre datos, responsabilidad y brechas de política | `ai-governance-legal` | `/ai-governance-legal:vendor-ai-review` |
-| **Verificador de Brechas de Regulación de IA** | Coteja una nueva regulación de IA contra tu postura actual de gobernanza | `ai-governance-legal` | `/ai-governance-legal:reg-gap-analysis` |
-| **Monitor de Política de IA** | Barre AIAs, triajes y revisiones de proveedores por desviación de política | `ai-governance-legal` | `/ai-governance-legal:policy-monitor` |
-| **Evaluador de Disponibilidad de Marca** | Primera revisión de disponibilidad con verificación de knockout y heurísticas de confusión | `ip-legal` | `/ip-legal:clearance` |
-| **Redactor de Carta de Requerimiento** | Redacta o triaje una carta de requerimiento, calibrado a tu postura de enforcement | `ip-legal` | `/ip-legal:cease-desist` |
-| **Takedown DMCA** | Redacta un takedown, triaje uno recibido, o redacta un contra-aviso §512(g) | `ip-legal` | `/ip-legal:takedown` |
-| **Verificador de Cumplimiento OSS** | Clasifica licencias de código abierto contra tu modelo de despliegue | `ip-legal` | `/ip-legal:oss-review` |
-| **Triador de FTO** | Primera mirada estructurada a patentes potencialmente bloqueantes — triaje, no una opinión | `ip-legal` | `/ip-legal:fto-triage` |
-| **Triador de Infracción de PI** | Triaje a través de los cuatro derechos de PI — factores, no una conclusión | `ip-legal` | `/ip-legal:infringement-triage` |
-| **Revisor de Cláusulas de PI** | Revisa cláusulas de cesión, titularidad, licencia, garantías e indemnidades | `ip-legal` | `/ip-legal:ip-clause-review` |
-| **Rastreador de Portafolio de PI** | Registros, renovaciones, cuotas de mantenimiento, declaraciones de uso | `ip-legal` | `/ip-legal:portfolio` |
-| **Vigilante de Renovaciones de PI** | Reporte programado de plazos del registro de portafolio de PI | `ip-legal` | agente programado |
-| **Constructor de Cuadros de Elementos** | Cuadro de elementos por elemento, patente o causa de acción civil | `litigation-legal` | `/litigation-legal:claim-chart` |
-| **Vigilante de Expedientes** | Monitorea expedientes judiciales por presentaciones y plazos | `litigation-legal` | agente programado |
+| **Revisor de Contratos (México)** | Revisión cláusula a cláusula de contratos comerciales bajo derecho mexicano, con marcado y posiciones de negociación | `corporativo-legal-mexico` | `/corporativo-legal-mexico:revision-contratos` |
+| **Revisión Tabular de Debida Diligencia** | Revisión tabular de un data room con una fila por documento y cada celda citada | `corporativo-legal-mexico` | `/corporativo-legal-mexico:tabular-review` |
+| **Extractor de Hallazgos** | Lee documentos de VDR y extrae hallazgos por categorías y umbrales de la casa | `corporativo-legal-mexico` | `/corporativo-legal-mexico:diligence-issue-extraction` |
+| **Conductor de Lista de Cierre** | Condiciones, consentimientos, documentos y avisos que bloquean el cierre | `corporativo-legal-mexico` | `/corporativo-legal-mexico:closing-checklist` |
+| **Valuador de Acciones** | Valúa series de acciones de una SA de CV para F&A conforme a LGSM y LISR | `corporativo-legal-mexico` | `/corporativo-legal-mexico:valuacion-acciones` |
+| **Vigilante de Data Room** | Monitorea el VDR por nuevas cargas y publica el estatus de la lista de cierre | `corporativo-legal-mexico` | agente programado |
+| **Revisor de Arrendamientos** | Revisión de arrendamiento de inmueble bajo el código civil de la entidad (Jalisco verificado) | `civil-legal-mexico` | `/civil-legal-mexico:revision-arrendamiento` |
+| **Riesgo de Terminación** | Analiza una terminación laboral contra la LFT por escenario | `laboral-legal-mexico` | `/laboral-legal-mexico:termination-risk` |
+| **Calculadora de Liquidación** | Indemnización constitucional, prima de antigüedad y proporcionales | `laboral-legal-mexico` | `/laboral-legal-mexico:liquidacion-calculator` |
+| **Vigilante de Plazos Laborales** | Monitor semanal de plazos fatales laborales del portafolio | `laboral-legal-mexico` | agente programado |
+| **Redactor de Avisos de Privacidad** | Redacta y revisa avisos de privacidad bajo la LFPDPPP 2025 | `privacidad-legal-mexico` | `/privacidad-legal-mexico:aviso-privacidad` |
+| **Respuesta ARCO** | Gestiona solicitudes ARCO con cómputo de plazos | `privacidad-legal-mexico` | `/privacidad-legal-mexico:arco-response` |
+| **Triaje de Competencia** | Triaje de prácticas monopólicas y concentraciones ante la Comisión Nacional Antimonopolio | `regulatorio-legal-mexico` | `/regulatorio-legal-mexico:competencia-triage` |
+| **Resumen del DOF** | Resume y analiza publicaciones relevantes del DOF | `regulatorio-legal-mexico` | `/regulatorio-legal-mexico:dof-digest` |
+| **Monitor DOF** | Vigilancia semanal del DOF contra los sectores configurados | `regulatorio-legal-mexico` | agente programado |
+| **Revisor de CFDI** | Revisión de CFDI 4.0 — estructura, requisitos, complementos | `fiscal-legal-mexico` | `/fiscal-legal-mexico:cfdi-review` |
+| **Revisor de Pólizas** | Revisión de pólizas de seguros y fianzas — cobertura, exclusiones, condiciones | `seguros-legal-mexico` | `/seguros-legal-mexico:poliza-review` |
+| **Triador de Casos de Uso de IA** | Clasifica casos de uso de IA contra tu registro y el EU AI Act | `ia-governanza-legal-mexico` | `/ia-governanza-legal-mexico:use-case-triage` |
+| **Clearance de Marca (México)** | Búsqueda de disponibilidad de marca ante el IMPI — knockout y marcas similares | `propiedad-intelectual-legal-mexico` | `/propiedad-intelectual-legal-mexico:clearance` |
+| **Cronología de Asunto** | Construye o actualiza una cronología desde fuentes declaradas y cargas | `litigacion-legal-mexico` | `/litigacion-legal-mexico:chronology` |
+| **Plantillas de Demanda** | Demandas para 7 tipos de juicio (ordinario, ejecutivo y oral mercantil, civil, hipotecario, entre otros) | `litigacion-legal-mexico` | `/litigacion-legal-mexico:plantillas-demanda` |
+| **Monitor del Boletín CJJ** | Monitorea el boletín diario del Poder Judicial de Jalisco por nombre de parte | `litigacion-legal-mexico` | `/litigacion-legal-mexico:boletin-monitor` |
 | **Vigilante de Expedientes (México)** | Vigila expedientes en el Poder Judicial Federal y CJJ; calcula plazos procesales | `litigacion-legal-mexico` | agente programado |
-| **Verificador Jurídico** | QA de skills y documentos: verifica plazos, artículos y vigencia contra fuentes primarias mexicanas | `litigacion-legal-mexico` | `/litigacion-legal-mexico:verificador-juridico` |
+| **Verificador Jurídico** | QA de skills y documentos: verifica plazos, artículos y vigencia contra fuentes primarias mexicanas | `litigacion-legal-mexico` | agente (`verificador-juridico`) |
 | **Vigilante de Renovaciones PI (México)** | Reporte priorizado de vencimientos ante IMPI e INDAUTOR | `propiedad-intelectual-legal-mexico` | agente programado |
-| **Redactor de Requerimiento** | Redacta carta de requerimiento con compuerta pre-envío y salida .docx | `litigation-legal` | `/litigation-legal:demand-draft` |
-| **Intake de Requerimiento** | Recopilación de contexto pre-redacción — partes, hechos, fundamento, palanca | `litigation-legal` | `/litigation-legal:demand-intake` |
-| **Triaje de Requerimiento Recibido** | Triaje de requerimiento entrante — opciones, cotejo con portafolio, entrega | `litigation-legal` | `/litigation-legal:demand-received` |
-| **Triaje de Citatorio** | Clasifica, delimita y planifica el cumplimiento de un nuevo citatorio | `litigation-legal` | `/litigation-legal:subpoena-triage` |
-| **Constructor de Cronología** | Construye o actualiza una cronología desde fuentes declaradas y cargas | `litigation-legal` | `/litigation-legal:chronology` |
-| **Preparación de Deposición** | Construye un esquema de deposición vinculado a la teoría del caso | `litigation-legal` | `/litigation-legal:deposition-prep` |
-| **Redactor de Sección de Escrito** | Redacta una sección de escrito en estilo casa, coherente con la teoría del caso | `litigation-legal` | `/litigation-legal:brief-section-drafter` |
-| **Revisor de Registro de Confidencialidad** | Primera revisión del registro de privilegio — llamadas obvias + señalamientos | `litigation-legal` | `/litigation-legal:privilege-log-review` |
-| **Retención Documental** | Emitir, refrescar, liberar o reportar sobre retenciones documentales | `litigation-legal` | `/litigation-legal:legal-hold` |
-| **Intake de Asunto** | Intake uniforme de nuevo asunto — escribe matter.md, history.md, adjunta al log | `litigation-legal` | `/litigation-legal:matter-intake` |
-| **Briefing de Asunto** | Briefing profundo de un asunto para llamada con DG o abogados externos | `litigation-legal` | `/litigation-legal:matter-briefing` |
-| **Estatus de Portafolio** | Distribución de riesgo, plazos próximos, asuntos sin movimiento | `litigation-legal` | `/litigation-legal:portfolio-status` |
-| **Estatus de Abogados Externos** | Genera borradores de solicitud de estatus semanal para el portafolio activo | `litigation-legal` | `/litigation-legal:oc-status` |
 | **Intake de Clínica** | Intake estructurado de cliente con identificación de problemas y señalamientos de conflicto | `legal-clinic` | `/legal-clinic:client-intake` |
 | **Scaffold de Memo de Caso** | Memo de análisis con estructura IRAC y brechas de investigación señaladas | `legal-clinic` | `/legal-clinic:memo` |
 | **Hoja de Ruta de Investigación** | Estatutos, áreas de jurisprudencia, términos de búsqueda — pistas, no citas | `legal-clinic` | `/legal-clinic:research-start` |
@@ -144,17 +109,17 @@ Este repositorio incluye plugins adaptados al sistema jurídico mexicano. Cada p
 
 | Plugin | Qué hace | Skills | Agentes |
 |---|---|---|---|
-| **[conectores-legal-mexico](./conectores-legal-mexico/)** | Conectores MCP compartidos — LegalDataHunter, Solve Intelligence, CJJ (Jalisco), MXLegal (STJJ), Slack, Google Drive, Box, iManage. Dependencia automática de los otros plugins. Incluye `/setup-completo` para configurar todos los plugins en un solo comando | 3 | — |
-| **[corporativo-legal-mexico](./corporativo-legal-mexico/)** | F&A, debida diligencia, Consejo de Administración, gestión de entidades bajo LGSM — SA de CV, S de RL de CV, SAS | 13 | — |
+| **[conectores-legal-mexico](./conectores-legal-mexico/)** | Conectores MCP compartidos — LegalDataHunter, Solve Intelligence, CJJ (Jalisco), MXLegal (STJJ), Slack, Google Drive, Box, iManage. Dependencia automática de los otros plugins. Incluye `/conectores-legal-mexico:setup-completo` para configurar todos los plugins en un solo comando | 4 | — |
+| **[corporativo-legal-mexico](./corporativo-legal-mexico/)** | F&A, debida diligencia, Consejo de Administración, gestión de entidades bajo LGSM — SA de CV, S de RL de CV, SAS | 15 | 1 |
 | **[civil-legal-mexico](./civil-legal-mexico/)** | Derecho civil por entidad federativa — revisión de arrendamientos de inmuebles bajo el código civil del estado del inmueble (Jalisco verificado, arts. 1980-2146), reglas irrenunciables, preferencia y tanto, inscripción en RPP | 4 | — |
 | **[litigacion-legal-mexico](./litigacion-legal-mexico/)** | Portafolio de litigios, plazos procesales, cuadros de elementos, cronologías, plantillas de demanda (7 tipos), redacción de escritos, preparación de pruebas, monitoreo de boletín judicial CJJ | 22 | 2 |
 | **[propiedad-intelectual-legal-mexico](./propiedad-intelectual-legal-mexico/)** | Portafolio de PI ante IMPI e INDAUTOR, FTO, clearance de marca, cartas de requerimiento, derechos morales (LFDA Art. 19), reservas de derechos | 13 | 1 |
 | **[laboral-legal-mexico](./laboral-legal-mexico/)** | Práctica laboral bajo la LFT — riesgo de terminación, cálculo de liquidación constitucional, conciliación CJFCA, cumplimiento NOM-035/037-STPS, IMSS/INFONAVIT, plataformas digitales | 11 | 1 |
-| **[privacidad-legal-mexico](./privacidad-legal-mexico/)** | Cumplimiento de la LFPDPPP y la LGPDPPSO de 2025 ante la Secretaría Anticorrupción y Buen Gobierno — avisos de privacidad, solicitudes ARCO, transferencias, EIPD, aviso de vulneraciones a titulares | 9 | — |
-| **[regulatorio-legal-mexico](./regulatorio-legal-mexico/)** | Práctica regulatoria federal — Comisión Nacional Antimonopolio, CNBV, COFEPRIS, CONAMER, respuesta a requerimientos, comentarios públicos. Incluye agente monitor-dof | 8 | 1 |
+| **[privacidad-legal-mexico](./privacidad-legal-mexico/)** | Cumplimiento de la LFPDPPP y la LGPDPPSO de 2025 ante la Secretaría Anticorrupción y Buen Gobierno — avisos de privacidad, solicitudes ARCO, transferencias, EIPD, aviso de vulneraciones a titulares | 10 | — |
+| **[regulatorio-legal-mexico](./regulatorio-legal-mexico/)** | Práctica regulatoria federal — Comisión Nacional Antimonopolio, CNBV, COFEPRIS, CONAMER, respuesta a requerimientos, comentarios públicos. Incluye agente monitor-dof | 7 | 1 |
 | **[fiscal-legal-mexico](./fiscal-legal-mexico/)** | Práctica fiscal — revisión de CFDI 4.0, requerimientos SAT, auditorías, litigación ante el TFJA, procedimientos PRODECON, planeación fiscal | 8 | — |
 | **[ia-governanza-legal-mexico](./ia-governanza-legal-mexico/)** | Gobernanza de IA — clasificación de riesgo EU AI Act, evaluaciones de impacto, revisión de contratos con proveedores de IA, políticas internas de uso | 7 | — |
-| **[seguros-legal-mexico](./seguros-legal-mexico/)** | Seguros y fianzas bajo la LGSF — revisión de pólizas, trámites CNSF, análisis de cobertura, disputas de siniestros, reaseguro, solvencia RCS, recursos CONDUSEF | 10 | — |
+| **[seguros-legal-mexico](./seguros-legal-mexico/)** | Seguros y fianzas bajo la LISF (Ley de Instituciones de Seguros y de Fianzas) — revisión de pólizas, trámites CNSF, análisis de cobertura, disputas de siniestros, reaseguro, solvencia RCS, recursos CONDUSEF | 10 | — |
 
 ### Instalación rápida
 
@@ -174,15 +139,15 @@ claude plugin install fiscal-legal-mexico@claude-for-legal-mexico
 claude plugin install ia-governanza-legal-mexico@claude-for-legal-mexico
 claude plugin install seguros-legal-mexico@claude-for-legal-mexico
 
-# 3. Configurar la clave API de LegalDataHunter (se guarda en el llavero del sistema, no en variables de entorno)
-claude plugin configure conectores-legal-mexico@claude-for-legal-mexico
-# Ingresar la clave cuando se solicite: legaldatahunter_api_key → sk-...
+# 3. Reiniciar Claude Code — las skills no aparecen hasta reiniciar
 
-# 4. Exportar credenciales del Portal Ciudadano CJJ al perfil del shell (solo si usas litigacion en Jalisco)
-echo 'export CJJ_NILO_EMAIL="usuario@ejemplo.com"' >> ~/.zshrc
-echo 'export CJJ_NILO_PASSWORD="tu-contraseña"' >> ~/.zshrc
-echo 'export CJJ_NILO_PUBLIC_TOKEN="YWxwaGEx"' >> ~/.zshrc
-source ~/.zshrc
+# 4. Configurar conectores (claves en el llavero del sistema, no en archivos ni variables de entorno)
+#    Dentro de Claude Code:
+/plugin configure conectores-legal-mexico@claude-for-legal-mexico
+#    O desde la terminal: pega un JSON con los valores y termina con Ctrl-D
+claude plugin configure conectores-legal-mexico@claude-for-legal-mexico --values-stdin
+{"legaldatahunter_api_key": "sk-...", "cjj_email": "usuario@ejemplo.com", "cjj_password": "...", "cjj_public_token": "..."}
+#    Los cuatro son opcionales; los tres cjj_* solo si litigas en Jalisco.
 
 # 5. Configurar todos los plugins en un solo comando (~5 min rápido, ~20 min completo)
 /conectores-legal-mexico:setup-completo
@@ -191,17 +156,7 @@ source ~/.zshrc
 # Para retomar si se interrumpe: /conectores-legal-mexico:setup-completo --from litigacion
 ```
 
-> **Credenciales seguras:** La clave de LegalDataHunter se almacena en el llavero del sistema a través de `plugin configure` — no se escribe en variables de entorno ni en archivos. Las credenciales CJJ usan variables de entorno porque el plugin no tiene soporte `userConfig` todavía.
-
-### Variables de entorno
-
-| Variable | Plugin | Descripción |
-|---|---|---|
-| `CJJ_NILO_EMAIL` | litigacion | Correo del Portal Ciudadano CJJ (Jalisco) — para API Nilo autenticada |
-| `CJJ_NILO_PASSWORD` | litigacion | Contraseña del Portal Ciudadano CJJ |
-| `CJJ_NILO_PUBLIC_TOKEN` | litigacion | Token público del API Nilo |
-
-La clave de LegalDataHunter ya no va aquí — se configura con `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico` y se guarda en el llavero del sistema. **Nunca hacer commit de credenciales al repositorio.**
+> **Credenciales seguras:** la clave de LegalDataHunter y las credenciales del Portal Ciudadano del CJJ se guardan en el llavero del sistema con `plugin configure` — no en variables de entorno ni en archivos. Para ver qué valores faltan: `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico`. **Nunca hacer commit de credenciales al repositorio.**
 
 ### Diferencias clave con los plugins estadounidenses
 
@@ -217,14 +172,7 @@ La clave de LegalDataHunter ya no va aquí — se configura con `claude plugin c
 
 ```
 commercial-legal/         # jurídico comercial interno — revisión de proveedores/NDA/SaaS, renovaciones, escaladas
-corporate-legal/          # debida diligencia F&A, listas de cierre, consentimientos del consejo, cumplimiento de entidades
-employment-legal/         # revisión de contrataciones/terminaciones, clasificación de trabajadores, ausencias, investigaciones
-privacy-legal/            # DPA, DSAR, PIA, triaje de privacidad, monitor de política
 product-legal/            # revisión de lanzamientos, claims de marketing, triaje "¿es esto un problema?"
-regulatory-legal/         # vigilante de feeds regulatorios, diff de política, rastreador de brechas, comentarios NPRM
-ai-governance-legal/      # triaje de casos de uso de IA, AIAs, revisión de IA de proveedor, brecha regulatoria de IA
-ip-legal/                 # clearance de marca, FTO, C&D, DMCA, OSS, cláusulas de PI, portafolio
-litigation-legal/         # portafolio, asuntos, retenciones, requerimientos, prep de deposición, cuadros de elementos
 conectores-legal-mexico/  # conectores MCP compartidos — LegalDataHunter, CJJ, MXLegal, integraciones de productividad
 corporativo-legal-mexico/ # F&A, debida diligencia, Consejo, entidades — derecho mexicano
 civil-legal-mexico/       # arrendamiento de inmuebles por entidad federativa, Jalisco verificado — derecho mexicano
@@ -235,7 +183,7 @@ privacidad-legal-mexico/  # LFPDPPP/LGPDPPSO 2025, avisos de privacidad, ARCO �
 regulatorio-legal-mexico/ # CNA, CNBV, COFEPRIS, CONAMER, DOF — derecho mexicano
 fiscal-legal-mexico/      # SAT, CFDI, TFJA, PRODECON — derecho mexicano
 ia-governanza-legal-mexico/ # gobernanza de IA, EU AI Act, proveedores de IA — con nexo mexicano
-seguros-legal-mexico/     # LGSF, CNSF, pólizas, siniestros, reaseguro — derecho mexicano
+seguros-legal-mexico/     # LISF, CNSF, pólizas, siniestros, reaseguro — derecho mexicano
 legal-clinic/             # configuración de clínica, incorporación de estudiantes, intake, plazos, memos, entregas
 law-student/              # taladro socrático, esquemas, IRAC, preparación para el examen, tarjetas de memoria
 legal-builder-hub/        # descubrimiento e instalación de skills de comunidad con compuerta de confianza
@@ -250,7 +198,7 @@ managed-agent-cookbooks/  # cookbooks de Agentes Gestionados de Claude — un di
 scripts/                  # deploy-managed-agent.sh · validate.py · orchestrate.py · lint-tool-scope.py · test-cookbooks.sh
 .claude-plugin/
   marketplace.json        # registro de plugins
-.env                      # variables de entorno locales (NO hacer commit) — ver sección "Variables de entorno"
+.env                      # variables de entorno locales (NO hacer commit)
 ```
 
 Cada directorio de plugin tiene la misma forma:
@@ -284,20 +232,20 @@ Después de instalar, las skills se activan automáticamente cuando son relevant
 /plugin marketplace add <ruta-a-este-repo>
 
 # Instala un plugin — elige los que corresponden a tu práctica
-/plugin install commercial-legal@claude-for-legal-mexico
-/plugin install privacy-legal@claude-for-legal-mexico
-/plugin install corporate-legal@claude-for-legal-mexico
+/plugin install litigacion-legal-mexico@claude-for-legal-mexico
+/plugin install privacidad-legal-mexico@claude-for-legal-mexico
+/plugin install corporativo-legal-mexico@claude-for-legal-mexico
 
 # Reinicia Claude Code, luego ejecuta la configuración para cada plugin instalado.
 # Esto escribe tu perfil de práctica en ~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md
-/commercial-legal:cold-start-interview
-/privacy-legal:cold-start-interview
-/corporate-legal:cold-start-interview
+/litigacion-legal-mexico:cold-start-interview
+/privacidad-legal-mexico:cold-start-interview
+/corporativo-legal-mexico:cold-start-interview
 ```
 
 **Ejecuta la entrevista de configuración primero.** Cada otro skill en un plugin lee del perfil de práctica que escribe. Saltarse la configuración es la razón más común por la que un skill produce resultados genéricos. La entrevista toma 10–20 minutos por plugin y te pedirá que señales documentos semilla (un MSA firmado, un playbook, un memo de revisión previo — lo que encaje con el plugin). Más material semilla es mejor; una opción de **inicio rápido** está disponible si quieres ser productivo en 2 minutos y refinar después.
 
-**Comienza conectando una herramienta de investigación.** Todo lo demás es mejor con una, y las citas no son verificadas sin ella. Ver [Conectores MCP](#conectores-mcp) a continuación para la lista completa — CourtListener, Trellis, Descrybe y Solve Intelligence son las herramientas de investigación que los guardianes de citas buscan.
+**Comienza conectando una herramienta de investigación.** Todo lo demás es mejor con una, y las citas no son verificadas sin ella. Ver [Conectores MCP](#conectores-mcp) a continuación para la lista completa — en los plugins mexicanos la herramienta de investigación es LegalDataHunter (vía `conectores-legal-mexico`); en los plugins upstream, CourtListener y Descrybe.
 
 Actualizaciones: `/plugin update`.
 
@@ -323,7 +271,7 @@ Cada plantilla bajo [`managed-agent-cookbooks/`](./managed-agent-cookbooks) hace
 | | Qué es | Dónde vive |
 |---|---|---|
 | **Plugins** | Paquetes de área de práctica autónomos — skills, agentes, hooks y una plantilla de perfil de práctica. Instala los que necesites. | `<plugin>/` |
-| **Skills** | Experiencia de dominio, convenciones y métodos paso a paso en los que Claude se apoya automáticamente cuando son relevantes — y acciones de barra que activas explícitamente: `/commercial-legal:review`, `/privacy-legal:dsar-response`, `/litigation-legal:claim-chart`. | `<plugin>/skills/<skill>/SKILL.md` |
+| **Skills** | Experiencia de dominio, convenciones y métodos paso a paso en los que Claude se apoya automáticamente cuando son relevantes — y acciones de barra que activas explícitamente: `/corporativo-legal-mexico:revision-contratos`, `/privacidad-legal-mexico:arco-response`, `/litigacion-legal-mexico:claim-chart`. | `<plugin>/skills/<skill>/SKILL.md` |
 | **Agentes** | Flujos de trabajo programados o basados en eventos. Corre en segundo plano, publica en un canal o escribe un archivo. | `<plugin>/agents/` |
 | **Perfil de práctica** | `CLAUDE.md` en lenguaje llano que describe tu playbook, reglas de escalada y estilo de la casa. Todos los skills lo leen. | `~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md` |
 | **Conectores** | [Servidores MCP](https://modelcontextprotocol.io/) que conectan a Claude con tus datos — CLM, DMS, e-discovery, plataformas de investigación, productividad. | `.mcp.json` (por plugin) |
@@ -339,20 +287,23 @@ Agrupados por dónde se ubica el trabajo. La entrevista de configuración de cad
 
 | Plugin | Qué agrega |
 |---|---|
-| **[commercial-legal](./commercial-legal)** | Revisión de contratos con proveedores, NDAs y suscripciones SaaS consciente del playbook. Trazado de enmiendas. Registro de renovaciones con alertas de cancelación. Enrutamiento de escaladas. Resúmenes para partes interesadas. |
-| **[corporate-legal](./corporate-legal)** | Debida diligencia F&A con revisión tabular y cita por celda. Anexos de revelaciones, listas de cierre, consentimientos escritos, actas del consejo. Rastreador de cumplimiento de entidades. Integración post-cierre. |
-| **[privacy-legal](./privacy-legal)** | Triaje de privacidad (PIA vs DPIA vs proceder), generación de PIA, revisión de DPA como responsable o encargado, respuesta de DSAR. Monitor de política vigila la desviación entre política y práctica. |
+| **[commercial-legal](./commercial-legal)** | Revisión de contratos con proveedores, NDAs y suscripciones SaaS consciente del playbook (derecho de EE. UU.). Trazado de enmiendas. Registro de renovaciones con alertas de cancelación. Enrutamiento de escaladas. Resúmenes para partes interesadas. |
+| **[corporativo-legal-mexico](./corporativo-legal-mexico)** | Revisión de contratos comerciales bajo derecho mexicano. Debida diligencia F&A con revisión tabular y cita por celda. Listas de cierre, consentimientos y actas del Consejo y la Asamblea bajo la LGSM. Valuación de acciones. Cumplimiento por entidad. |
+| **[civil-legal-mexico](./civil-legal-mexico)** | Arrendamiento de inmuebles bajo el código civil de la entidad federativa (Jalisco verificado). |
+| **[privacidad-legal-mexico](./privacidad-legal-mexico)** | Avisos de privacidad, solicitudes ARCO, contratos con encargados, transferencias, EIPD y procedimientos ante la Secretaría Anticorrupción y Buen Gobierno bajo la LFPDPPP y la LGPDPPSO de 2025. |
 | **[product-legal](./product-legal)** | Revisión de lanzamientos contra la calibración de riesgo de la casa. Verificación de claims de marketing. Triaje "¿esto es un problema?" para preguntas de Slack. Evaluación de riesgo de funcionalidades. |
-| **[employment-legal](./employment-legal)** | Revisión de contrataciones y terminaciones con banderas por jurisdicción. Clasificación de trabajadores. Rastreador de ausencias (FMLA/CFRA/PFL/ADA). Investigaciones internas. Redacción de políticas con suplementos estatales. |
-| **[ai-governance-legal](./ai-governance-legal)** | Triaje de casos de uso de IA contra tu registro. Evaluaciones de impacto en los regímenes en alcance. Revisión de IA de proveedor. Análisis de brecha regulación-política. |
-| **[regulatory-legal](./regulatory-legal)** | Vigilante de feeds regulatorios, diff de política, rastreador de brechas, rastreador de períodos de comentarios NPRM. El resumen del lunes por la mañana que tu equipo realmente lee. |
-| **[ip-legal](./ip-legal)** | Clearance de marca, triaje de FTO, redacción y triaje de C&D, takedown DMCA y contra-aviso, cumplimiento de OSS, revisión de cláusulas de PI, seguimiento de portafolio. |
+| **[laboral-legal-mexico](./laboral-legal-mexico)** | Riesgo de terminación y liquidación bajo la LFT, conciliación ante el CFCRL, NOM-035/037-STPS, IMSS/INFONAVIT, plataformas digitales y plazos laborales. |
+| **[ia-governanza-legal-mexico](./ia-governanza-legal-mexico)** | Triaje de casos de uso de IA, evaluaciones de impacto, exposición al EU AI Act, revisión de contratos con proveedores de IA y políticas internas. |
+| **[regulatorio-legal-mexico](./regulatorio-legal-mexico)** | Monitoreo del DOF, triaje de competencia ante la CNA, trámites COFEPRIS, comentarios a proyectos normativos y respuestas a reguladores. |
+| **[fiscal-legal-mexico](./fiscal-legal-mexico)** | CFDI 4.0, discrepancias y auditorías del SAT, litigio ante el TFJA, PRODECON y planeación fiscal. |
+| **[seguros-legal-mexico](./seguros-legal-mexico)** | Pólizas, siniestros, cobertura, CNSF, reaseguro, solvencia y CONDUSEF bajo la LISF. |
+| **[propiedad-intelectual-legal-mexico](./propiedad-intelectual-legal-mexico)** | Portafolio ante IMPI e INDAUTOR, clearance de marca, FTO, cartas de requerimiento, cláusulas de PI, OSS y reservas de derechos. |
 
 ### Litigación
 
 | Plugin | Qué agrega |
 |---|---|
-| **[litigation-legal](./litigation-legal)** | Trabaja dos superficies. **Jurídico interno/portafolio:** intake de asuntos, estatus de portafolio, retenciones documentales, estatus de abogados externos, requerimientos. **Despacho/independiente:** construcción de cronologías, cuadros de elementos (patentes y civil), preparación de deposición, revisión de registro de confidencialidad, redacción de escritos. |
+| **[litigacion-legal-mexico](./litigacion-legal-mexico)** | Portafolio de litigios, intake de asuntos, retenciones documentales, requerimientos, cuadros de elementos, cronologías, plantillas de demanda, redacción de escritos, preparación de pruebas y monitoreo del boletín del CJJ (Jalisco). |
 
 ### Aprendizaje y práctica
 
@@ -395,7 +346,7 @@ Los skills de comunidad pasan por la misma revisión de diseño (`/legal-builder
 ## Conectores MCP
 
 > [!IMPORTANT]
-> **Conecta una herramienta de investigación primero.** Cada plugin viene con conectores de investigación legal ya configurados — CourtListener, Trellis, Descrybe, Solve Intelligence y otros dependiendo del área de práctica. Los autorizas una vez, y a partir de entonces Claude extrae de fuentes autorizadas y verifica sus citas contra bases de datos actuales. Las citas que llegan a través de un conector de investigación están etiquetadas con la fuente. Las citas solo del conocimiento del modelo se marcan `[verificar]` y, si no hay ninguna herramienta de investigación conectada, la nota del revisor encima del entregable registra que las fuentes no fueron verificadas. Los conectores son los que hacen que las citas sean confiables — configúralos antes de configurar cualquier otra cosa.
+> **Conecta una herramienta de investigación primero.** Los plugins mexicanos comparten los conectores de `conectores-legal-mexico` (LegalDataHunter, CJJ, MXLegal, Solve Intelligence y productividad); los plugins upstream traen los suyos (CourtListener, Descrybe y otros). Los autorizas una vez, y a partir de entonces Claude extrae de fuentes autorizadas y verifica sus citas contra bases de datos actuales. Las citas que llegan a través de un conector de investigación están etiquetadas con la fuente. Las citas solo del conocimiento del modelo se marcan `[verificar]` y, si no hay ninguna herramienta de investigación conectada, la nota del revisor encima del entregable registra que las fuentes no fueron verificadas. Los conectores son los que hacen que las citas sean confiables — configúralos antes de configurar cualquier otra cosa.
 
 Estos plugins incluyen conectores para los sistemas en los que viven los equipos legales.
 
@@ -403,23 +354,21 @@ Estos plugins incluyen conectores para los sistemas en los que viven los equipos
 |---|---|---|---|
 | **Slack** | Leer canales, buscar, enviar mensajes y canvases | todos los plugins | Tu workspace |
 | **Google Drive** | Leer documentos, hojas, presentaciones; obtener por enlace | todos los plugins | Tu cuenta |
-| **CoCounsel Legal (Thomson Reuters)** | Westlaw Deep Research — reportes citados de jurisprudencia, estatutos, regulaciones, Practical Law | `cocounsel-legal` | Suscripción del cliente; OAuth |
-| **Box** | Leer archivos y carpetas en VDRs y salas de asuntos | `corporate-legal` | Tu tenant |
+| **LegalDataHunter** | 16M+ documentos jurídicos mexicanos — SCJN IUS, Semanario Judicial, DOF, IMPI, INDAUTOR, OrdenJuridico, SAT, jurisprudencia y legislación federal y estatal | `conectores-legal-mexico` (dependencia compartida) | Clave API — vía `plugin configure` |
+| **Portal CJJ / API Nilo** | Boletín judicial y expedientes del Consejo de la Judicatura de Jalisco — juzgados mercantiles ZMG | `conectores-legal-mexico` (lo usa `litigacion-legal-mexico`) | Pública para boletín; credenciales Nilo para expedientes autenticados, vía `plugin configure` |
+| **MXLegal (STJJ)** | Sentencias públicas del Supremo Tribunal de Justicia de Jalisco | `conectores-legal-mexico` | Pública, sin clave |
+| **Box** | Leer archivos y carpetas en VDRs y salas de asuntos | `conectores-legal-mexico` (compartido) | Tu tenant |
+| **iManage** | Leer desde el DMS — espacios de trabajo de asuntos, versiones de documentos | `commercial-legal`, `conectores-legal-mexico` (compartido) | Suscripción del cliente |
+| **Definely** | Redacción en documento y verificación de términos definidos | `commercial-legal`, `conectores-legal-mexico` (compartido) | Suscripción del cliente |
+| **Solve Intelligence** | Redacción y gestión de patentes | `conectores-legal-mexico` (compartido) | Suscripción del cliente |
+| **TopCounsel** | Enrutamiento de asuntos y panel de abogados externos | `commercial-legal`, `conectores-legal-mexico` (compartido) | Suscripción del cliente |
+| **CoCounsel Legal (Thomson Reuters)** | Westlaw Deep Research — reportes citados de jurisprudencia, estatutos, regulaciones, Practical Law (EE. UU.) | `cocounsel-legal` | Suscripción del cliente; OAuth |
 | **Ironclad** | Leer el registro de contratos, fechas de renovación, cláusulas | `commercial-legal` | Suscripción del cliente |
 | **DocuSign / DocuSign CLM** | Estado de sobres, contratos ejecutados, metadatos de CLM | `commercial-legal` | Suscripción del cliente |
-| **iManage** | Leer desde el DMS — espacios de trabajo de asuntos, versiones de documentos | `commercial-legal`, `corporate-legal` | Suscripción del cliente |
-| **Everlaw** | Producciones de e-discovery, conjuntos etiquetados, cronologías | `litigation-legal` | Suscripción del cliente |
-| **LegalDataHunter** | 16M+ documentos jurídicos mexicanos — SCJN IUS, Semanario Judicial, DOF, IMPI, INDAUTOR, OrdenJuridico, SAT, jurisprudencia y legislación federal y estatal | `conectores-legal-mexico` (dependencia compartida) | Clave API — vía `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico` |
-| **Portal CJJ / API Nilo** | Boletín judicial y expedientes del Consejo de la Judicatura de Jalisco — juzgados mercantiles ZMG | `litigacion-legal-mexico` | Pública para boletín; credenciales Nilo para expedientes autenticados |
-| **CourtListener** | Expedientes federales y opiniones | `legal-clinic`, `ip-legal`, `litigation-legal`, `law-student` | Pública; clave API opcional |
-| **Trellis** | Expedientes y mociones de tribunales estatales | `litigation-legal` | Suscripción del cliente |
-| **Aurora** | Gestión de asuntos estilo clínica y calendarios | `litigation-legal` | Suscripción del cliente |
-| **Definely** | Redacción en documento y verificación de términos definidos | `commercial-legal`, `corporate-legal` | Suscripción del cliente |
+| **CourtListener** | Expedientes federales y opiniones (EE. UU.) | `legal-clinic`, `law-student` | Pública; clave API opcional |
+| **Descrybe** | Investigación y resumen de jurisprudencia (EE. UU.) | `legal-clinic`, `law-student` | Suscripción del cliente |
 | **Lawve AI** | Asistencia en revisión de contratos y bibliotecas de cláusulas | `legal-builder-hub` | Suscripción del cliente |
 | **Courtroom5** | Flujo de trabajo para litigante sin representación | `legal-clinic` | Suscripción del cliente |
-| **Descrybe** | Investigación y resumen de jurisprudencia | `legal-clinic`, `ip-legal`, `law-student` | Suscripción del cliente |
-| **Solve Intelligence** | Redacción y gestión de patentes | `corporate-legal`, `ip-legal` | Suscripción del cliente |
-| **TopCounsel** | Enrutamiento de asuntos y panel de abogados externos | `commercial-legal`, `corporate-legal`, `litigation-legal` | Suscripción del cliente |
 | **Linear** | Rastreador de lanzamientos, seguimiento de asuntos | `product-legal` | Workspace del cliente |
 | **Atlassian (Jira)** | Rastreador de lanzamientos, seguimiento de asuntos | `product-legal` | Workspace del cliente |
 | **Asana** | Rastreador de lanzamientos, seguimiento de proyectos | `product-legal` | Workspace del cliente |
@@ -430,9 +379,9 @@ Estos plugins incluyen conectores para los sistemas en los que viven los equipos
 
 ## Claude para Microsoft 365
 
-Los abogados viven en Word y Excel. **Cada skill que toca contratos en este repositorio está redactado para funcionar en la barra lateral de Claude para Word, con cambios controlados como modo de salida.** Eso incluye `commercial-legal:review` (contratos con proveedores, NDAs, suscripciones SaaS), `commercial-legal:amendment-history`, `ip-legal:ip-clause-review`, `ai-governance-legal:vendor-ai-review`, `privacy-legal:dpa-review`, y la extracción de debida diligencia en `corporate-legal`. Un revisor acepta o rechaza cada cambio exactamente como lo haría para un marcado humano — numeración, términos definidos, referencias cruzadas y estilos son preservados.
+Los abogados viven en Word y Excel. **Cada skill que toca contratos en este repositorio está redactado para funcionar en la barra lateral de Claude para Word, con cambios controlados como modo de salida.** Eso incluye `commercial-legal:review` (contratos con proveedores, NDAs, suscripciones SaaS), `commercial-legal:amendment-history`, `corporativo-legal-mexico:revision-contratos`, `propiedad-intelectual-legal-mexico:revision-clausulas-pi`, `ia-governanza-legal-mexico:vendor-contract-review`, `privacidad-legal-mexico:contrato-datos`, y la extracción de debida diligencia en `corporativo-legal-mexico`. Un revisor acepta o rechaza cada cambio exactamente como lo haría para un marcado humano — numeración, términos definidos, referencias cruzadas y estilos son preservados.
 
-Los skills de Excel producen libros de trabajo que abren limpiamente: `corporate-legal:tabular-review` escribe un `.xlsx` de múltiples hojas con una hoja de fuentes, `litigation-legal:claim-chart` escribe un cuadro de elementos por elemento con columnas de citas, `corporate-legal:entity-compliance` escribe el registro de cumplimiento con columnas de plazos, y `commercial-legal:renewal-tracker` exporta el registro de renovaciones ordenado por fecha de cancelación.
+Los skills de Excel producen libros de trabajo que abren limpiamente: `corporativo-legal-mexico:tabular-review` escribe un `.xlsx` de múltiples hojas con una hoja de fuentes, `litigacion-legal-mexico:claim-chart` escribe un cuadro de elementos por elemento con columnas de citas, `corporativo-legal-mexico:entity-compliance` escribe el registro de cumplimiento con columnas de plazos, y `commercial-legal:renewal-tracker` exporta el registro de renovaciones ordenado por fecha de cancelación.
 
 Instala Claude para Microsoft 365 desde **[Microsoft AppSource](https://marketplace.microsoft.com/en-us/product/office/wa200010453)**. Una vez instalado, los skills de cualquier plugin que hayas habilitado están disponibles desde la barra lateral vía `/`, y los conectores son accesibles desde la misma superficie. Un solo hilo puede abarcar Word, Excel, PowerPoint y Outlook.
 
@@ -455,20 +404,6 @@ Sin paso de compilación. Todo es markdown y JSON.
 ## Referencia de Skills y Comandos
 
 El mapa completo a través de todos los plugins. La entrevista de configuración es lo primero que hay que ejecutar en cualquier plugin.
-
-### ai-governance-legal
-
-| Comando | Skill | Qué hace |
-|---|---|---|
-| `/ai-governance-legal:cold-start-interview` | cold-start-interview | Configuración inicial — aprende tu práctica de gobernanza de IA |
-| `/ai-governance-legal:ai-inventory` | ai-inventory | Inventario por sistema bajo el EU AI Act — rastrea el rol y nivel de riesgo de cada sistema |
-| `/ai-governance-legal:use-case-triage` | use-case-triage | Clasifica caso de uso de IA — aprobado, condicional, o no |
-| `/ai-governance-legal:aia-generation` | aia-generation | Ejecuta una evaluación de impacto de IA en formato casa |
-| `/ai-governance-legal:vendor-ai-review` | vendor-ai-review | Revisa términos de IA de proveedor contra posiciones de gobernanza |
-| `/ai-governance-legal:reg-gap-analysis` | reg-gap-analysis | Coteja una nueva regulación de IA contra tu postura de gobernanza |
-| `/ai-governance-legal:policy-monitor` | policy-monitor | Mantiene la política de IA al día con la práctica |
-| `/ai-governance-legal:policy-starter` | policy-starter | Redacta una política de uso de IA de la firma adaptada a tu perfil de práctica |
-| `/ai-governance-legal:matter-workspace` | matter-workspace | Gestiona espacios de trabajo de asuntos (nivel de práctica) |
 
 ### legal-builder-hub
 
@@ -518,101 +453,6 @@ El mapa completo a través de todos los plugins. La entrevista de configuración
 | programado | deal-debrief (agente) | Superficie semanal de acuerdos firmados con desviaciones |
 | programado | playbook-monitor (agente) | Propone actualizaciones de playbook cuando una cláusula ha derivado |
 
-### corporate-legal
-
-| Comando | Skill | Qué hace |
-|---|---|---|
-| `/corporate-legal:cold-start-interview` | cold-start-interview | Configuración de la casa, con opción `--new-deal` de inicio |
-| `/corporate-legal:tabular-review` | tabular-review | Revisión tabular — una fila por documento, cada celda citada |
-| `/corporate-legal:diligence-issue-extraction` | diligence-issue-extraction | Extrae hallazgos de documentos VDR según umbrales de la casa |
-| `/corporate-legal:material-contract-schedule` | material-contract-schedule | Construye el calendario de contratos materiales para disclosure schedule |
-| `/corporate-legal:closing-checklist` | closing-checklist | Qué bloquea el cierre con ruta crítica |
-| `/corporate-legal:written-consent` | written-consent | Redacta consentimiento del consejo o comité en formato casa |
-| `/corporate-legal:entity-compliance` | entity-compliance | Rastreador de cumplimiento de entidades por jurisdicción |
-| `/corporate-legal:integration-management` | integration-management | Rastreador de integración post-cierre con seguimiento de consentimientos |
-| `/corporate-legal:matter-workspace` | matter-workspace | Gestiona espacios de trabajo de asuntos (nivel de práctica) |
-| — | board-minutes | Redacta actas del consejo o comité en formato casa |
-| — | deal-team-summary | Agrega hallazgos de debida diligencia en briefing del equipo de deal |
-| — | ai-tool-handoff | Detecta Luminance/Kira, controla calidad de salida de herramienta masiva |
-| programado | dataroom-watcher (agente) | Monitorea cargas al VDR y publica estatus de lista de cierre |
-
-### employment-legal
-
-| Comando | Skill | Qué hace |
-|---|---|---|
-| `/employment-legal:cold-start-interview` | cold-start-interview | Configuración inicial — aprende jurisdicciones y reglas de escalada |
-| `/employment-legal:wage-hour-qa` | wage-hour-qa | Q&A laboral y de salarios/jornada consciente de jurisdicción |
-| `/employment-legal:hiring-review` | hiring-review | Revisa carta de oferta y cláusulas restrictivas |
-| `/employment-legal:termination-review` | termination-review | Revisión de terminación con detección de banderas de alto riesgo |
-| `/employment-legal:worker-classification` | worker-classification | Clasifica un contrato propuesto contra el test de la jurisdicción |
-| `/employment-legal:policy-drafting` | policy-drafting | Redacta política laboral con suplementos estatales |
-| `/employment-legal:leave-tracker` | leave-tracker | Verifica ausencias abiertas por alertas de plazo |
-| `/employment-legal:log-leave` | log-leave | Agrega una nueva ausencia al registro de ausencias |
-| `/employment-legal:investigation-open` | internal-investigation | Abre un nuevo asunto de investigación interna |
-| `/employment-legal:investigation-add` | internal-investigation | Agrega datos a una investigación abierta — documentos, notas |
-| `/employment-legal:investigation-memo` | internal-investigation | Redacta o actualiza el memo de investigación privilegiado |
-| `/employment-legal:investigation-query` | internal-investigation | Hace preguntas contra un log de investigación abierto |
-| `/employment-legal:investigation-summary` | internal-investigation | Redacta resumen por audiencia desde el memo de investigación |
-| `/employment-legal:expansion-kickoff` | international-expansion | Inicia la planificación de expansión para un nuevo país |
-| `/employment-legal:expansion-update` | international-expansion | Actualiza el estatus de un proyecto de expansión en curso |
-| `/employment-legal:matter-workspace` | matter-workspace | Gestiona espacios de trabajo de asuntos (nivel de práctica) |
-| — | handbook-updates | Coteja cambios al manual y señala impactos en suplementos estatales |
-| programado | leave-tracker (agente) | Monitor semanal de ausencias abiertas con plazos duros |
-
-### ip-legal
-
-| Comando | Skill | Qué hace |
-|---|---|---|
-| `/ip-legal:cold-start-interview` | cold-start-interview | Configuración inicial — aprende tu práctica y postura de PI |
-| `/ip-legal:clearance` | clearance | Primera revisión de disponibilidad de marca — knockout + marcas similares |
-| `/ip-legal:fto-triage` | fto-triage | Triaje de libertad de operación, no una opinión de FTO |
-| `/ip-legal:invention-intake` | invention-intake | Primera revisión de divulgación de invención — novedad, obviedad, §101, fechas críticas |
-| `/ip-legal:cease-desist` | cease-desist | Redacta una C&D o triaje de una recibida |
-| `/ip-legal:takedown` | takedown | Aviso DMCA, triaje de respuesta, o contra-aviso §512(g) |
-| `/ip-legal:infringement-triage` | infringement-triage | Triaje de infracción en los cuatro derechos de PI |
-| `/ip-legal:ip-clause-review` | ip-clause-review | Revisa cláusulas de PI — cesión, licencia, garantías |
-| `/ip-legal:oss-review` | oss-review | Verificación de cumplimiento de licencias de código abierto |
-| `/ip-legal:portfolio` | portfolio | Rastrea plazos y renovaciones del portafolio de PI |
-| `/ip-legal:matter-workspace` | matter-workspace | Gestiona espacios de trabajo de asuntos (nivel de práctica) |
-| programado | ip-renewal-watcher (agente) | Reporte semanal de plazos del portafolio de PI |
-
-### litigation-legal
-
-| Comando | Skill | Qué hace |
-|---|---|---|
-| `/litigation-legal:cold-start-interview` | cold-start-interview | Configuración inicial — riesgo, panorama, estilo de escrito casa |
-| `/litigation-legal:matter-intake` | matter-intake | Intake de nuevo asunto — escribe matter.md y history |
-| `/litigation-legal:matter-briefing` | matter-briefing | Briefing profundo de un asunto para una llamada |
-| `/litigation-legal:matter-update` | matter-update | Adjunta un evento fechado al historial de un asunto |
-| `/litigation-legal:portfolio-status` | portfolio-status | Resumen del portafolio — riesgo, plazos, asuntos sin movimiento |
-| `/litigation-legal:matter-close` | matter-close | Cierra un asunto — archiva, conserva registro |
-| `/litigation-legal:matter-workspace` | matter-workspace | Gestiona espacios de trabajo de asuntos (nivel de práctica) |
-| `/litigation-legal:demand-intake` | demand-intake | Contexto pre-redacción — partes, hechos, palanca |
-| `/litigation-legal:demand-draft` | demand-draft | Redacta carta de requerimiento con compuerta FRE 408 y salida .docx |
-| `/litigation-legal:demand-received` | demand-received | Triaje de requerimiento entrante — opciones, cotejo con portafolio |
-| `/litigation-legal:subpoena-triage` | subpoena-triage | Triaje de citatorio — alcance, carga, privilegio, plan |
-| `/litigation-legal:legal-hold` | legal-hold | Emitir, refrescar, liberar o reportar sobre retenciones documentales |
-| `/litigation-legal:oc-status` | oc-status | Emails de solicitud de estatus semanal a abogados externos |
-| `/litigation-legal:claim-chart` | claim-chart | Cuadro de elementos — patente o causa de acción civil |
-| `/litigation-legal:chronology` | chronology | Construye o actualiza una cronología desde fuentes y cargas |
-| `/litigation-legal:deposition-prep` | deposition-prep | Esquema de deposición vinculado a la teoría del caso |
-| `/litigation-legal:privilege-log-review` | privilege-log-review | Primera revisión del registro de privilegio con señalamientos |
-| `/litigation-legal:brief-section-drafter` | brief-section-drafter | Redacta una sección de escrito en estilo casa |
-| programado | docket-watcher (agente) | Monitorea expedientes judiciales por presentaciones y plazos |
-
-### privacy-legal
-
-| Comando | Skill | Qué hace |
-|---|---|---|
-| `/privacy-legal:cold-start-interview` | cold-start-interview | Configuración inicial — aprende tu práctica de privacidad |
-| `/privacy-legal:use-case-triage` | use-case-triage | Determina PIA vs DPIA de GDPR vs proceder |
-| `/privacy-legal:pia-generation` | pia-generation | Genera una Evaluación de Impacto de Privacidad en formato casa |
-| `/privacy-legal:dpa-review` | dpa-review | Revisa un DPA — detecta automáticamente responsable vs encargado |
-| `/privacy-legal:dsar-response` | dsar-response | Acompaña un DSAR y redacta la respuesta — verificar, localizar, evaluar |
-| `/privacy-legal:reg-gap-analysis` | reg-gap-analysis | Coteja una regulación contra la política y práctica actual |
-| `/privacy-legal:policy-monitor` | policy-monitor | Mantiene la política de privacidad al día con la práctica |
-| `/privacy-legal:matter-workspace` | matter-workspace | Gestiona espacios de trabajo de asuntos (nivel de práctica) |
-
 ### product-legal
 
 | Comando | Skill | Qué hace |
@@ -624,19 +464,6 @@ El mapa completo a través de todos los plugins. La entrevista de configuración
 | `/product-legal:matter-workspace` | matter-workspace | Gestiona espacios de trabajo de asuntos (nivel de práctica) |
 | — | feature-risk-assessment | Análisis profundo de riesgo en una sola funcionalidad cuando la revisión de lanzamiento lo señala |
 | programado | launch-watcher (agente) | Monitorea rastreador de lanzamientos por revisiones próximas |
-
-### regulatory-legal
-
-| Comando | Skill | Qué hace |
-|---|---|---|
-| `/regulatory-legal:cold-start-interview` | cold-start-interview | Configuración inicial — lista de vigilados, índice de políticas, materialidad |
-| `/regulatory-legal:reg-feed-watcher` | reg-feed-watcher | Consulta feeds regulatorios ahora y reporta novedades |
-| `/regulatory-legal:policy-diff` | policy-diff | Coteja un cambio regulatorio contra la biblioteca de políticas |
-| `/regulatory-legal:gaps` | gap-surfacer | Rastreador de brechas abiertas — qué está señalado y no cerrado |
-| `/regulatory-legal:policy-redraft` | policy-redraft | Borrador de política cerrando una brecha — propuesta para revisión del dueño de política |
-| `/regulatory-legal:comments` | (rastreador) | Revisa períodos abiertos de comentarios NPRM y plazos |
-| `/regulatory-legal:matter-workspace` | matter-workspace | Gestiona espacios de trabajo de asuntos (nivel de práctica) |
-| programado | reg-change-monitor (agente) | Barrido programado de feeds regulatorios con filtro de materialidad |
 
 ### law-student
 
@@ -661,6 +488,7 @@ El mapa completo a través de todos los plugins. La entrevista de configuración
 |---|---|---|
 | `/conectores-legal-mexico:setup-completo` | setup-completo | Configura los plugins en secuencia — conectores → corporativo → litigacion → PI. Pregunta empresa/industria/jurisdicción una sola vez. Flags: `--redo`, `--from <plugin>`, `--check-integrations` |
 | `/conectores-legal-mexico:cold-start-interview` | cold-start-interview | Configura solo los conectores MCP — verifica conectividad con llamada real, guía configuración de LegalDataHunter y CJJ |
+| `/conectores-legal-mexico:setup-cjj` | setup-cjj | Configura y verifica el conector del Poder Judicial de Jalisco en tres capas (boletín público, token público, Portal Ciudadano) con árbol de diagnóstico |
 | `/conectores-legal-mexico:customize` | customize | Ajusta un conector específico (canal Slack, clave API, estado) sin re-entrevista completa |
 
 ### corporativo-legal-mexico
@@ -678,8 +506,11 @@ El mapa completo a través de todos los plugins. La entrevista de configuración
 | `/corporativo-legal-mexico:integration-management` | integration-management | Plan de integración post-cierre con seguimiento de consentimientos |
 | `/corporativo-legal-mexico:deal-team-summary` | deal-team-summary | Agrega hallazgos de debida diligencia en briefing ejecutivo |
 | `/corporativo-legal-mexico:ai-tool-handoff` | ai-tool-handoff | Detecta salida de herramienta de revisión masiva y ejecuta QA |
+| `/corporativo-legal-mexico:revision-contratos` | revision-contratos | Revisión cláusula a cláusula de contratos comerciales bajo derecho mexicano — marcado, señales de riesgo, posiciones de negociación |
+| `/corporativo-legal-mexico:valuacion-acciones` | valuacion-acciones | Valúa series de acciones de una SA de CV para F&A (DCF, múltiplos, contable ajustado, liquidación) conforme a LGSM y LISR |
 | `/corporativo-legal-mexico:matter-workspace` | matter-workspace | Administra espacios de trabajo por asunto |
 | `/corporativo-legal-mexico:customize` | customize | Personaliza el perfil de práctica sin re-entrevista completa |
+| programado | dataroom-watcher (agente) | Monitorea el VDR por nuevas cargas y publica el estatus de la lista de cierre |
 
 ### civil-legal-mexico
 
@@ -767,7 +598,7 @@ El mapa completo a través de todos los plugins. La entrevista de configuración
 | `/privacidad-legal-mexico:gap-analysis` | gap-analysis | Análisis de brecha de cumplimiento contra la LFPDPPP/LGPDPPSO 2025 |
 | `/privacidad-legal-mexico:procedimiento-proteccion-datos` | procedimiento-proteccion-datos | Procedimientos de protección de derechos, verificación y sanciones ante la Secretaría Anticorrupción y Buen Gobierno |
 | `/privacidad-legal-mexico:transferencias-internacionales` | transferencias-internacionales | Análisis y documentación de transferencias internacionales de datos |
-| `/privacidad-legal-mexico:vulneracion-notificacion` | vulneracion-notificacion | Notificación de vulneraciones de seguridad en 72 horas |
+| `/privacidad-legal-mexico:vulneracion-notificacion` | vulneracion-notificacion | Respuesta a vulneraciones de seguridad — aviso inmediato a titulares (Art. 19 LFPDPPP) |
 | `/privacidad-legal-mexico:customize` | customize | Personaliza el perfil de práctica sin re-entrevista |
 
 ### regulatorio-legal-mexico

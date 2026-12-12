@@ -23,25 +23,28 @@ Connectors shipped in the default `.mcp.json` of each plugin:
 
 | Connector | Plugins |
 |---|---|
-| **Slack** | all 12 |
-| **Google Drive** (`gdrive`) | all 12 |
-| **CourtListener** | legal-clinic, ip-legal, litigation-legal, law-student |
-| **Descrybe** | legal-clinic, ip-legal, law-student |
-| **Definely** | commercial-legal, corporate-legal |
-| **iManage** | commercial-legal, corporate-legal |
-| **Solve Intelligence** | corporate-legal, ip-legal |
-| **TopCounsel** | commercial-legal, corporate-legal, litigation-legal |
-| **Box** | corporate-legal |
+| **Slack** | commercial-legal, product-legal, law-student, legal-clinic, legal-builder-hub, conectores-legal-mexico (shared by every `-mexico` plugin) |
+| **Google Drive** | commercial-legal, product-legal, law-student, legal-clinic, legal-builder-hub, conectores-legal-mexico |
+| **LegalDataHunter** (Mexican legal corpus) | conectores-legal-mexico |
+| **CJJ** (Poder Judicial de Jalisco, local stdio server) | conectores-legal-mexico |
+| **MXLegal** (STJJ public judgments, local stdio server) | conectores-legal-mexico |
+| **Box** | conectores-legal-mexico |
+| **Solve Intelligence** | conectores-legal-mexico |
+| **iManage** | commercial-legal, conectores-legal-mexico |
+| **Definely** | commercial-legal, conectores-legal-mexico |
+| **TopCounsel** | commercial-legal, conectores-legal-mexico |
 | **Ironclad** | commercial-legal |
 | **DocuSign / DocuSign CLM** | commercial-legal |
-| **Everlaw** | litigation-legal |
-| **Trellis** | litigation-legal |
-| **Aurora** | litigation-legal |
+| **CourtListener** | legal-clinic, law-student |
+| **Descrybe** | legal-clinic, law-student |
 | **Courtroom5** | legal-clinic |
 | **Lawve AI** | legal-builder-hub |
 | **Linear** | product-legal |
 | **Atlassian (Jira)** | product-legal |
 | **Asana** | product-legal |
+| **CoCounsel Legal** | cocounsel-legal (external) |
+
+The Mexican plugins (`*-legal-mexico`) declare `conectores-legal-mexico` as a dependency and share its connectors instead of shipping their own.
 
 See the `.mcp.json` in each plugin directory for the authoritative list.
 
@@ -49,16 +52,14 @@ See the `.mcp.json` in each plugin directory for the authoritative list.
 
 These would make specific plugins significantly more useful. If you build or operate one, see "How to submit" above.
 
-- **IP management systems** (Anaqua, Clarivate IPfolio, AppColl, Patrix, Alt Legal, FoundationIP) — full docket sync for `ip-legal` portfolio tracking
-- **USPTO by customer number** — full portfolio status and deadlines, not just per-application lookup
-- **USPTO TSDR / Trademark Status** — trademark status and deadlines for `ip-legal` brand management
-- **Jira / Linear / Asana for OSS requests** — `ip-legal` OSS clearance can monitor and respond to incoming tickets
+- **IP management systems** (Anaqua, Clarivate IPfolio, AppColl, Patrix, Alt Legal, FoundationIP) — full docket sync for `propiedad-intelectual-legal-mexico` portfolio tracking
+- **IMPI (MARCia / SIGA) and INDAUTOR** — trademark, patent and copyright status and deadlines for `propiedad-intelectual-legal-mexico`
+- **Jira / Linear / Asana for OSS requests** — `propiedad-intelectual-legal-mexico` OSS review can monitor and respond to incoming tickets
 - **Thomson Reuters** (CoCounsel, Practical Law, Westlaw) — research and drafting for every plugin
-- **SS&C Intralinks / Datasite** — VDR access for `corporate-legal` diligence
-- **Relativity / Everlaw beyond read** — eDiscovery workflow for `litigation-legal`
-- **State bar CLE trackers** — `law-student` bar prep
-- **Court e-filing systems** (PACER write, state e-filing) — with a hard irreversibility gate, obviously
-- **Global AI Regulation Tracker** (techieray.com/GlobalAIRegulationTracker) — jurisdiction-tagged AI regulation tracking with structured API. Curated, verified, multi-jurisdiction. Would be a primary-source-adjacent feed for `ai-governance-legal` and `regulatory-legal`.
+- **SS&C Intralinks / Datasite** — VDR access for `corporativo-legal-mexico` diligence
+- **Semanario Judicial de la Federación (SJF) and DOF as remote MCP** — verifiable jurisprudencia and statute currency for every `-mexico` plugin
+- **Court e-filing systems** (Juicio en Línea, state e-filing portals) — with a hard irreversibility gate, obviously
+- **Global AI Regulation Tracker** (techieray.com/GlobalAIRegulationTracker) — jurisdiction-tagged AI regulation tracking with structured API. Curated, verified, multi-jurisdiction. Would be a primary-source-adjacent feed for `ia-governanza-legal-mexico` and `regulatory-legal`.
 - **Regulatory primary sources** — a connector to official registers (eCFR, Federal Register, EUR-Lex, legislation.gov.uk, Federal Register of Legislation AU, Singapore Statutes Online) that bypasses the agent-blockers many legislative sites use. A curated regulatory knowledge base would be a high-value addition.
 
 ## Questions

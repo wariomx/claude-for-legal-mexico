@@ -218,9 +218,9 @@ Map the profile to registry skills:
 | Profile | Starter pack |
 |---|---|
 | In-house commercial, tech | commercial-legal plugin + lpm-skills (matter intake, scope control) |
-| Privacy counsel | privacy-legal plugin + any community DPA/PIA skills |
+| Privacy counsel | privacidad-legal-mexico (Mexican law) or privacy-legal from the official `anthropics/claude-for-legal` marketplace + any community DPA/PIA skills |
 | Product counsel | product-legal plugin + community marketing-review skills |
-| Firm litigation | litigation-legal plugin + lpm-skills (matter planning, budget) |
+| Firm litigation | litigacion-legal-mexico (Mexican law) or litigation-legal from the official `anthropics/claude-for-legal` marketplace + lpm-skills (matter planning, budget) |
 | Solo / small team | Everything lightweight — triage skills over full review skills |
 | Builder | the raw registries and the skills-qa framework — they'll build and validate their own |
 

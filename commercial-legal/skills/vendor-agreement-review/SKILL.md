@@ -84,9 +84,9 @@ Do NOT silently assume a value and then use the assumed value to drive routing. 
 
 > This agreement incorporates a DPA by URL reference at `[URL]`. The DPA carries the real data terms — subprocessor rights, breach-notification timing, data-return mechanics, standard contractual clauses, audit rights. Without reading it, the data-protection analysis below is partial. Offer to route the DPA to `/privacy-legal:dpa-review` (if installed) for a separate review, or fetch and read it inline before completing Step 3's data-protection analysis.
 
-If the user is installed with `privacy-legal`, explicitly offer:
+If the user has `privacy-legal` installed (from the official `anthropics/claude-for-legal` marketplace), or `privacidad-legal-mexico` for a Mexican-law DPA, explicitly offer:
 
-> Want me to hand the DPA URL to `/privacy-legal:dpa-review` once you're ready? That skill is built for the DPA work and will catch subprocessor / SCC / breach-notification issues that this skill only flags at the gate.
+> Want me to hand the DPA URL to `/privacy-legal:dpa-review` (or `/privacidad-legal-mexico:contrato-datos` under Mexican law) once you're ready? That skill is built for the DPA work and will catch subprocessor / SCC / breach-notification issues that this skill only flags at the gate.
 
 Do not silently proceed as if the DPA were absent when it is incorporated by reference. A missing DPA and an unread DPA are different gaps — label them differently.
 

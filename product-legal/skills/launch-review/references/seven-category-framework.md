@@ -38,7 +38,7 @@ before concluding whether a new notice, consent, or assessment is required.
 
 **Auto-skip if:** No data changes — pure UI, pure infra without new logging.
 
-**Common findings:** See the privacy-legal plugin's PIA skill.
+**Common findings:** See the privacy-legal plugin's PIA skill (install from the official `anthropics/claude-for-legal` marketplace), or `/privacidad-legal-mexico:eipd` for Mexican law.
 
 ## 3. Security
 

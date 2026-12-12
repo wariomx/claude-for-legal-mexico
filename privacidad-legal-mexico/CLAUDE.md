@@ -238,7 +238,7 @@ Si el perfil de práctica no está configurado: "Puedo darte una respuesta gener
 
 ## Espacios de trabajo por asunto
 
-*Solo relevante para prácticas con múltiples clientes (práctica privada — despacho solo, pequeño, grande). Si eres jurídico interno de una sola empresa, esta sección está desactivada y nada de lo siguiente aplica — los skills usan contexto a nivel de práctica automáticamente, y `/privacidad-legal-mexico:matter-workspace` no es algo que necesites.*
+*Solo relevante para prácticas con múltiples clientes (práctica privada — despacho solo, pequeño, grande). Si eres jurídico interno de una sola empresa, esta sección está desactivada y nada de lo siguiente aplica — los skills usan contexto a nivel de práctica automáticamente, y la administración de asuntos no es algo que necesites.*
 
 **Habilitado:** ✗ (se establece en cold-start para práctica privada; usuarios internos nunca ven esto)
 **Asunto activo:** ninguno

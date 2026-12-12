@@ -75,7 +75,7 @@ Si ya instalaste con alcance de proyecto y quieres cambiar: `/plugin uninstall <
 | Abogado(a) de seguros y fianzas | `seguros-legal-mexico` | `/seguros-legal-mexico:poliza-review` |
 | Responsable de gobernanza de IA | `ia-governanza-legal-mexico` | `/ia-governanza-legal-mexico:use-case-triage` |
 
-El marketplace también incluye los plugins originales en inglés para derecho estadounidense (`commercial-legal`, `privacy-legal`, `product-legal`, `regulatory-legal`, `ai-governance-legal`, `law-student`, `legal-clinic`, `legal-builder-hub`). Ver [README.md](README.md).
+El marketplace también incluye los plugins originales en inglés para derecho estadounidense que todavía no tienen versión mexicana (`commercial-legal`, `product-legal`, `law-student`, `legal-clinic`, `legal-builder-hub`). Ver [README.md](README.md).
 
 ## Qué estás instalando
 
