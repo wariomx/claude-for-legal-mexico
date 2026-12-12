@@ -16,15 +16,6 @@
       }
     },
     {
-      "name": "privacy-legal",
-      "displayName": "Privacy Legal",
-      "source": "./privacy-legal",
-      "description": "Triages processing activities, generates PIAs, reviews DPAs as controller or processor, drafts DSAR responses within statutory timelines, and monitors policy drift against practice.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "product-legal",
       "displayName": "Product Legal",
       "source": "./product-legal",
@@ -70,15 +61,6 @@
       }
     },
     {
-      "name": "regulatory-legal",
-      "displayName": "Regulatory Legal",
-      "source": "./regulatory-legal",
-      "description": "Watches regulatory feeds, diffs new rules against your policy library, tracks comment deadlines and open gaps, and writes the digest your team reads Monday morning.",
-      "author": {
-        "name": "Anthropic"
-      }
-    },
-    {
       "name": "regulatorio-legal-mexico",
       "displayName": "Regulatorio Legal México",
       "source": "./regulatorio-legal-mexico",
@@ -103,15 +85,6 @@
       "description": "Práctica de seguros y fianzas en México — revisión de pólizas conforme a la LCS, gestión de siniestros con control de plazos fatales, análisis de coberturas y exclusiones, cumplimiento regulatorio ante la CNSF (LISF), análisis de solvencia (RCS/Solvencia II mexicano), revisión de contratos de reaseguro, defensa del asegurado ante CONDUSEF, y registro de productos ante la CNSF.",
       "author": {
         "name": "Softlaw S.A. de C.V."
-      }
-    },
-    {
-      "name": "ai-governance-legal",
-      "displayName": "AI Governance Legal",
-      "source": "./ai-governance-legal",
-      "description": "Triages proposed AI use cases against your registry, runs impact assessments across the regimes in scope, reviews vendor AI terms for training-on-data and liability gaps, and keeps your AI policy current with practice.",
-      "author": {
-        "name": "Anthropic"
       }
     },
     {
