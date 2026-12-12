@@ -106,7 +106,7 @@ mcp__plugin_conectores-legal-mexico_CJJ__get_user_status()
 **Resultado:**
 
 - **Responde con estado del usuario** → ✓ Token público válido. Continuar al Paso 3.
-- **401 / token inválido** → ✗ Token rechazado.
+- **Error `Estado de Nilo: HTTP 401` (o 403) / token inválido** → ✗ Token rechazado.
   > El token no fue aceptado. Verifica que copiaste el valor completo sin espacios adicionales. Para actualizar el token: `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico` → campo "CJJ API — token público". Una vez actualizado, di "re-verificar token" y repito la prueba.
 - **Error de red** → ✗ (usar árbol de diagnóstico al final).
 
@@ -141,8 +141,8 @@ mcp__plugin_conectores-legal-mexico_CJJ__login()
 
 **Resultado:**
 
-- **Regresa JWT / token de sesión** → ✓ Portal Ciudadano activo. Acceso a expedientes habilitado.
-- **401 / credenciales inválidas** → ✗ Correo o contraseña incorrectos.
+- **Responde `{"success": true, "message": "Autenticado correctamente…"}`** → ✓ Portal Ciudadano activo. El JWT queda en la sesión del servidor (no se muestra). Acceso a expedientes de solo lectura habilitado.
+- **Error `Login fallido (HTTP 401)` / credenciales inválidas** → ✗ Correo o contraseña incorrectos.
   > Las credenciales fueron rechazadas. El token público fue verificado en el Paso 2 — el problema es el correo o la contraseña. Verifica que la cuenta en nilo.cjj.gob.mx esté activa y que estés usando las mismas credenciales que usas para iniciar sesión en el portal web. Para actualizar: `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico`.
 - **Cuenta inactiva / suspendida** → ✗ Cuenta CJJ no activa.
   > Tu cuenta en nilo.cjj.gob.mx puede requerir activación manual por parte del CJJ. Revisa si recibiste un correo de confirmación o contacta el soporte del portal.

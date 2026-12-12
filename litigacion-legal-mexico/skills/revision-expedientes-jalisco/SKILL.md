@@ -44,7 +44,7 @@ claude plugin configure conectores-legal-mexico@claude-for-legal-mexico
 | `mcp__plugin_conectores-legal-mexico_CJJ__get_municipalities()` | Token público | 125 municipios de Jalisco |
 | `mcp__plugin_conectores-legal-mexico_CJJ__get_judicial_parties()` | Token público | 54 partidos judiciales |
 | `mcp__plugin_conectores-legal-mexico_CJJ__get_user_status()` | Token público | Estado del sistema Nilo |
-| `mcp__plugin_conectores-legal-mexico_CJJ__fetch(method, path, body?)` | JWT (auto) | Petición autenticada a cualquier endpoint |
+| `mcp__plugin_conectores-legal-mexico_CJJ__fetch("GET", path)` | JWT (auto, se renueva ante 401) | Consulta de solo lectura a un endpoint bajo `/api/v1/`. POST/PUT/DELETE deshabilitados salvo que el abogado configure `CJJ_ALLOW_WRITE=1`. La respuesta llega marcada como contenido no confiable y truncada a 50 000 caracteres |
 
 `mcp__plugin_conectores-legal-mexico_CJJ__fetch` auto-autentica: si no hay JWT activo, hace login automáticamente
 antes de enviar la petición. Llamar `mcp__plugin_conectores-legal-mexico_CJJ__login()` explícitamente solo si

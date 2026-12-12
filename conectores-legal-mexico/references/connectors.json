@@ -264,7 +264,7 @@
       "estado": "funcional_probado",
       "ultima_sonda": "2026-12-12",
       "resultado_sonda": "api.cjj.gob.mx/bulletin/zmg_date: 200 JSON (success, data[] con EXP, CVE_JUZ, FCH_ACU, BOLETIN, DESCRIP, TIPO, NOTIFICACI…). nilo.cjj.gob.mx/api/v1/users/status sin token: 403 \"No se ha recibido el token\". El servidor stdio no se ejecutó.",
-      "notas": "Herramientas: get_boletin, login, get_all_matters, get_municipalities, get_judicial_parties, get_user_status, fetch. Riesgo alto: fetch acepta POST/PUT/DELETE con el JWT del abogado y no limita el tamaño de las respuestas (ver docs/analisis-conectores-2026-12.md). stdio: no sirve para cookbooks; docket-watcher usa el endpoint del boletín por web_fetch."
+      "notas": "Herramientas: get_boletin, login, get_all_matters, get_municipalities, get_judicial_parties, get_user_status, fetch. Endurecido en v1.2.0 del servidor (2026-12-12): fetch solo GET salvo CJJ_ALLOW_WRITE=1; ruta confinada a /api/v1/ (rechaza .., %2e, \\, @, //, ://); lista blanca de hosts; timeout 30 s; tope de 2 MB; salida truncada a 50 000 caracteres y marcada como contenido no confiable; renovación de JWT ante 401; validación de juzgado y fecha; UTF-8 corregido. stdio: no sirve para cookbooks; docket-watcher usa el endpoint del boletín por web_fetch."
     },
     {
       "id": "mxlegal",
