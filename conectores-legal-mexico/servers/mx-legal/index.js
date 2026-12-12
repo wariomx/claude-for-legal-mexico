@@ -52,6 +52,19 @@ function httpRequest(url, options = {}) {
   });
 }
 
+// Deshabilitado el 2026-12-12: el backend público del STJJ responde 403
+// {"require_recaptcha": true}. Un servidor automatizado no debe evadir un
+// CAPTCHA, así que las herramientas responden de inmediato sin hacer red.
+// Para reactivar (si el STJJ retira el CAPTCHA): DISABLED = false y volver a
+// probar `tocas?page=1`. El código original se conserva abajo.
+const SERVER_VERSION = '1.2.0';
+const DISABLED = true;
+const DISABLED_MESSAGE =
+  'Conector MXLegal NO DISPONIBLE: desde 2026 la consulta pública de sentencias del ' +
+  'Supremo Tribunal de Justicia de Jalisco exige reCAPTCHA y no puede automatizarse. ' +
+  'Consulta las sentencias manualmente en el portal público del STJJ [verificar URL] y ' +
+  'pide al usuario la sentencia o sus datos (toca, sala, fecha) para citarla.';
+
 const TOOLS = [
   {
     name: 'search_stjj',
@@ -154,7 +167,7 @@ rl.on('line', async (line) => {
         result: {
           protocolVersion: '2024-11-05',
           capabilities: { tools: {} },
-          serverInfo: { name: 'mx-legal', version: '1.0.0' },
+          serverInfo: { name: 'mx-legal', version: SERVER_VERSION },
         },
       });
     } else if (method === 'notifications/initialized') {
@@ -165,12 +178,23 @@ rl.on('line', async (line) => {
       send({
         jsonrpc: '2.0', id,
         result: {
-          tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })),
+          tools: TOOLS.map(({ name, description, inputSchema }) => ({
+            name,
+            description: DISABLED ? `[NO DISPONIBLE — reCAPTCHA del STJJ] ${description}` : description,
+            inputSchema,
+          })),
         },
       });
     } else if (method === 'tools/call') {
       const tool = TOOL_MAP[params?.name];
-      if (!tool) { sendError(id, -32601, `Tool not found: ${params?.name}`); return; }
+      if (!tool) {
+        send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: `Error: herramienta no encontrada: ${params?.name}` }], isError: true } });
+        return;
+      }
+      if (DISABLED) {
+        send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: DISABLED_MESSAGE }], isError: true } });
+        return;
+      }
       try {
         const result = await tool.call(params?.arguments || {});
         send({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] } });

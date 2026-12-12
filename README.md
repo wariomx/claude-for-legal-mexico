@@ -356,7 +356,7 @@ Estos plugins incluyen conectores para los sistemas en los que viven los equipos
 | **Google Drive** | Leer documentos, hojas, presentaciones; obtener por enlace | todos los plugins | Tu cuenta |
 | **LegalDataHunter** | 16M+ documentos jurídicos mexicanos — SCJN IUS, Semanario Judicial, DOF, IMPI, INDAUTOR, OrdenJuridico, SAT, jurisprudencia y legislación federal y estatal | `conectores-legal-mexico` (dependencia compartida) | Clave API — vía `plugin configure` |
 | **Portal CJJ / API Nilo** | Boletín judicial y expedientes del Consejo de la Judicatura de Jalisco — juzgados mercantiles ZMG | `conectores-legal-mexico` (lo usa `litigacion-legal-mexico`) | Pública para boletín; credenciales Nilo para expedientes autenticados, vía `plugin configure` |
-| **MXLegal (STJJ)** | Sentencias públicas del Supremo Tribunal de Justicia de Jalisco | `conectores-legal-mexico` | Pública, sin clave |
+| **MXLegal (STJJ)** | ⛔ No disponible: el STJJ exige reCAPTCHA desde 2026 (sentencias públicas de Jalisco) | `conectores-legal-mexico` | — |
 | **Box** | Leer archivos y carpetas en VDRs y salas de asuntos | `conectores-legal-mexico` (compartido) | Tu tenant |
 | **iManage** | Leer desde el DMS — espacios de trabajo de asuntos, versiones de documentos | `commercial-legal`, `conectores-legal-mexico` (compartido) | Suscripción del cliente |
 | **Definely** | Redacción en documento y verificación de términos definidos | `commercial-legal`, `conectores-legal-mexico` (compartido) | Suscripción del cliente |

@@ -286,7 +286,7 @@
       "estado": "roto",
       "ultima_sonda": "2026-12-12",
       "resultado_sonda": "publica-sentencias-backend.stjjalisco.gob.mx/tocas?page=1: 403 {\"error\":\"Verificación requerida\",\"require_recaptcha\":true}.",
-      "notas": "Herramientas: search_stjj, get_stjj_summary, get_stjj_download_url. El STJJ ahora exige reCAPTCHA; el servidor no puede consultar. Solo lo usa cold-start-interview de conectores."
+      "notas": "Herramientas: search_stjj, get_stjj_summary, get_stjj_download_url. Deshabilitado deliberadamente el 2026-12-12 (servidor 1.2.0, DISABLED=true): responde isError sin hacer red porque el STJJ exige reCAPTCHA. Reactivar solo si el STJJ retira el CAPTCHA."
     },
     {
       "id": "ironclad",

@@ -73,9 +73,7 @@ Al terminar setup-cjj, continuar con el Paso 3.
 
 ## Paso 3: MXLegal (STJJ)
 
-El servidor MXLegal no requiere auth. Intentar `mcp__plugin_conectores-legal-mexico_MXLegal__search_stjj` con `page=1`. Si regresa datos de tocas → ✓. Si falla → ✗ (problema de red o del servidor STJJ).
-
-Este es un servidor stdio local — si falla, el problema más probable es que Node.js no está instalado o la ruta del servidor es incorrecta. Reportar el error exacto.
+**No probar: reportar ⛔ no disponible.** Desde el 12-12-2026 el backend público del STJJ exige reCAPTCHA y el conector está deshabilitado a propósito (sus herramientas responden con error sin hacer red). En el resumen de conectividad escribir: `MXLegal (STJJ) ⛔ no disponible — el STJJ exige reCAPTCHA; consulta manual`. No marcarlo como ✗ de red ni sugerir reinstalar Node.js.
 
 ---
 

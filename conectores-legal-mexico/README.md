@@ -26,7 +26,7 @@ Los cuatro plugins mexicanos (`corporativo-legal-mexico`, `litigacion-legal-mexi
 | Servidor | Qué hace | Auth |
 |---|---|---|
 | **CJJ** | Boletín judicial público y Portal Ciudadano del Consejo de la Judicatura de Jalisco — expedientes, actuaciones, acuerdos | Boletín: sin auth. Portal Ciudadano: credenciales CJJ |
-| **MXLegal** | 82 572 sentencias públicas del Supremo Tribunal de Justicia de Jalisco (STJJ) | Sin auth |
+| **MXLegal** | ⛔ No disponible desde el 12-12-2026: el STJJ exige reCAPTCHA (sentencias públicas del Supremo Tribunal de Justicia de Jalisco) | — |
 
 ## Configuración rápida
 

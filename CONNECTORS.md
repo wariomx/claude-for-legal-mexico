@@ -27,7 +27,7 @@ Connectors shipped in the default `.mcp.json` of each plugin:
 | **Google Drive** | commercial-legal, product-legal, law-student, legal-clinic, legal-builder-hub, conectores-legal-mexico |
 | **LegalDataHunter** (Mexican legal corpus) | conectores-legal-mexico |
 | **CJJ** (Poder Judicial de Jalisco, local stdio server) | conectores-legal-mexico |
-| **MXLegal** (STJJ public judgments, local stdio server) | conectores-legal-mexico |
+| **MXLegal** (STJJ public judgments, local stdio server; ⛔ disabled since 2026-12-12 — STJJ requires reCAPTCHA) | conectores-legal-mexico |
 | **Box** | conectores-legal-mexico |
 | **Solve Intelligence** | conectores-legal-mexico |
 | **iManage** | commercial-legal, conectores-legal-mexico |
