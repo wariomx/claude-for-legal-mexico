@@ -50,7 +50,17 @@ python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('**/*.json'
 
 # 4. Cookbook dry-run (runs deploy-managed-agent.sh in dry-run mode per cookbook)
 bash scripts/test-cookbooks.sh
+
+# 5. Connector registry audit (no network): every .mcp.json server, every
+#    mcp__ reference in *-mexico agents/skills and every cookbook allowed_host
+#    must be in conectores-legal-mexico/references/connectors.json
+python3 conectores-legal-mexico/scripts/auditar_conectores.py
 ```
+
+When you add, rename or remove an MCP server, an `mcp__` reference or a
+cookbook `allowed_hosts` entry, update `connectors.json` in the same commit.
+Plugin-bundled MCP tools are named `mcp__plugin_<plugin>_<server>__<tool>`;
+do not use bare server names or mid-string wildcards in agent `tools:`.
 
 Note: `scripts/validate.py` is *not* for plugin validation — it validates CMA
 subagent structured output against JSON schemas during deployment. Use
