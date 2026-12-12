@@ -33,7 +33,7 @@ Si no hay configuración: "Ejecuta `/regulatorio-legal-mexico:cold-start-intervi
 
 **Si no hay conector DOF:** buscar el contenido en la carpeta configurada (`~/.claude/plugins/config/claude-for-legal/regulatorio-legal-mexico/dof/` o `.claude-legal/regulatorio-legal-mexico/dof/`). Si tampoco hay archivos ahí, buscar vía web el índice del DOF para la fecha indicada y pedir al usuario que descargue el PDF relevante.
 
-Si no se puede obtener el contenido del DOF: "No tengo acceso al DOF para la fecha indicada. Opciones: (a) conecta un MCP de DOF, (b) descarga el PDF del DOF desde https://www.dof.gob.mx y deposítalo en la carpeta `dof/`, o (c) pega el texto directamente aquí."
+Si no se puede obtener el contenido del DOF: "No tengo acceso al DOF para la fecha indicada. Opciones: (a) consulto la API pública del SIDOF (`https://sidof.segob.gob.mx/dof/sidof/notas/DD-MM-AAAA`), (b) descarga el PDF del DOF desde https://dof.gob.mx (sin www; el host con www falla por certificado) y deposítalo en la carpeta `dof/`, o (c) pega el texto directamente aquí."
 
 ### Paso 2: filtrar publicaciones relevantes
 

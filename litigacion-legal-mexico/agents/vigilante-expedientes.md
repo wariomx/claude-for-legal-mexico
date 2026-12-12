@@ -8,7 +8,7 @@ description: >
   "nuevas actuaciones", "revision de expedientes", "que vence", "estado de
   expedientes", o por calendario.
 model: sonnet
-tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_CJJ__*", "mcp__pjf__*", "mcp__scjn_ius__*", "mcp__semanario_judicial__*", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__*"]
+tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_CJJ__*", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__*"]
 ---
 
 # Agente Vigilante de Expedientes
@@ -30,9 +30,9 @@ El calendario es el piso, no el techo. Las notificaciones judiciales importantes
 
 ## Integraciones
 
-Publicar en Slack requiere un servidor MCP de Slack en tu entorno. Este plugin no incluye uno. Si no hay un MCP de Slack configurado, escribe el reporte de expedientes en un archivo en `./out/reporte-expedientes-<fecha>.md` y notifica al usuario — no falles silenciosamente.
+Publicar en Slack usa el conector Slack que incluye la dependencia `conectores-legal-mexico` (requiere autorizarlo con OAuth). Si no está conectado, escribe el reporte de expedientes en un archivo en `./out/reporte-expedientes-<fecha>.md` y notifica al usuario — no falles silenciosamente.
 
-Las herramientas del Poder Judicial (Portal PJF, SCJN IUS, Semanario Judicial) tambien son MCPs externos — si ninguno esta conectado, solicita al usuario la informacion de actuaciones o pidele que actualice el historial del asunto manualmente.
+No hay en este repo un MCP del Poder Judicial de la Federación, del Semanario Judicial ni de la SCJN (verificado el 12-12-2026; ver `conectores-legal-mexico/references/connectors.json`). Si conectas uno por tu cuenta, regístralo ahí y en la lista `tools:`. Mientras tanto, solicita al usuario la información de actuaciones (o que actualice el historial del asunto) y marca toda cita como `[verificar]`.
 
 ## Que hace
 
@@ -40,7 +40,7 @@ Las herramientas del Poder Judicial (Portal PJF, SCJN IUS, Semanario Judicial) t
 2. Para cada asunto activo con identificador de expediente, obtener nuevas actuaciones desde la ultima revision. **La fuente depende de la jurisdiccion del asunto:**
 
    **Tribunales federales** (juzgados de distrito, tribunales colegiados, SCJN):
-   Via Portal PJF, SCJN IUS, Semanario Judicial MCPs.
+   No hay fuente automatizada en este repo (ver Integraciones): pedir al usuario las actuaciones y marcar `[verificar]`.
 
    **Tribunales estatales — Jalisco (CJJ):**
    Via el servidor MCP `CJJ` (incluido en `conectores-legal-mexico`). Dos herramientas:

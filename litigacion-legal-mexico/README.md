@@ -13,12 +13,11 @@ Varias funciones hacen referencia a integraciones con Gmail y tareas programadas
 - **Gmail MCP** — `/litigacion-legal-mexico:oc-status` crea borradores de Gmail si esta autenticado; de lo contrario recurre a borradores en markdown en `oc-status/[AAAA-MM-DD]/[slug].md`.
 - **Tareas programadas MCP** — no se incluye programacion automatica. Configura un recordatorio recurrente en calendario para invocar los comandos semanales.
 
-El contexto de investigacion juridica mexicana es esencial para aprovechar al maximo el plugin. Conecta herramientas de investigacion cuando esten disponibles:
+El contexto de investigacion juridica mexicana es esencial para aprovechar al maximo el plugin. **Estado al 12-12-2026** (detalle en `conectores-legal-mexico/references/connectors.json`):
 
-- **SCJN IUS / Semanario Judicial de la Federacion** — busqueda de jurisprudencia y tesis aisladas, verificacion de vigencia de criterios
-- **Portal PJF (Poder Judicial de la Federacion)** — consulta de expedientes electronicos, actuaciones judiciales, acuerdos y autos
-- **DOF (Diario Oficial de la Federacion)** — monitoreo de reformas legislativas y acuerdos generales del CJF
-- **IMPI** — consulta de expedientes de propiedad intelectual relacionados con litigios de PI
+- **Incluidos via `conectores-legal-mexico`:** LegalDataHunter (busqueda juridica; su endpoint migro a OAuth y esta pendiente de actualizar), CJJ (boletin publico y Portal Ciudadano de Jalisco), Slack, Google Drive, Box, iManage.
+- **Sin conector en este repo:** SCJN IUS / Semanario Judicial, Portal PJF, IMPI. Se consultan manualmente; las citas salen `[verificar]`.
+- **DOF:** se consulta la API publica del SIDOF (sin MCP).
 
 El plugin funciona de extremo a extremo sin ninguna integracion; estas son aditivas.
 
@@ -173,7 +172,7 @@ Los skills `boletin-monitor` y `revision-expedientes-jalisco` acceden a las APIs
 | Boletin publico | `api.cjj.gob.mx/bulletin/zmg_date` | Ninguna | Extracto diario del boletin judicial — busqueda por parte |
 | Portal Ciudadano (Nilo) | `nilo.cjj.gob.mx/api/v1` | JWT via credenciales | Expediente completo — actuaciones, acuerdos, catalogos |
 
-**El `vigilante-expedientes` agent detecta automaticamente asuntos con jurisdiccion Jalisco en `_log.yaml` y consulta estas APIs en adicion a las fuentes federales (PJF/SCJN).**
+**El `vigilante-expedientes` agent detecta automaticamente asuntos con jurisdiccion Jalisco en `_log.yaml` y consulta estas APIs. Para tribunales federales no hay fuente automatizada: pide la informacion al usuario.**
 
 Disenado para ser util sin nada conectado. Si/cuando quieras obtener documentos de plataformas de produccion documental, CLMs o correo, se pueden agregar skills de integracion sin cambiar la arquitectura central.
 

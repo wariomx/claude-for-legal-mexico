@@ -8,7 +8,7 @@ description: >
   LGSM) y señala discrepancias. Disparador: "verifica", "revisa plazos",
   "auditoría jurídica", "QA legal", "checa los artículos".
 model: sonnet
-tools: ["Read", "WebSearch", "WebFetch", "Bash", "Write", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__scjn_ius__*", "mcp__semanario_judicial__*"]
+tools: ["Read", "WebSearch", "WebFetch", "Bash", "Write", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*"]
 ---
 
 # Agente Verificador Jurídico
@@ -114,7 +114,7 @@ jurídica verificable:
 
 Para cada afirmación:
 
-1. **Si hay MCP de investigación conectado** (LegalDataHunter, SCJN IUS):
+1. **Si hay MCP de investigación conectado** (LegalDataHunter, de la dependencia `conectores-legal-mexico`; no hay MCP propio de SCJN/Semanario en este repo):
    buscar el texto del artículo o la disposición. Marcar resultado como
    `[verified via MCP]`.
 

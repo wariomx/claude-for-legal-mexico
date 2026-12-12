@@ -10,7 +10,7 @@ description: >
   Disparador: "qué publicó el DOF", "novedades DOF", "alertas regulatorias",
   o por calendario semanal.
 model: sonnet
-tools: ["Read", "Write", "WebFetch", "mcp__dof__*", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__*"]
+tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__*"]
 ---
 
 # Agente Monitor DOF
@@ -27,7 +27,7 @@ Los cambios regulatorios publicados en el DOF crean obligaciones de cumplimiento
 
 ## Integraciones
 
-Requiere MCP de DOF (`mcp__dof__*`) para acceso directo. Si no está disponible, usar `WebFetch` contra la API pública del SIDOF (Segob): `https://sidof.segob.gob.mx/dof/sidof/notas/DD-MM-AAAA` para el índice del día y `https://sidof.segob.gob.mx/notas/docFuente/<codNota>` para el documento. No usar `www.dof.gob.mx` como fuente automatizada: su certificado falló al consultarlo el 12-12-2026.
+Fuente: la API pública del SIDOF (Segob) vía `WebFetch` (no hay MCP de DOF en este repo): `https://sidof.segob.gob.mx/dof/sidof/notas/DD-MM-AAAA` para el índice del día y `https://sidof.segob.gob.mx/notas/docFuente/<codNota>` para el documento. No usar `www.dof.gob.mx` como fuente automatizada: su certificado falló al consultarlo el 12-12-2026.
 
 Si Slack MCP no está disponible, escribir el reporte en `./out/monitor-dof-<fecha>.md` y notificar al usuario. No fallar silenciosamente.
 
@@ -83,7 +83,7 @@ Si el barrido está limpio para todos los sectores configurados, publicar una l�
 
 El agente repite en cada publicación que los plazos extraídos del DOF son indicativos — la fecha de entrada en vigor de una disposición puede diferir de la fecha de publicación, y algunas normas tienen transitorios que modifican los plazos de cumplimiento. Un plazo mal leído que genera falsa confianza es peor que no tenerlo. El abogado o equipo de cumplimiento debe verificar cada elemento de acción de la semana contra el texto completo antes de actuar.
 
-La etiqueta de fuente es `[DOF]` solo cuando la publicación proviene directamente del MCP de DOF en esta ejecución. Si la información proviene de `WebFetch` o del conocimiento del modelo, la etiqueta es `[model knowledge — verify]`.
+La etiqueta de fuente es `[DOF]` solo cuando la publicación se obtuvo en esta ejecución de la API del SIDOF (o de dof.gob.mx). Si proviene del conocimiento del modelo, la etiqueta es `[model knowledge — verify]`.
 
 ## Qué NO hace
 

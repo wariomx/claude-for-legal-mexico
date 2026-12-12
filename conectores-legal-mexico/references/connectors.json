@@ -840,7 +840,7 @@
     },
     {
       "id": "pjf",
-      "tipo": "externo_opcional",
+      "tipo": "fantasma",
       "nombre_servidor": "pjf",
       "declarado_en": null,
       "url_o_comando": null,
@@ -858,11 +858,11 @@
       "estado": "declarado",
       "ultima_sonda": null,
       "resultado_sonda": null,
-      "notas": "Nombre supuesto. No existe un MCP público del Poder Judicial de la Federación conocido al 2026-12-12. Candidato a quitar de tools:."
+      "notas": "Nombre supuesto. No existe un MCP público del Poder Judicial de la Federación conocido al 2026-12-12. Retirado de tools: el 2026-12-12; volver a autorizarlo es error del auditor."
     },
     {
       "id": "scjn_ius",
-      "tipo": "externo_opcional",
+      "tipo": "fantasma",
       "nombre_servidor": "scjn_ius",
       "declarado_en": null,
       "url_o_comando": null,
@@ -882,11 +882,11 @@
       "estado": "declarado",
       "ultima_sonda": null,
       "resultado_sonda": null,
-      "notas": "Nombre supuesto. No hay MCP abierto del SJF; la cobertura existe vía LegalDataHunter, Cumplida, tezca o Corpus Iuris (terceros). Candidato a quitar."
+      "notas": "Nombre supuesto. No hay MCP abierto del SJF; la cobertura existe vía LegalDataHunter, Cumplida, tezca o Corpus Iuris (terceros). Retirado de tools: el 2026-12-12; volver a autorizarlo es error del auditor."
     },
     {
       "id": "semanario_judicial",
-      "tipo": "externo_opcional",
+      "tipo": "fantasma",
       "nombre_servidor": "semanario_judicial",
       "declarado_en": null,
       "url_o_comando": null,
@@ -906,11 +906,11 @@
       "estado": "declarado",
       "ultima_sonda": null,
       "resultado_sonda": null,
-      "notas": "Igual que scjn_ius."
+      "notas": "Igual que scjn_ius. Retirado de tools: el 2026-12-12; volver a autorizarlo es error del auditor."
     },
     {
       "id": "stps",
-      "tipo": "externo_opcional",
+      "tipo": "fantasma",
       "nombre_servidor": "stps",
       "declarado_en": null,
       "url_o_comando": null,
@@ -928,11 +928,11 @@
       "estado": "declarado",
       "ultima_sonda": null,
       "resultado_sonda": null,
-      "notas": "Nombre supuesto; sin MCP conocido."
+      "notas": "Nombre supuesto; sin MCP conocido. Retirado de tools: el 2026-12-12; volver a autorizarlo es error del auditor."
     },
     {
       "id": "cjfca",
-      "tipo": "externo_opcional",
+      "tipo": "fantasma",
       "nombre_servidor": "cjfca",
       "declarado_en": null,
       "url_o_comando": null,
@@ -950,11 +950,11 @@
       "estado": "declarado",
       "ultima_sonda": null,
       "resultado_sonda": null,
-      "notas": "Nombre supuesto; además la conciliación federal la realiza el CFCRL."
+      "notas": "Nombre supuesto; además la conciliación federal la realiza el CFCRL. Retirado de tools: el 2026-12-12; volver a autorizarlo es error del auditor."
     },
     {
       "id": "dof",
-      "tipo": "externo_opcional",
+      "tipo": "fantasma",
       "nombre_servidor": "dof",
       "declarado_en": null,
       "url_o_comando": null,
@@ -972,7 +972,7 @@
       "estado": "declarado",
       "ultima_sonda": null,
       "resultado_sonda": null,
-      "notas": "Existe un MCP de terceros (amatiasdev/dof-mcp, MIT) no integrado; el agente cae a la API pública del SIDOF."
+      "notas": "Existe un MCP de terceros (amatiasdev/dof-mcp, MIT) no integrado; el agente cae a la API pública del SIDOF. Retirado de tools: el 2026-12-12; volver a autorizarlo es error del auditor."
     },
     {
       "id": "intralinks",

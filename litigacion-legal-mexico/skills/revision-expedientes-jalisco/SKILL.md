@@ -50,9 +50,12 @@ claude plugin configure conectores-legal-mexico@claude-for-legal-mexico
 antes de enviar la petición. Llamar `mcp__plugin_conectores-legal-mexico_CJJ__login()` explícitamente solo si
 se necesita renovar una sesión expirada.
 
-**Si el MCP CJJ no está disponible** (servidor no configurado), usar WebFetch
-directamente con el token desde las variables de entorno `CJJ_NILO_EMAIL`,
-`CJJ_NILO_PASSWORD`, `CJJ_NILO_PUBLIC_TOKEN`. Ver referencia de API abajo.
+**Si el MCP CJJ no está disponible** (credenciales no configuradas), no intentar
+el login por WebFetch: las credenciales viven en el `userConfig` del plugin
+(`cjj_email`, `cjj_password`, `cjj_public_token`) y solo las lee el servidor CJJ.
+Pedir al usuario que las configure con
+`/plugin configure conectores-legal-mexico@claude-for-legal-mexico` y, mientras
+tanto, usar solo el boletín público (`get_boletin`) o pedirle el expediente.
 
 ## Referencia de API: nilo.cjj.gob.mx
 
@@ -179,14 +182,11 @@ asuntos con jurisdicción Jalisco (state-level). El agente:
 Para expedientes ante tribunales federales (juzgados de distrito, tribunales
 colegiados, SCJN), NO usar las APIs del CJJ. Usar:
 
-- **LegalDataHunter MCP:** `mcp_legaldatahunter_search(query, country=["MX"],
-  namespace="case_law")` — 16M+ documentos indexados incluyendo ~354K de SCJN
-- **Datos Abiertos SCJN:** `https://datos.scjn.gob.mx/` — acceso público sin
-  API key
-- **Portal PJF / SCJN IUS / Semanario Judicial:** vía MCPs configurados en el
-  plugin
+- **LegalDataHunter** (conector de `conectores-legal-mexico`): `mcp__plugin_conectores-legal-mexico_LegalDataHunter__search` con filtro de país México y colección de jurisprudencia. Al 12-12-2026 el endpoint configurado no responde y el proveedor migró a OAuth: confirmar estado en `/conectores-legal-mexico:cold-start-interview` antes de prometer verificación.
+- **Semanario Judicial (consulta manual):** `https://sjf2.scjn.gob.mx/detalle/tesis/[registro_digital]` para construir el enlace de cita.
+- No hay en este repo un MCP del Portal PJF, SCJN IUS ni Semanario Judicial. Sin fuente conectada, pedir al usuario el expediente o la tesis y marcar `[verificar]`.
 
-**El token público (`$CJJ_NILO_PUBLIC_TOKEN`) es del CJJ (Jalisco, estatal), NO de la SCJN (federal).**
+**El token público (`cjj_public_token` del `userConfig`) es del CJJ (Jalisco, estatal), NO de la SCJN (federal).**
 
 ## Seguridad
 
