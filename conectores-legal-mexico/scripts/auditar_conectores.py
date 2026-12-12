@@ -30,7 +30,7 @@ PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = PLUGIN_ROOT.parent
 DEFAULT_REGISTRY = PLUGIN_ROOT / "references" / "connectors.json"
 MCP_REF_RE = re.compile(r"mcp__[A-Za-z0-9_*.\-]+?__[A-Za-z0-9_*]*")
-TIPOS = {"mcp_http", "mcp_stdio", "externo_opcional", "fantasma", "api_directa"}
+TIPOS = {"mcp_http", "mcp_stdio", "externo_opcional", "fantasma", "api_directa", "planeado"}
 ESTADOS = {"declarado", "configurable", "alcance_probado", "funcional_probado", "roto"}
 
 
@@ -76,6 +76,7 @@ def auditar(registry_path: Path, estricto: bool) -> tuple[list[str], list[str]]:
     prefijos_incluidos: dict[str, dict[str, Any]] = {}
     externos: dict[str, dict[str, Any]] = {}
     hosts_api: set[str] = set()
+    prefijos_planeados: dict[str, dict[str, Any]] = {}
 
     for e in entradas:
         cid = e.get("id")
@@ -103,6 +104,10 @@ def auditar(registry_path: Path, estricto: bool) -> tuple[list[str], list[str]]:
             prefijos_incluidos[esperado] = e
         elif tipo in {"externo_opcional", "fantasma"}:
             externos[e.get("nombre_servidor")] = e
+        elif tipo == "planeado":
+            # Aún no existe: no puede autorizarse en tools: ni declararse en .mcp.json.
+            if e.get("nombre_herramienta_prefijo"):
+                prefijos_planeados[e["nombre_herramienta_prefijo"]] = e
         elif tipo == "api_directa":
             if e.get("host"):
                 hosts_api.add(e["host"])
@@ -140,6 +145,9 @@ def auditar(registry_path: Path, estricto: bool) -> tuple[list[str], list[str]]:
                 errores.append(f"{rel}: comodín a mitad de nombre no documentado: {ref}")
                 continue
             if ref.startswith("mcp__plugin_"):
+                if any(ref.startswith(p) for p in prefijos_planeados):
+                    errores.append(f"{rel}: {ref} es un conector planeado que todavía no existe")
+                    continue
                 if not any(ref.startswith(p) for p in prefijos_incluidos):
                     errores.append(f"{rel}: {ref} no corresponde a ningún servidor incluido del registro")
                 continue

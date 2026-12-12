@@ -14,7 +14,8 @@
     "mcp_stdio": "MCP local incluido en el plugin.",
     "externo_opcional": "Nombre de MCP autorizado en tools: o citado en texto, que el plugin no incluye; solo funciona si el usuario conecta uno con ese nombre.",
     "fantasma": "Nombre citado solo para prohibir su uso.",
-    "api_directa": "API o sitio oficial consultado por WebFetch o web_fetch."
+    "api_directa": "API o sitio oficial consultado por WebFetch o web_fetch.",
+    "planeado": "Conector previsto que todavía no existe; no puede autorizarse en tools: ni declararse en .mcp.json."
   },
   "conectores": [
     {
@@ -1344,6 +1345,26 @@
       "ultima_sonda": "2026-12-12",
       "resultado_sonda": "https://dof.gob.mx (sin www): 200. https://www.dof.gob.mx: error de certificado (el nombre no coincide).",
       "notas": "Usar dof.gob.mx sin www o, mejor, la API del SIDOF."
+    },
+    {
+      "id": "leyes-mexico",
+      "tipo": "planeado",
+      "nombre_servidor": "leyes-mexico",
+      "declarado_en": null,
+      "url_o_comando": null,
+      "nombre_herramienta_prefijo": "mcp__plugin_conectores-legal-mexico_leyes-mexico__",
+      "autenticacion": "requerida (MCP remoto con autenticación o contrato de licencia)",
+      "user_config": [],
+      "usado_por": [],
+      "obligatorio": false,
+      "cookbook_compatible": true,
+      "datos_cliente_salen": null,
+      "proveedor": "Soft.Law (repo privado, licencia propietaria)",
+      "jurisdiccion_proveedor": "México",
+      "estado": "declarado",
+      "ultima_sonda": null,
+      "resultado_sonda": null,
+      "notas": "Planeado (fase 2 del proyecto leyes-mexico). Repo PRIVADO con licencia PROPIETARIA de Soft.Law: no es fuente abierta ni gratuita, y los usuarios del plugin AGPL no pueden clonarlo; el acceso para terceros será por MCP remoto autenticado o por contrato. Fuente única oficial: Cámara de Diputados (LeyesBiblio) y DOF/SIDOF; los textos legales son de dominio público (LFDA art. 14 fr. VIII), lo propietario es el software, la compilación y los metadatos. Alcance: legislación federal (sin tesis ni jurisprudencia). Herramientas previstas, no fijadas: obtener_articulo(ley, articulo, fecha?), buscar(texto, ley?, limite?), obtener_institucion(siglas), listar_ordenamientos(materia?, estado?). El CI mensual de normas-citadas.json necesitará un token de lectura del repo privado como secreto; sin él debe fallar de forma explícita."
     }
   ]
 }
