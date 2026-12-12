@@ -1,6 +1,6 @@
 {
   "name": "regulatorio-legal-mexico",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Monitorea el entorno regulatorio federal mexicano — Comisión Nacional Antimonopolio, CNBV, COFEPRIS, Comisión Reguladora de Telecomunicaciones, regulador energético y CONAMER — extrae cambios del DOF relevantes para tu sector, triaja nuevas reglas contra la política interna, redacta comentarios a consultas públicas y respuestas a requerimientos de reguladores, y da seguimiento a brechas de cumplimiento y plazos de respuesta. Incluye agente monitor-dof para vigilancia semanal del DOF.",
   "author": {
     "name": "Softlaw S.A. de C.V."
