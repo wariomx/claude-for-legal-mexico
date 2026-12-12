@@ -1,75 +1,97 @@
-# Quick Start
+# Inicio rápido
 
-**60 seconds.** This gets you to using your plugins.
+**60 segundos.** Esto te deja usando tus plugins de derecho mexicano.
 
-## Install in Claude Cowork
-1. [Install Claude Desktop](https://claude.com/download)
-2. Get access to Claude Cowork
-3. Follow the instructions in the video below:
+## Instalar en Claude Cowork
+
+1. [Instala Claude Desktop](https://claude.com/download)
+2. Obtén acceso a Claude Cowork
+3. Sigue las instrucciones del video (muestra los plugins originales en inglés; el proceso es el mismo para los plugins de México):
 
 https://github.com/user-attachments/assets/51394f0a-5277-4fe2-b81c-5c5e9ac876b5
 
-## Install in Claude Code
+## Instalar en Claude Code
 
-1. **Open Claude Code** (in your terminal) or **Claude Cowork** (the desktop app). Not sure which you have? If you have a terminal window open with Claude in it, that's Claude Code.
+1. **Abre Claude Code** (en tu terminal) o **Claude Cowork** (la aplicación de escritorio). ¿No sabes cuál tienes? Si tienes una ventana de terminal con Claude adentro, es Claude Code.
 
-2. **Add the marketplace.** In Claude Code, type `/plugin marketplace add ` (with a space at the end), then **drag the unzipped `claude-for-legal` folder onto the terminal window** — it'll fill in the path. Then press Enter.
+2. **Agrega el marketplace.** En Claude Code escribe `/plugin marketplace add ` (con un espacio al final), luego **arrastra la carpeta descomprimida `claude-for-legal-mexico` a la ventana de la terminal** — se llenará la ruta. Presiona Enter.
 
-   (Or type the full path: `/plugin marketplace add /Users/you/Desktop/claude-for-legal`)
+   (O escribe la ruta completa: `/plugin marketplace add /Users/tu-usuario/Desktop/claude-for-legal-mexico`)
 
-3. **Install your plugin.** Pick the one that matches your work from the table below, then:
+   El marketplace debe quedar registrado como **`claude-for-legal-mexico`**. El nombre `claude-for-legal` está reservado para el marketplace oficial de Anthropic y Claude Code rechaza una carpeta local con ese nombre.
+
+3. **Instala tu plugin.** Elige el que corresponde a tu práctica en la tabla de abajo:
    ```
-   /plugin install privacy-legal@claude-for-legal-mexico
+   /plugin install litigacion-legal-mexico@claude-for-legal-mexico
    ```
+   `conectores-legal-mexico` se instala automáticamente como dependencia de cualquier plugin de México.
 
-4. **⚠️ Restart Claude Code.** Close and reopen. This step is not optional — the plugin isn't live until you restart.
+4. **⚠️ Reinicia Claude Code.** Ciérralo y vuelve a abrirlo. Este paso no es opcional — el plugin no está activo hasta que reinicias.
 
-5. **Run setup.** Takes 2 minutes (quick start) or 10-15 minutes (full).
+5. **Configura los conectores.** Sin una fuente de investigación, toda cita se marca como no verificada.
+   Dentro de Claude Code:
    ```
-   /privacy-legal:cold-start-interview
+   /plugin configure conectores-legal-mexico@claude-for-legal-mexico
    ```
+   O desde la terminal: corre el comando, pega un objeto JSON con los valores y termina con Ctrl-D (así la clave no queda en el historial del shell):
+   ```
+   claude plugin configure conectores-legal-mexico@claude-for-legal-mexico --values-stdin
+   {"legaldatahunter_api_key": "sk-..."}
+   ```
+   Para ver qué valores faltan: `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico`.
 
-6. **Connect a research tool.** Citations are flagged unverified without one. In Cowork: Settings → Connectors → add CourtListener. In Claude Code: the plugin already lists the research MCP in its config; you'll be prompted to authorize it the first time a skill needs it.
+   Son cuatro valores, todos opcionales:
+   - `legaldatahunter_api_key` — búsqueda en SCJN, Semanario Judicial, DOF, IMPI, SAT y legislación federal y estatal. Obtén tu clave en [legaldatahunter.com](https://legaldatahunter.com).
+   - `cjj_email`, `cjj_password`, `cjj_public_token` — solo si litigas en Jalisco (Portal Ciudadano del Consejo de la Judicatura).
 
-## Install user-scoped, not project-scoped
+   Las claves se guardan en el llavero del sistema, no en archivos ni en variables de entorno.
 
-When you run `/plugin install`, you may be asked whether to install for this project only or for all projects (user scope). **Pick user scope.**
+6. **Corre la configuración.** Toma ~5 minutos (rápida) o ~20 minutos (completa).
+   ```
+   /conectores-legal-mexico:setup-completo
+   ```
+   Pregunta empresa, industria y jurisdicción una sola vez y configura los plugins en secuencia. Si solo instalaste uno, puedes correr su propia entrevista: `/<plugin>:cold-start-interview`.
 
-It's counterintuitive: project scope feels safer. But project scope blocks the plugin from reading files outside the project folder — your outlines in Downloads, your contract in Documents, your client file in Dropbox. Most skills need to read your files. User scope doesn't give the plugin any extra access to your files — the plugin can only read files you explicitly point it at or that are in the current directory. It just means the plugin works from any folder instead of one.
+## Instala con alcance de usuario, no de proyecto
 
-If you already installed project-scoped and want to switch: `/plugin uninstall <plugin>`, then `/plugin install <plugin>@claude-for-legal-mexico` from your home directory.
+Al correr `/plugin install`, puede preguntarte si instalar solo para este proyecto o para todos los proyectos (alcance de usuario). **Elige alcance de usuario.**
 
-## Which plugin is for me?
+Parece contraintuitivo: el alcance de proyecto se siente más seguro. Pero impide que el plugin lea archivos fuera de la carpeta del proyecto — tus apuntes en Descargas, tu contrato en Documentos, el expediente del cliente en Dropbox. La mayoría de las skills necesitan leer tus archivos. El alcance de usuario no le da al plugin acceso adicional: solo puede leer los archivos que le señalas o que están en la carpeta actual. Simplemente funciona desde cualquier carpeta en lugar de una sola.
 
-| You are a… | Install… | First command |
+Si ya instalaste con alcance de proyecto y quieres cambiar: `/plugin uninstall <plugin>`, luego `/plugin install <plugin>@claude-for-legal-mexico` desde tu carpeta de inicio.
+
+## ¿Qué plugin es para mí?
+
+| Eres… | Instala… | Primer comando |
 |---|---|---|
-| Privacy lawyer / DPO | `privacy-legal` | `/privacy-legal:use-case-triage` |
-| Commercial / contracts lawyer | `commercial-legal` | `/commercial-legal:review` |
-| Corporate / M&A lawyer | `corporate-legal` | `/corporate-legal:diligence-issue-extraction` |
-| Employment lawyer / HR counsel | `employment-legal` | `/employment-legal:wage-hour-qa` |
-| Product counsel | `product-legal` | `/product-legal:is-this-a-problem` |
-| IP lawyer / patent agent | `ip-legal` | `/ip-legal:clearance` |
-| Litigator (in-house or firm) | `litigation-legal` | `/litigation-legal:matter-intake` |
-| Regulatory / compliance counsel | `regulatory-legal` | `/regulatory-legal:reg-feed-watcher` |
-| AI governance lead | `ai-governance-legal` | `/ai-governance-legal:use-case-triage` |
-| Clinic supervisor (law school) | `legal-clinic` | `/legal-clinic:cold-start-interview` |
-| Law student | `law-student` | `/law-student:cold-start-interview` |
-| Legal ops / looking for skills | `legal-builder-hub` | `/legal-builder-hub:registry-browser` |
+| Abogado(a) corporativo / F&A | `corporativo-legal-mexico` | `/corporativo-legal-mexico:revision-contratos` |
+| Abogado(a) civil / inmobiliario | `civil-legal-mexico` | `/civil-legal-mexico:revision-arrendamiento` |
+| Litigante (despacho o jurídico interno) | `litigacion-legal-mexico` | `/litigacion-legal-mexico:matter-intake` |
+| Abogado(a) laboral / RR. HH. | `laboral-legal-mexico` | `/laboral-legal-mexico:termination-risk` |
+| Abogado(a) de privacidad / oficial de datos | `privacidad-legal-mexico` | `/privacidad-legal-mexico:aviso-privacidad` |
+| Abogado(a) de propiedad intelectual | `propiedad-intelectual-legal-mexico` | `/propiedad-intelectual-legal-mexico:clearance` |
+| Abogado(a) regulatorio / cumplimiento | `regulatorio-legal-mexico` | `/regulatorio-legal-mexico:dof-digest` |
+| Abogado(a) fiscal | `fiscal-legal-mexico` | `/fiscal-legal-mexico:sat-discrepancy` |
+| Abogado(a) de seguros y fianzas | `seguros-legal-mexico` | `/seguros-legal-mexico:poliza-review` |
+| Responsable de gobernanza de IA | `ia-governanza-legal-mexico` | `/ia-governanza-legal-mexico:use-case-triage` |
 
-## What you're installing
+El marketplace también incluye los plugins originales en inglés para derecho estadounidense (`commercial-legal`, `privacy-legal`, `product-legal`, `regulatory-legal`, `ai-governance-legal`, `law-student`, `legal-clinic`, `legal-builder-hub`). Ver [README.md](README.md).
 
-Each plugin learns your playbook through a setup interview, writes it to a practice profile file (`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`), and every skill reads from it. The profile is yours — edit it, re-run setup, or tell a skill to update it.
+## Qué estás instalando
 
-**Every output is a draft for attorney review.** The plugins flag what they're unsure about, mark citations by source, and gate anything irreversible. A lawyer reviews, verifies, and takes responsibility. They make that review faster; they don't replace it.
+Cada plugin aprende tu forma de trabajar mediante una entrevista de configuración, la guarda en un perfil de práctica (`~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`), y todas sus skills lo leen. El perfil es tuyo — edítalo, vuelve a correr la configuración, o pídele a una skill que lo actualice con `/<plugin>:customize`.
 
-## What's in the box
+**Toda salida es un borrador para revisión del abogado.** Los plugins señalan lo que no saben con certeza, marcan la fuente de cada cita (ley, artículo, fracción; tesis con Registro Digital) y piden confirmación antes de cualquier acción irreversible. Un abogado revisa, verifica y asume la responsabilidad. Los plugins hacen esa revisión más rápida; no la reemplazan.
 
-12 practice-area plugins, 5 managed-agent cookbooks, 16+ connectors. The full reference is in [README.md](README.md).
+## Qué incluye
 
-## Stuck?
+10 plugins de práctica para derecho mexicano, un plugin de conectores compartidos (LegalDataHunter, CJJ, Slack, Google Drive, Box, iManage y otros) y cookbooks de agentes gestionados. La referencia completa está en [README.md](README.md).
 
-- **"Command not found"** after install → you forgot step 4. Restart Claude Code.
-- **"Run setup first"** → run `/<plugin>:cold-start-interview` before any other command.
-- **Citations flagged `[verify]`** → connect a research tool (step 6). Without one, every cite is from training data, not a current database.
-- **"I can't read [file]"** → most often this means the plugin is project-scoped and the file is outside the project folder. See "Install user-scoped, not project-scoped" above — reinstall user-scoped or move the file into the project folder.
-- **The plugin doesn't do X** → run `/legal-builder-hub:related-skills-surfacer` to find a better match, or check the plugin's README for "What this plugin does not do."
+## ¿Atorado?
+
+- **"Command not found" (comando no encontrado)** después de instalar → te saltaste el paso 4. Reinicia Claude Code.
+- **"Corre la configuración primero"** → corre `/<plugin>:cold-start-interview` o `/conectores-legal-mexico:setup-completo` antes de cualquier otro comando.
+- **Error de origen no confiable al agregar el marketplace** → lo registraste como `claude-for-legal`. Quítalo con `/plugin marketplace remove claude-for-legal` y agrégalo de nuevo desde la carpeta `claude-for-legal-mexico`.
+- **Citas marcadas `[verify]` o `[verificar]`** → configura LegalDataHunter (paso 5). Sin él, cada cita proviene de los datos de entrenamiento, no de una base actualizada. Verifica siempre contra el Semanario Judicial y el DOF.
+- **"No puedo leer [archivo]"** → casi siempre significa que el plugin tiene alcance de proyecto y el archivo está fuera de la carpeta. Ver "Instala con alcance de usuario" arriba.
+- **El plugin no hace X** → revisa el README del plugin para ver sus skills, o prueba otro plugin de la tabla de arriba.
