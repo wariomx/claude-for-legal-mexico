@@ -8,7 +8,7 @@ description: >
   "nuevas actuaciones", "revision de expedientes", "que vence", "estado de
   expedientes", o por calendario.
 model: sonnet
-tools: ["Read", "Write", "WebFetch", "mcp__CJJ__*", "mcp__pjf__*", "mcp__scjn_ius__*", "mcp__semanario_judicial__*", "mcp__legaldatahunter__*", "mcp__*__slack_send_message"]
+tools: ["Read", "Write", "WebFetch", "mcp__plugin_conectores-legal-mexico_CJJ__*", "mcp__pjf__*", "mcp__scjn_ius__*", "mcp__semanario_judicial__*", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__plugin_conectores-legal-mexico_Slack__*"]
 ---
 
 # Agente Vigilante de Expedientes
@@ -45,15 +45,15 @@ Las herramientas del Poder Judicial (Portal PJF, SCJN IUS, Semanario Judicial) t
    **Tribunales estatales — Jalisco (CJJ):**
    Via el servidor MCP `CJJ` (incluido en `conectores-legal-mexico`). Dos herramientas:
 
-   a) **Boletin publico (sin auth):** `mcp__CJJ__get_boletin(judged, date)`
+   a) **Boletin publico (sin auth):** `mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged, date)`
       - Juzgados mercantiles ZMG: M01-M07, M09-M10, OM01-OM09 (18 juzgados)
       - Devuelve: EXP, CVE_JUZ, FCH_ACU, BOLETIN, DESCRIP, act_names, dem_names, TIPO, NOTIFICACI
       - Usar para deteccion rapida de nuevas actuaciones por nombre de parte
       - Logica compartida con `/litigacion-legal-mexico:boletin-monitor`
 
-   b) **Portal Ciudadano CJJ (auth via Nilo):** `mcp__CJJ__fetch(method, path)` / `mcp__CJJ__login()`
+   b) **Portal Ciudadano CJJ (auth via Nilo):** `mcp__plugin_conectores-legal-mexico_CJJ__fetch(method, path)` / `mcp__plugin_conectores-legal-mexico_CJJ__login()`
       - El MCP gestiona credenciales y JWT automaticamente
-      - Auto-login: `mcp__CJJ__fetch` autentica antes de la primera peticion autenticada
+      - Auto-login: `mcp__plugin_conectores-legal-mexico_CJJ__fetch` autentica antes de la primera peticion autenticada
       - Si las credenciales no estan configuradas, el MCP retorna error — usar solo boletin publico
         y anotar en el reporte: "Acceso autenticado CJJ no disponible — solo boletin publico consultado"
       - Logica compartida con `/litigacion-legal-mexico:revision-expedientes-jalisco`

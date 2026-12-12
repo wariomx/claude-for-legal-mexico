@@ -47,7 +47,7 @@ Si se invoca con `--local`:
 LegalDataHunter es la fuente primaria de jurisprudencia (SCJN), tesis, DOF, legislación federal y estatal, y resoluciones IMPI/INDAUTOR. La mayoría de los skills de investigación lo usan.
 
 **Verificar si la API key ya está configurada:**
-- Si `user_config.legaldatahunter_api_key` existe: intentar una búsqueda de prueba (`mcp__LegalDataHunter__search` o equivalente con query "prueba"). Si responde → ✓. Si falla → ✗ con el error.
+- Si `user_config.legaldatahunter_api_key` existe: intentar una búsqueda de prueba (`mcp__plugin_conectores-legal-mexico_LegalDataHunter__search` o equivalente con query "prueba"). Si responde → ✓. Si falla → ✗ con el error.
 - Si no existe: indicar cómo obtenerla y cómo configurarla.
 
 **Si no está configurada o falla:**
@@ -73,7 +73,7 @@ Al terminar setup-cjj, continuar con el Paso 3.
 
 ## Paso 3: MXLegal (STJJ)
 
-El servidor MXLegal no requiere auth. Intentar `mcp__MXLegal__search_stjj` con `page=1`. Si regresa datos de tocas → ✓. Si falla → ✗ (problema de red o del servidor STJJ).
+El servidor MXLegal no requiere auth. Intentar `mcp__plugin_conectores-legal-mexico_MXLegal__search_stjj` con `page=1`. Si regresa datos de tocas → ✓. Si falla → ✗ (problema de red o del servidor STJJ).
 
 Este es un servidor stdio local — si falla, el problema más probable es que Node.js no está instalado o la ruta del servidor es incorrecta. Reportar el error exacto.
 

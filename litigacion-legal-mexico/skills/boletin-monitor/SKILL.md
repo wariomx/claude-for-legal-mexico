@@ -40,7 +40,7 @@ del Portal del PJF.
 
 ## Herramienta MCP
 
-Usar `mcp__CJJ__get_boletin(judged, date)` del servidor MCP `CJJ`
+Usar `mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged, date)` del servidor MCP `CJJ`
 (incluido en `conectores-legal-mexico`). No requiere autenticación.
 
 **Respaldo directo** (si el MCP CJJ no está disponible): WebFetch al
@@ -92,7 +92,7 @@ Obtener del usuario:
 ### Paso 2 — Consulta
 
 Para cada juzgado × fecha:
-1. Llamar `mcp__CJJ__get_boletin(judged="{código}", date="{fecha}")`
+1. Llamar `mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged="{código}", date="{fecha}")`
 2. Filtrar registros donde `act_names` o `dem_names` contengan el nombre
    buscado (búsqueda case-insensitive, matching parcial, tolerante a diacríticos)
 3. Acumular matches

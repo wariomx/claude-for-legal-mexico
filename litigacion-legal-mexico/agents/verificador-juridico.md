@@ -8,7 +8,7 @@ description: >
   LGSM) y señala discrepancias. Disparador: "verifica", "revisa plazos",
   "auditoría jurídica", "QA legal", "checa los artículos".
 model: sonnet
-tools: ["Read", "WebSearch", "WebFetch", "Bash", "Write", "mcp__legaldatahunter__*", "mcp__scjn_ius__*", "mcp__semanario_judicial__*"]
+tools: ["Read", "WebSearch", "WebFetch", "Bash", "Write", "mcp__plugin_conectores-legal-mexico_LegalDataHunter__*", "mcp__scjn_ius__*", "mcp__semanario_judicial__*"]
 ---
 
 # Agente Verificador Jurídico

@@ -50,7 +50,7 @@ El boletín no requiere credenciales — usa un endpoint distinto (`api.cjj.gob.
 Llamar:
 
 ```
-mcp__CJJ__get_boletin(judged="M01", date="<fecha de hoy en formato YYYY-MM-DD>")
+mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged="M01", date="<fecha de hoy en formato YYYY-MM-DD>")
 ```
 
 **Resultado:**
@@ -100,7 +100,7 @@ Si el usuario no tiene cuenta en nilo.cjj.gob.mx aún:
 Llamar:
 
 ```
-mcp__CJJ__get_user_status()
+mcp__plugin_conectores-legal-mexico_CJJ__get_user_status()
 ```
 
 **Resultado:**
@@ -136,7 +136,7 @@ Si el usuario pospone: marcar `⚪` Portal Ciudadano en CLAUDE.md con nota "pend
 Llamar:
 
 ```
-mcp__CJJ__login()
+mcp__plugin_conectores-legal-mexico_CJJ__login()
 ```
 
 **Resultado:**

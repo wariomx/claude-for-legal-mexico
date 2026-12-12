@@ -6,7 +6,7 @@ description: >
   coincidan con categorías de alta prioridad. Disparador: "qué hay nuevo en el
   data room", "actualizaciones del VDR", o por calendario.
 model: sonnet
-tools: ["Read", "Write", "mcp__box__*", "mcp__intralinks__*", "mcp__datasite__*", "mcp__*__slack_send_message"]
+tools: ["Read", "Write", "mcp__plugin_conectores-legal-mexico_Box__*", "mcp__intralinks__*", "mcp__datasite__*", "mcp__plugin_conectores-legal-mexico_Slack__*"]
 ---
 
 # Agente Vigilante de Data Room

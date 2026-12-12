@@ -38,16 +38,16 @@ claude plugin configure conectores-legal-mexico@claude-for-legal-mexico
 
 | Herramienta | Auth | Descripción |
 |---|---|---|
-| `mcp__CJJ__get_boletin(judged, date)` | Ninguna | Boletín público — juzgados mercantiles ZMG |
-| `mcp__CJJ__login()` | — | Autentica y almacena JWT en sesión |
-| `mcp__CJJ__get_all_matters()` | Token público | Catálogo de 7 materias judiciales |
-| `mcp__CJJ__get_municipalities()` | Token público | 125 municipios de Jalisco |
-| `mcp__CJJ__get_judicial_parties()` | Token público | 54 partidos judiciales |
-| `mcp__CJJ__get_user_status()` | Token público | Estado del sistema Nilo |
-| `mcp__CJJ__fetch(method, path, body?)` | JWT (auto) | Petición autenticada a cualquier endpoint |
+| `mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged, date)` | Ninguna | Boletín público — juzgados mercantiles ZMG |
+| `mcp__plugin_conectores-legal-mexico_CJJ__login()` | — | Autentica y almacena JWT en sesión |
+| `mcp__plugin_conectores-legal-mexico_CJJ__get_all_matters()` | Token público | Catálogo de 7 materias judiciales |
+| `mcp__plugin_conectores-legal-mexico_CJJ__get_municipalities()` | Token público | 125 municipios de Jalisco |
+| `mcp__plugin_conectores-legal-mexico_CJJ__get_judicial_parties()` | Token público | 54 partidos judiciales |
+| `mcp__plugin_conectores-legal-mexico_CJJ__get_user_status()` | Token público | Estado del sistema Nilo |
+| `mcp__plugin_conectores-legal-mexico_CJJ__fetch(method, path, body?)` | JWT (auto) | Petición autenticada a cualquier endpoint |
 
-`mcp__CJJ__fetch` auto-autentica: si no hay JWT activo, hace login automáticamente
-antes de enviar la petición. Llamar `mcp__CJJ__login()` explícitamente solo si
+`mcp__plugin_conectores-legal-mexico_CJJ__fetch` auto-autentica: si no hay JWT activo, hace login automáticamente
+antes de enviar la petición. Llamar `mcp__plugin_conectores-legal-mexico_CJJ__login()` explícitamente solo si
 se necesita renovar una sesión expirada.
 
 **Si el MCP CJJ no está disponible** (servidor no configurado), usar WebFetch
@@ -84,7 +84,7 @@ Endpoints de catálogo (para consulta directa vía WebFetch como respaldo):
 
 ### Paso 1 — Autenticación
 
-1. Verificar que el MCP `CJJ` está disponible intentando `mcp__CJJ__get_user_status()`
+1. Verificar que el MCP `CJJ` está disponible intentando `mcp__plugin_conectores-legal-mexico_CJJ__get_user_status()`
 2. Si el MCP está disponible, la autenticación es automática — continuar al Paso 2
 3. Si no está disponible: informar al usuario que configure el plugin con
    `claude plugin configure conectores-legal-mexico@claude-for-legal-mexico`
@@ -96,24 +96,24 @@ Según la solicitud del usuario:
 
 **Modo A — Consulta de expediente específico:**
 - El usuario proporciona número de expediente y juzgado
-- Usar `mcp__CJJ__fetch("GET", "/expedientes/{id}")` o el endpoint equivalente
+- Usar `mcp__plugin_conectores-legal-mexico_CJJ__fetch("GET", "/expedientes/{id}")` o el endpoint equivalente
 - Consultar actuaciones, acuerdos, autos y estado
 
 **Modo B — Búsqueda por parte:**
 - El usuario proporciona nombre de persona o empresa
-- Usar `mcp__CJJ__fetch("GET", "/expedientes/search?party_name={nombre}")` o endpoint equivalente
+- Usar `mcp__plugin_conectores-legal-mexico_CJJ__fetch("GET", "/expedientes/search?party_name={nombre}")` o endpoint equivalente
 - Complementar con búsqueda en boletín público:
-  `mcp__CJJ__get_boletin(judged, date)` para cada juzgado mercantil ZMG
+  `mcp__plugin_conectores-legal-mexico_CJJ__get_boletin(judged, date)` para cada juzgado mercantil ZMG
 
 **Modo C — Consulta de catálogos:**
-- `mcp__CJJ__get_all_matters()` — 7 materias judiciales
-- `mcp__CJJ__get_municipalities()` — 125 municipios de Jalisco
-- `mcp__CJJ__get_judicial_parties()` — 54 partidos judiciales
+- `mcp__plugin_conectores-legal-mexico_CJJ__get_all_matters()` — 7 materias judiciales
+- `mcp__plugin_conectores-legal-mexico_CJJ__get_municipalities()` — 125 municipios de Jalisco
+- `mcp__plugin_conectores-legal-mexico_CJJ__get_judicial_parties()` — 54 partidos judiciales
 - Útil para validar jurisdicción y competencia antes de demandar
 
 **Modo D — Monitoreo de expediente existente:**
 - El expediente ya está en `_log.yaml` del portafolio
-- Usar `mcp__CJJ__fetch("GET", "/expedientes/{id}/actuaciones")` para nuevas actuaciones
+- Usar `mcp__plugin_conectores-legal-mexico_CJJ__fetch("GET", "/expedientes/{id}/actuaciones")` para nuevas actuaciones
 - Actualizar `history.md` del asunto
 
 ### Paso 3 — Consulta y procesamiento
