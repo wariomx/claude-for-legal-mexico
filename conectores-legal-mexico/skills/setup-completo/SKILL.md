@@ -186,6 +186,7 @@ Cuando se invoca con `--check-integrations`:
 > | Integración | Conectores | Corp. | Civil | Lit. | PI | Laboral | Privacidad | Regulatorio | Fiscal | Seguros | IA |
 > |---|---|---|---|---|---|---|---|---|---|---|---|
 > | LegalDataHunter | [✓/✗/⚪] | ... | [✓/✗/⚪] | | | | | | | | |
+> | ContextLex MX | [✓/✗/⚪] | — | — | — | — | — | — | — | — | — | — |
 > | CJJ Boletín | [✓/✗/⚪] | — | [✓/✗/⚪] | [✓/✗/⚪] | — | — | — | — | — | — | — |
 > | MXLegal (STJJ) | [✓/✗/⚪] | — | — | [✓/✗/⚪] | — | — | — | — | — | — | — |
 > | Solve Intelligence | [✓/✗/⚪] | — | — | — | [✓/✗/⚪] | — | — | — | — | — | — |

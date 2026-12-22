@@ -45,6 +45,12 @@
       "title": "LegalDataHunter",
       "description": "Búsqueda agregada de documentos jurídicos mexicanos — 16M+ documentos de SCJN, DOF, OrdenJuridicoEstatal, SAT, IMPI, INDAUTOR y más. Jurisprudencia, tesis aisladas, legislación federal y estatal, resoluciones administrativas."
     },
+    "ContextLex": {
+      "type": "http",
+      "url": "https://contextlexmx.asteroitt.com/mcp",
+      "title": "ContextLex MX",
+      "description": "Legislación mexicana versionada (federal y de las 32 entidades) con procedencia oficial: artículo vigente a una fecha, comparación de versiones, avisos del DOF, validación de citas y tesis del Semanario Judicial de la Federación. Solo lectura."
+    },
     "Solve Intelligence": {
       "type": "http",
       "url": "https://api.solveintelligence.com/mcp/",

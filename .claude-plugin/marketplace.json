@@ -28,7 +28,7 @@
       "name": "conectores-legal-mexico",
       "displayName": "Conectores Legal México",
       "source": "./conectores-legal-mexico",
-      "description": "Conectores MCP compartidos para los plugins de derecho mexicano — LegalDataHunter, Solve Intelligence, Slack, Google Drive, Box, iManage, TopCounsel, Definely y CJJ (Poder Judicial de Jalisco).",
+      "description": "Conectores MCP compartidos para los plugins de derecho mexicano — LegalDataHunter, ContextLex MX, Solve Intelligence, Slack, Google Drive, Box, iManage, TopCounsel, Definely y CJJ (Poder Judicial de Jalisco).",
       "author": {
         "name": "Softlaw S.A. de C.V."
       }
