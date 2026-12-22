@@ -23,9 +23,9 @@
       "tipo": "mcp_http",
       "nombre_servidor": "LegalDataHunter",
       "declarado_en": "conectores-legal-mexico/.mcp.json",
-      "url_o_comando": "https://api.legaldatahunter.com/mcp/v1",
+      "url_o_comando": "https://legaldatahunter.com/mcp",
       "nombre_herramienta_prefijo": "mcp__plugin_conectores-legal-mexico_LegalDataHunter__",
-      "autenticacion": "bearer_user_config (el repo); el proveedor hoy declara oauth2",
+      "autenticacion": "bearer_user_config (clave API aceptada por el proveedor); el proveedor también anuncia oauth2",
       "user_config": [
         "legaldatahunter_api_key"
       ],
@@ -43,10 +43,53 @@
       "datos_cliente_salen": true,
       "proveedor": "Legal Data Hunter",
       "jurisdiccion_proveedor": "desconocida (hosting Vercel/Cloudflare) [inferido]",
-      "estado": "roto",
-      "ultima_sonda": "2026-12-12",
-      "resultado_sonda": "GET y POST initialize a la URL del repo: 404 DEPLOYMENT_NOT_FOUND (Vercel). El manifiesto del proveedor (https://legaldatahunter.com/.well-known/mcp.json, v1.0.5) declara https://legaldatahunter.com/mcp, streamable-http, auth oauth2; ese endpoint responde 401 \"Authentication required\".",
-      "notas": "Fuente principal de verificación de citas de los plugins -mexico. Herramientas declaradas por el proveedor: search, get_document, resolve_reference, discover_countries, discover_sources, get_filters, report_source_issue. Acción: cambiar URL y revisar si la clave de userConfig sigue sirviendo o si pasa a OAuth."
+      "estado": "funcional_probado",
+      "ultima_sonda": "2026-12-22",
+      "resultado_sonda": "2026-12-22: initialize con Authorization Bearer y clave API → 200 (servidor 1.30.0); tools/list, discover_sources(MX) y search en case_law y legislation devolvieron datos mexicanos. Sonda directa por HTTP; falta probarlo cargado desde el plugin. El host anterior, api.legaldatahunter.com, tiene el certificado vencido.",
+      "notas": "Fuente principal de verificación de citas de los plugins -mexico. Herramientas declaradas por el proveedor: search, get_document, resolve_reference, discover_countries, discover_sources, get_filters, report_source_issue."
+    },
+    {
+      "id": "contextlex",
+      "tipo": "mcp_http",
+      "nombre_servidor": "ContextLex",
+      "declarado_en": "conectores-legal-mexico/.mcp.json",
+      "url_o_comando": "https://contextlexmx.asteroitt.com/mcp",
+      "nombre_herramienta_prefijo": "mcp__plugin_conectores-legal-mexico_ContextLex__",
+      "autenticacion": "oauth2 con cuenta propia del usuario (alta en https://contextlexmx.asteroitt.com/); scope legislation:read",
+      "user_config": [],
+      "usado_por": [],
+      "obligatorio": false,
+      "cookbook_compatible": null,
+      "datos_cliente_salen": true,
+      "proveedor": "ContextLex MX (contextlexmx.asteroitt.com) — tercero; lo opera un abogado conocido del equipo Soft.Law, no Soft.Law",
+      "jurisdiccion_proveedor": "desconocida [verificar]",
+      "estado": "alcance_probado",
+      "ultima_sonda": "2026-12-19",
+      "resultado_sonda": "2026-12-18: POST initialize sin credenciales → 401 invalid_api_key con WWW-Authenticate Bearer (resource_metadata, scope legislation:read). 2026-12-19: vía la integración de claude.ai, resolve_instrument('LFPDPPP') devolvió /akn/mx/act/ley/2025-03-20/lfpdppp, verification.status=verified. El 18-12 list_coverage falló repetidas veces (database_busy) y list_provisions dio 422 con una referencia al CFF. La consulta exitosa fue por la integración de claude.ai, no por el servidor del plugin: falta probar el login OAuth de /mcp (el 401 dice invalid_api_key; no se sabe si admite registro dinámico de clientes) más una llamada con el nombre ContextLex antes de marcarlo funcional_probado.",
+      "notas": "Solo lectura. Herramientas: resolve_instrument, list_provisions, get_provision, search_legislation, validate_citation, review_foundations, compare_versions, list_changes, list_dof_notices, list_coverage, get_coverage_report, search_jurisprudence, get_jurisprudence. review_foundations recibe el texto de contratos o escritos (el proveedor dice que no lo guarda): por eso datos_cliente_salen=true. Aún no lo autoriza ninguna skill ni agente en tools:. Complementa, no sustituye, a leyes-mexico (planeado). Regla de privacidad en la plantilla CLAUDE.md y el README: no enviar documentos del cliente a review_foundations sin consentimiento expreso. Pendiente de confirmar con el proveedor: registro abierto o por invitación, costo, si emite API keys (necesarias para cookbooks), si el OAuth admite registro dinámico de clientes (login desde /mcp de Claude Code), jurisdicción y conservación del texto enviado a review_foundations, y permiso para recomendarlo en el plugin AGPL."
+    },
+    {
+      "id": "contextlex-claude-ai",
+      "tipo": "externo_opcional",
+      "nombre_servidor": "claude_ai_ContextLex_MX",
+      "declarado_en": null,
+      "url_o_comando": "https://contextlexmx.asteroitt.com/mcp",
+      "nombre_herramienta_prefijo": "mcp__claude_ai_ContextLex_MX__",
+      "autenticacion": "oauth2 con cuenta propia, autorizado como conector en la cuenta de claude.ai del usuario",
+      "user_config": [],
+      "usado_por": [
+        "conectores-legal-mexico/CLAUDE.md",
+        "conectores-legal-mexico/skills/cold-start-interview/SKILL.md"
+      ],
+      "obligatorio": false,
+      "cookbook_compatible": false,
+      "datos_cliente_salen": true,
+      "proveedor": "ContextLex MX (contextlexmx.asteroitt.com) — tercero",
+      "jurisdiccion_proveedor": "desconocida [verificar]",
+      "estado": "funcional_probado",
+      "ultima_sonda": "2026-12-19",
+      "resultado_sonda": "resolve_instrument('LFPDPPP') devolvió /akn/mx/act/ley/2025-03-20/lfpdppp, verification.status=verified.",
+      "notas": "Mismo servidor que la entrada 'contextlex', pero conectado en claude.ai; Claude Code lo carga solo cuando la sesión usa esa cuenta. Solo se cita en texto como alternativa; no autorizarlo en tools: de agentes sin decidir antes el manejo de ambos prefijos."
     },
     {
       "id": "solve-intelligence",
@@ -1275,7 +1318,7 @@
       "estado": "funcional_probado",
       "ultima_sonda": "2026-12-12",
       "resultado_sonda": "PDF del Código Civil de Jalisco (versión 240626): 200 application/pdf, 2.2 MB. Con Accept JSON devuelve 406.",
-      "notas": "Fuente de la skill revision-arrendamiento."
+      "notas": "Fuente de la skill revision-arrendamiento-inmueble."
     },
     {
       "id": "conamer",

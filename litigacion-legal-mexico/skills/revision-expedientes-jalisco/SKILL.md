@@ -181,7 +181,7 @@ asuntos con jurisdicción Jalisco (state-level). El agente:
 Para expedientes ante tribunales federales (juzgados de distrito, tribunales
 colegiados, SCJN), NO usar las APIs del CJJ. Usar:
 
-- **LegalDataHunter** (conector de `conectores-legal-mexico`): `mcp__plugin_conectores-legal-mexico_LegalDataHunter__search` con filtro de país México y colección de jurisprudencia. Al 12-12-2026 el endpoint configurado no responde y el proveedor migró a OAuth: confirmar estado en `/conectores-legal-mexico:cold-start-interview` antes de prometer verificación.
+- **LegalDataHunter** (conector de `conectores-legal-mexico`): `mcp__plugin_conectores-legal-mexico_LegalDataHunter__search` con filtro de país México y colección de jurisprudencia. Requiere clave API: confirmar estado en `/conectores-legal-mexico:cold-start-interview` antes de prometer verificación.
 - **Semanario Judicial (consulta manual):** `https://sjf2.scjn.gob.mx/detalle/tesis/[registro_digital]` para construir el enlace de cita.
 - No hay en este repo un MCP del Portal PJF, SCJN IUS ni Semanario Judicial. Sin fuente conectada, pedir al usuario el expediente o la tesis y marcar `[verificar]`.
 

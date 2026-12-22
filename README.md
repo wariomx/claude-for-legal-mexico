@@ -56,7 +56,10 @@ Cada agente recibe el nombre del flujo de trabajo que ejecuta. Son la superficie
 | **Conductor de Lista de Cierre** | Condiciones, consentimientos, documentos y avisos que bloquean el cierre | `corporativo-legal-mexico` | `/corporativo-legal-mexico:closing-checklist` |
 | **Valuador de Acciones** | Valúa series de acciones de una SA de CV para F&A conforme a LGSM y LISR | `corporativo-legal-mexico` | `/corporativo-legal-mexico:valuacion-acciones` |
 | **Vigilante de Data Room** | Monitorea el VDR por nuevas cargas y publica el estatus de la lista de cierre | `corporativo-legal-mexico` | agente programado |
-| **Revisor de Arrendamientos** | Revisión de arrendamiento de inmueble bajo el código civil de la entidad (Jalisco verificado) | `civil-legal-mexico` | `/civil-legal-mexico:revision-arrendamiento` |
+| **Revisor de Arrendamientos** | Revisión de arrendamiento de inmueble bajo el código civil de la entidad (Jalisco verificado) | `civil-legal-mexico` | `/civil-legal-mexico:revision-arrendamiento-inmueble` |
+| **Redactor de Arrendamientos** | Contrato de arrendamiento nuevo en PDF, sin cláusulas contrarias a reglas irrenunciables, con nota aparte para el abogado | `civil-legal-mexico` | `/civil-legal-mexico:creacion-arrendamiento-inmueble` |
+| **Redactor de Promesas de Compraventa** | Promesa de compraventa de inmueble en PDF, con nota aparte para el abogado (Jalisco verificado) | `civil-legal-mexico` | `/civil-legal-mexico:creacion-promesa-compraventa-inmueble` |
+| **Revisor de Promesas de Compraventa** | Revisión de promesa, "contrato privado" o apartado antes de firmar (Jalisco verificado) | `civil-legal-mexico` | `/civil-legal-mexico:revision-promesa-compraventa-inmueble` |
 | **Riesgo de Terminación** | Analiza una terminación laboral contra la LFT por escenario | `laboral-legal-mexico` | `/laboral-legal-mexico:termination-risk` |
 | **Calculadora de Liquidación** | Indemnización constitucional, prima de antigüedad y proporcionales | `laboral-legal-mexico` | `/laboral-legal-mexico:liquidacion-calculator` |
 | **Vigilante de Plazos Laborales** | Monitor semanal de plazos fatales laborales del portafolio | `laboral-legal-mexico` | agente programado |
@@ -111,7 +114,7 @@ Este repositorio incluye plugins adaptados al sistema jurídico mexicano. Cada p
 |---|---|---|---|
 | **[conectores-legal-mexico](./conectores-legal-mexico/)** | Conectores MCP compartidos — LegalDataHunter, Solve Intelligence, CJJ (Jalisco), MXLegal (STJJ), Slack, Google Drive, Box, iManage. Dependencia automática de los otros plugins. Incluye `/conectores-legal-mexico:setup-completo` para configurar todos los plugins en un solo comando | 4 | — |
 | **[corporativo-legal-mexico](./corporativo-legal-mexico/)** | F&A, debida diligencia, Consejo de Administración, gestión de entidades bajo LGSM — SA de CV, S de RL de CV, SAS | 15 | 1 |
-| **[civil-legal-mexico](./civil-legal-mexico/)** | Derecho civil por entidad federativa — revisión de arrendamientos de inmuebles bajo el código civil del estado del inmueble (Jalisco verificado, arts. 1980-2146), reglas irrenunciables, preferencia y tanto, inscripción en RPP | 4 | — |
+| **[civil-legal-mexico](./civil-legal-mexico/)** | Derecho civil por entidad federativa — redacción y revisión de arrendamientos y de promesas de compraventa de inmuebles bajo el código civil del estado del inmueble (Jalisco verificado), reglas irrenunciables, preferencia y tanto, inscripción en RPP | 7 | — |
 | **[litigacion-legal-mexico](./litigacion-legal-mexico/)** | Portafolio de litigios, plazos procesales, cuadros de elementos, cronologías, plantillas de demanda (7 tipos), redacción de escritos, preparación de pruebas, monitoreo de boletín judicial CJJ | 22 | 2 |
 | **[propiedad-intelectual-legal-mexico](./propiedad-intelectual-legal-mexico/)** | Portafolio de PI ante IMPI e INDAUTOR, FTO, clearance de marca, cartas de requerimiento, derechos morales (LFDA Art. 19), reservas de derechos | 13 | 1 |
 | **[laboral-legal-mexico](./laboral-legal-mexico/)** | Práctica laboral bajo la LFT — riesgo de terminación, cálculo de liquidación constitucional, conciliación CJFCA, cumplimiento NOM-035/037-STPS, IMSS/INFONAVIT, plataformas digitales | 11 | 1 |
@@ -175,7 +178,7 @@ commercial-legal/         # jurídico comercial interno — revisión de proveed
 product-legal/            # revisión de lanzamientos, claims de marketing, triaje "¿es esto un problema?"
 conectores-legal-mexico/  # conectores MCP compartidos — LegalDataHunter, CJJ, MXLegal, integraciones de productividad
 corporativo-legal-mexico/ # F&A, debida diligencia, Consejo, entidades — derecho mexicano
-civil-legal-mexico/       # arrendamiento de inmuebles por entidad federativa, Jalisco verificado — derecho mexicano
+civil-legal-mexico/       # arrendamiento y promesa de compraventa de inmuebles por entidad federativa, Jalisco verificado — derecho mexicano
 litigacion-legal-mexico/  # portafolio de litigios, plazos, escritos, boletín CJJ — derecho mexicano
 propiedad-intelectual-legal-mexico/ # PI ante IMPI/INDAUTOR, FTO, marcas, derechos morales — derecho mexicano
 laboral-legal-mexico/     # LFT, liquidación, CJFCA, NOM-035/037, IMSS/INFONAVIT — derecho mexicano
@@ -289,7 +292,7 @@ Agrupados por dónde se ubica el trabajo. La entrevista de configuración de cad
 |---|---|
 | **[commercial-legal](./commercial-legal)** | Revisión de contratos con proveedores, NDAs y suscripciones SaaS consciente del playbook (derecho de EE. UU.). Trazado de enmiendas. Registro de renovaciones con alertas de cancelación. Enrutamiento de escaladas. Resúmenes para partes interesadas. |
 | **[corporativo-legal-mexico](./corporativo-legal-mexico)** | Revisión de contratos comerciales bajo derecho mexicano. Debida diligencia F&A con revisión tabular y cita por celda. Listas de cierre, consentimientos y actas del Consejo y la Asamblea bajo la LGSM. Valuación de acciones. Cumplimiento por entidad. |
-| **[civil-legal-mexico](./civil-legal-mexico)** | Arrendamiento de inmuebles bajo el código civil de la entidad federativa (Jalisco verificado). |
+| **[civil-legal-mexico](./civil-legal-mexico)** | Arrendamiento y promesa de compraventa de inmuebles bajo el código civil de la entidad federativa (Jalisco verificado). |
 | **[privacidad-legal-mexico](./privacidad-legal-mexico)** | Avisos de privacidad, solicitudes ARCO, contratos con encargados, transferencias, EIPD y procedimientos ante la Secretaría Anticorrupción y Buen Gobierno bajo la LFPDPPP y la LGPDPPSO de 2025. |
 | **[product-legal](./product-legal)** | Revisión de lanzamientos contra la calibración de riesgo de la casa. Verificación de claims de marketing. Triaje "¿esto es un problema?" para preguntas de Slack. Evaluación de riesgo de funcionalidades. |
 | **[laboral-legal-mexico](./laboral-legal-mexico)** | Riesgo de terminación y liquidación bajo la LFT, conciliación ante el CFCRL, NOM-035/037-STPS, IMSS/INFONAVIT, plataformas digitales y plazos laborales. |
@@ -516,8 +519,11 @@ El mapa completo a través de todos los plugins. La entrevista de configuración
 
 | Comando | Skill | Qué hace |
 |---|---|---|
-| `/civil-legal-mexico:cold-start-interview` | cold-start-interview | Entrevista de configuración — perfil civil, entidades federativas, lado habitual, playbook de arrendamiento |
-| `/civil-legal-mexico:revision-arrendamiento` | revision-arrendamiento | Revisión cláusula a cláusula de arrendamiento de inmueble bajo el código civil de la entidad — 14 temas, reglas irrenunciables, calendario derivado |
+| `/civil-legal-mexico:entrevista-inicial-enfrio` | entrevista-inicial-enfrio | Entrevista de configuración — perfil civil, entidades federativas, lado habitual, playbook de arrendamiento y de promesa |
+| `/civil-legal-mexico:revision-arrendamiento-inmueble` | revision-arrendamiento-inmueble | Revisión cláusula a cláusula de arrendamiento de inmueble bajo el código civil de la entidad — 14 temas, reglas irrenunciables, calendario derivado |
+| `/civil-legal-mexico:creacion-arrendamiento-inmueble` | creacion-arrendamiento-inmueble | Redacta un arrendamiento nuevo en PDF, con nota para el abogado |
+| `/civil-legal-mexico:revision-promesa-compraventa-inmueble` | revision-promesa-compraventa-inmueble | Revisa una promesa: validez, firmas, gravámenes, anticipo, posesión e impuesto, pena |
+| `/civil-legal-mexico:creacion-promesa-compraventa-inmueble` | creacion-promesa-compraventa-inmueble | Redacta una promesa de compraventa nueva en PDF, con nota para el abogado |
 | `/civil-legal-mexico:customize` | customize | Ajusta entidad, lado, playbook o rol sin re-entrevista |
 | `/civil-legal-mexico:matter-workspace` | matter-workspace | Administra espacios de trabajo por asunto (práctica multicliente) |
 

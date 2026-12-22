@@ -21,6 +21,7 @@ Este no es un perfil de práctica jurídica — es el mapa de conectividad. Regi
 | Conector | Estado | Última verificación | Notas |
 |---|---|---|---|
 | LegalDataHunter | [✓ / ✗ / ⚪] | [FECHA] | [API key configurada / falta API key] |
+| ContextLex MX | [✓ / ✗ / ⚪] | [FECHA] | [Cuenta creada y OAuth en `/mcp` / vía claude.ai / falta cuenta] |
 | Solve Intelligence | [✓ / ✗ / ⚪] | [FECHA] | [Sin auth requerida] |
 | Slack | [✓ / ✗ / ⚪] | [FECHA] | [Canal de destino: [PLACEHOLDER]] |
 | Google Drive | [✓ / ✗ / ⚪] | [FECHA] | [Carpeta raíz: [PLACEHOLDER]] |
@@ -43,6 +44,14 @@ Este no es un perfil de práctica jurídica — es el mapa de conectividad. Regi
 Herramienta primaria para búsqueda de jurisprudencia (SCJN), tesis, legislación federal y estatal, DOF, resoluciones IMPI/INDAUTOR/SAT. Requiere API key.
 
 Antes de usar: verificar que el estado es ✓. Si es ✗ o ⚪, notificar en la nota del revisor: `LegalDataHunter no conectado — citas de conocimiento del modelo, verificar antes de confiar`.
+
+### ContextLex MX
+
+Legislación mexicana versionada (federal y de las 32 entidades) con procedencia: `resolve_instrument` → `get_provision` para leer un artículo vigente a una fecha, `validate_citation` antes de citar, `compare_versions` y `list_dof_notices` para reformas, `search_jurisprudence` / `get_jurisprudence` para tesis del SJF (citar siempre registro digital y `official_url`; ContextLex no afirma que el criterio siga vigente). Solo lectura. Requiere cuenta propia en https://contextlexmx.asteroitt.com/ e inicio de sesión en `/mcp` (o el conector de claude.ai, con prefijo `mcp__claude_ai_ContextLex_MX__`). Lo opera un tercero independiente de Softlaw.
+
+Antes de usar: verificar que el estado es ✓. Si es ✗ o ⚪, marcar las citas de ley como `[verificar]`.
+
+**Nunca enviar texto de documentos del cliente** (contratos, escritos, dictámenes) a `review_foundations` sin consentimiento expreso del usuario en esa conversación: el texto sale a un proveedor externo cuya jurisdicción y política de conservación no se han verificado. Sin ese consentimiento, enviar solo citas sueltas (`validate_citation`, `get_provision`), sin datos del cliente.
 
 ### Solve Intelligence
 

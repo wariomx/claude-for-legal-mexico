@@ -98,6 +98,18 @@ Para cada uno:
 **Definely:**
 > Para autorizar Definely: `/mcp` → selecciona "Definely" → autoriza con tu cuenta de Definely.
 
+**ContextLex MX:**
+> ContextLex MX (legislación mexicana versionada) requiere **una cuenta propia**:
+> 1. Crea tu cuenta en https://contextlexmx.asteroitt.com/
+> 2. `/mcp` → selecciona "ContextLex" → inicia sesión con esa cuenta.
+> 3. Di "verificar ContextLex" y confirmo.
+>
+> ContextLex MX lo opera un tercero independiente de Softlaw; sus condiciones y precios son los de su sitio.
+
+Si el usuario ya tiene ContextLex MX conectado en su cuenta de claude.ai, las herramientas aparecen como `mcp__claude_ai_ContextLex_MX__*`: probar con ese prefijo y, si responde, marcar ✓ con la nota "vía claude.ai" sin pedir un segundo inicio de sesión.
+
+Prueba de ContextLex: `mcp__plugin_conectores-legal-mexico_ContextLex__resolve_instrument` con query `"LFT"`. ✓ si devuelve el `work` de la Ley Federal del Trabajo; ✗ con el error si falla (un 401 `invalid_api_key` significa que no hay autorización vigente: confirmar que el usuario creó su cuenta en https://contextlexmx.asteroitt.com/ e inició sesión en `/mcp`). No usar `review_foundations` como prueba: envía texto al proveedor.
+
 Si el usuario confirma que autorizó alguno, intentar una llamada de prueba (búsqueda simple) y marcar ✓ o ✗ según el resultado.
 
 **TopCounsel y Solve Intelligence** no requieren auth — intentar una llamada de prueba directamente.

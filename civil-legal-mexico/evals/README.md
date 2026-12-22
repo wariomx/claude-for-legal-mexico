@@ -45,3 +45,9 @@ Resultados de referencia (2026-09-22, `claude` 2.1.278):
 | 5 | sonnet | **1.0** | — (`--ablation none`) | — | sí | Mismo agente y graders; los siete pasan, incluido `citas-jalisco` |
 
 El delta +0.4 con la skill activada es la evidencia de que el plugin aporta. El fallo de `citas-jalisco` con haiku sobre un mensaje de ~45k caracteres es del juez, no de la skill: con `--judge-model sonnet` el caso pasa al 100 %. **Recomendación:** correr este caso siempre con `--judge-model sonnet` (costo de juez ≈ USD 0.50 por brazo).
+
+## Caso `promesa-compraventa-casa`
+
+Promesa de compraventa de una casa en Zapopan, Jalisco, con diez defectos sembrados. El prompt representa a la promitente compradora.
+
+Graders: defectos sembrados (≥8 de 10), higiene de citas de Jalisco, conclusión clara de no firmar desde el lado correcto, presencia de nota del revisor y `tool_used: Skill` (solo brazo con plugin).

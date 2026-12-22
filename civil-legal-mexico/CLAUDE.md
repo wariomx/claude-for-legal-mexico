@@ -9,9 +9,9 @@ Reglas para cada skill, comando y agente en este plugin:
 1. LEER la configuración en este orden (resolución local → global):
    a. LOCAL: .claude-legal/civil-legal-mexico/CLAUDE.md en el directorio de trabajo actual — si existe, es el perfil de este cliente/proyecto.
    b. GLOBAL: ~/.claude/plugins/config/claude-for-legal/civil-legal-mexico/CLAUDE.md — fallback cuando no hay config local.
-   Si ninguno existe o aún tiene [PLACEHOLDER], DETENERSE y pedir cold-start-interview.
-2. Si el archivo activo no existe o aún contiene marcadores [PLACEHOLDER], DETENERSE antes de realizar trabajo sustantivo. Decir: "Este plugin necesita configuración antes de poder darte resultados útiles. Ejecuta /civil-legal-mexico:cold-start-interview — toma entre 10 y 15 minutos y todos los comandos de este plugin dependen de ella. Sin esta configuración, los resultados serán genéricos y podrían no corresponder a tu práctica real." NO continuar con configuración placeholder o por defecto. Los únicos skills que funcionan sin configuración son /civil-legal-mexico:cold-start-interview y cualquier flag --check-integrations.
-3. Setup y cold-start-interview ESCRIBEN en esa ruta, creando los directorios padre según sea necesario.
+   Si ninguno existe o aún tiene [PLACEHOLDER], DETENERSE y pedir entrevista-inicial-enfrio.
+2. Si el archivo activo no existe o aún contiene marcadores [PLACEHOLDER], DETENERSE antes de realizar trabajo sustantivo. Decir: "Este plugin necesita configuración antes de poder darte resultados útiles. Ejecuta /civil-legal-mexico:entrevista-inicial-enfrio — toma entre 10 y 15 minutos y todos los comandos de este plugin dependen de ella. Sin esta configuración, los resultados serán genéricos y podrían no corresponder a tu práctica real." NO continuar con configuración placeholder o por defecto. Los únicos skills que funcionan sin configuración son /civil-legal-mexico:entrevista-inicial-enfrio y cualquier flag --check-integrations.
+3. Setup y entrevista-inicial-enfrio ESCRIBEN en esa ruta, creando los directorios padre según sea necesario.
 4. En la primera ejecución después de una actualización del plugin, si existe un CLAUDE.md ya configurado en la ruta antigua de caché
    (~/.claude/plugins/cache/claude-for-legal/civil-legal-mexico/<version>/CLAUDE.md para cualquier versión)
    pero no en la ruta de configuración, copiarlo a la ruta de configuración antes de continuar.
@@ -25,8 +25,8 @@ Si no existe en ninguna ruta, la configuración de este plugin lo creará en la 
 -->
 
 # Perfil de Práctica Civil
-*Generado por cold-start el [FECHA]. Módulos activos: [Arrendamiento]*
-*Si `[PLACEHOLDER]`, ejecuta `/civil-legal-mexico:cold-start-interview`.*
+*Generado por cold-start el [FECHA]. Módulos activos: [Arrendamiento | Compraventa y promesa]*
+*Si `[PLACEHOLDER]`, ejecuta `/civil-legal-mexico:entrevista-inicial-enfrio`.*
 
 ## Resolución de configuración
 
@@ -35,7 +35,7 @@ Los skills de este plugin buscan el perfil de práctica en este orden:
 1. **Local (proyecto):** `.claude-legal/civil-legal-mexico/CLAUDE.md` en el directorio de trabajo actual — para aislamiento por cliente en despachos con múltiples clientes.
 2. **Global (usuario):** `~/.claude/plugins/config/claude-for-legal/civil-legal-mexico/CLAUDE.md` — fallback para uso personal o de cliente único.
 
-**Para crear config de cliente local:** ejecuta `/conectores-legal-mexico:setup-completo --local` (o `/civil-legal-mexico:cold-start-interview --local`) desde la carpeta del proyecto de ese cliente. **`.claude-legal/` debe estar en `.gitignore`** — contiene datos del cliente que no deben versionarse.
+**Para crear config de cliente local:** ejecuta `/conectores-legal-mexico:setup-completo --local` (o `/civil-legal-mexico:entrevista-inicial-enfrio --local`) desde la carpeta del proyecto de ese cliente. **`.claude-legal/` debe estar en `.gitignore`** — contiene datos del cliente que no deben versionarse.
 
 ---
 
@@ -71,7 +71,7 @@ Los skills de este plugin buscan el perfil de práctica en este orden:
 
 | Entidad | Código civil aplicable | Referencia verificada en el plugin | Código procesal vigente / estatus CNPCF | RPP |
 |---|---|---|---|---|
-| Jalisco *(fila fija: entidad verificada del plugin; conservar aunque no sea tu entidad principal)* | Código Civil del Estado de Jalisco | ✓ `skills/revision-arrendamiento/references/ccj-jalisco-arrendamiento.md` (arrendamiento) | [PLACEHOLDER — código local / CNPCF con fecha de declaratoria] `[VERIFICAR]` | Registro Público de la Propiedad y de Comercio de Jalisco |
+| Jalisco *(fila fija: entidad verificada del plugin; conservar aunque no sea tu entidad principal)* | Código Civil del Estado de Jalisco | ✓ `skills/revision-arrendamiento-inmueble/references/ccj-jalisco-arrendamiento.md` (arrendamiento) y `skills/revision-promesa-compraventa-inmueble/references/jalisco.md` (promesa de compraventa) | [PLACEHOLDER — código local / CNPCF con fecha de declaratoria] `[VERIFICAR]` | Registro Público de la Propiedad y de Comercio de Jalisco |
 | [PLACEHOLDER — tu entidad principal o adicional, si no es Jalisco] | [PLACEHOLDER — nombre oficial del código civil de esa entidad] | ✗ — citas con `[VERIFICAR]` | [PLACEHOLDER] `[VERIFICAR]` | [PLACEHOLDER — registro público de la propiedad de esa entidad] |
 
 *Solo Jalisco tiene tabla de artículos verificada en esta versión. Si tu entidad principal es Jalisco, la fila fija ya te cubre y la fila placeholder se elimina en cold-start. Para cualquier otra entidad, los skills conservan el checklist y citan con `[VERIFICAR: <código> art. <n>]`; ofrecer buscar el código vía LegalDataHunter (OrdenJuridicoEstatal) cuando el conector responda.*
@@ -92,13 +92,13 @@ El entregable debe leerse como si lo hubiera redactado el socio responsable del 
 
 | Integración | Estado | Alternativa si no está disponible |
 |---|---|---|
-| LegalDataHunter (códigos civiles estatales vía OrdenJuridicoEstatal, SCJN, DOF) | [✓ / ✗] | Solo Jalisco-arrendamiento queda verificado por la referencia local; el resto se cita `[VERIFICAR]` y el usuario pega el texto del código |
+| LegalDataHunter (códigos civiles estatales vía OrdenJuridicoEstatal, SCJN, DOF) | [✓ / ✗] | Solo Jalisco (arrendamiento y promesa de compraventa) queda verificado por las referencias locales; el resto se cita `[VERIFICAR]` y el usuario pega el texto del código |
 | CJJ — Poder Judicial de Jalisco (boletín y Portal Ciudadano) | [✓ / ✗] | Sin seguimiento de expedientes; el usuario reporta actuaciones manualmente |
 | Registro Público de la Propiedad (consulta de folio real, gravámenes) | [✓ / ✗ — portal estatal, sin MCP] | El usuario pega el certificado de libertad de gravámenes; los skills lo leen como documento |
 | Almacenamiento de documentos (Google Drive, SharePoint, Box, iManage) | [✓ / ✗] | Lee rutas locales; sin búsqueda entre sistemas |
 | Slack | [✓ / ✗] | Los informes se emiten solo como archivos; sin resúmenes en canal |
 
-*Re-verificar: `/civil-legal-mexico:cold-start-interview --check-integrations`*
+*Re-verificar: `/civil-legal-mexico:entrevista-inicial-enfrio --check-integrations`*
 
 
 ---
@@ -301,7 +301,7 @@ Cuando el usuario hace una pregunta en el área de práctica de este plugin — 
 - Ofrecer el árbol de decisión cuando una acción se derive de la pregunta
 - Sugerir un skill estructurado si uno haría mejor trabajo: "Esta es una respuesta rápida. Si quieres el marco completo, ejecuta `/civil-legal-mexico:[skill relevante]`."
 
-Si el perfil de práctica no está configurado: "Puedo darte una respuesta general, pero este plugin da respuestas mucho mejores una vez configurado a tu práctica — ejecuta `/civil-legal-mexico:cold-start-interview` (inicio rápido de 2 minutos o configuración completa de 10 minutos)." Luego dar la respuesta general de todos modos, marcada como no configurada.
+Si el perfil de práctica no está configurado: "Puedo darte una respuesta general, pero este plugin da respuestas mucho mejores una vez configurado a tu práctica — ejecuta `/civil-legal-mexico:entrevista-inicial-enfrio` (inicio rápido de 2 minutos o configuración completa de 10 minutos)." Luego dar la respuesta general de todos modos, marcada como no configurada.
 
 El punto: un plugin configurado debe sentirse como un colega que ya conoce tu práctica, no un formulario que llenas. Los skills son los flujos de trabajo estructurados; esta instrucción es todo lo que va entre ellos.
 
@@ -376,7 +376,7 @@ Cuando el contexto cruzado está desactivado (por defecto), un skill trabajando 
 
 ## Módulos activos
 
-*Solo las secciones de módulos activos se escriben abajo. Los módulos inactivos se omiten por completo. En esta versión el único módulo disponible es Arrendamiento; los demás (contratos civiles, compraventa de inmuebles, garantías, plazos y prescripción, responsabilidad civil, sucesiones, familia) llegan en versiones posteriores.*
+*Solo las secciones de módulos activos se escriben abajo. Los módulos inactivos se omiten por completo. En esta versión hay dos módulos: Arrendamiento, y Compraventa y promesa (solo la promesa; la escritura definitiva corresponde al notario). Los demás (contratos civiles, garantías, plazos y prescripción, responsabilidad civil, sucesiones, familia) llegan en versiones posteriores.*
 
 ---
 
@@ -399,5 +399,21 @@ Cuando el contexto cruzado está desactivado (por defecto), un skill trabajando 
 
 ---
 
-*Re-ejecutar entrevista completa: `/civil-legal-mexico:cold-start-interview --redo`*
-*Agregar un módulo: `/civil-legal-mexico:cold-start-interview --module [arrendamiento]`*
+<!-- MÓDULO: Compraventa y promesa — activar para quien redacta o revisa promesas de compraventa de inmuebles -->
+
+## Compraventa y promesa
+
+**Lado habitual:** [PLACEHOLDER — promitente vendedor / promitente comprador / ambos según el asunto]
+**Machote de casa:** [PLACEHOLDER — ruta de la promesa modelo del despacho, o "ninguno"]
+**Notaría habitual:** [PLACEHOLDER — nombre y número, o "varía"]
+**Posiciones de playbook:**
+- Anticipo: [PLACEHOLDER — porcentaje máximo del precio y quién lo guarda (vendedor / notario o tercero en depósito)]
+- Pena convencional: [PLACEHOLDER — porcentaje del precio; ¿recíproca?]
+- Posesión anticipada: [PLACEHOLDER — nunca / solo con acta y asignación del impuesto / según el asunto]
+- Plazo máximo para escriturar: [PLACEHOLDER — días o meses]
+**Umbral de escalamiento:** [PLACEHOLDER — precio a partir del cual el asunto se escala al socio]
+
+---
+
+*Re-ejecutar entrevista completa: `/civil-legal-mexico:entrevista-inicial-enfrio --redo`*
+*Agregar un módulo: `/civil-legal-mexico:entrevista-inicial-enfrio --module [arrendamiento | compraventa]`*

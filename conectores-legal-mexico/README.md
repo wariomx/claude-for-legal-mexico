@@ -1,6 +1,6 @@
 # conectores-legal-mexico
 
-Infraestructura MCP compartida para los plugins de derecho mexicano. Conecta LegalDataHunter, Solve Intelligence, Slack, Google Drive, Box, iManage, TopCounsel, Definely, CJJ (Poder Judicial de Jalisco) y STJJ (Supremo Tribunal de Justicia de Jalisco) a los flujos de trabajo de los otros plugins.
+Infraestructura MCP compartida para los plugins de derecho mexicano. Conecta LegalDataHunter, ContextLex MX, Solve Intelligence, Slack, Google Drive, Box, iManage, TopCounsel, Definely, CJJ (Poder Judicial de Jalisco) y STJJ (Supremo Tribunal de Justicia de Jalisco) a los flujos de trabajo de los otros plugins.
 
 ## Por qué existe este plugin
 
@@ -13,6 +13,7 @@ Los cuatro plugins mexicanos (`corporativo-legal-mexico`, `litigacion-legal-mexi
 | Conector | Qué hace | Auth |
 |---|---|---|
 | **LegalDataHunter** | 16M+ documentos jurídicos mexicanos — SCJN, DOF, IMPI, INDAUTOR, SAT, legislación federal y estatal | API key (`legaldatahunter_api_key` en userConfig) |
+| **ContextLex MX** | Legislación mexicana versionada con procedencia: artículo vigente a una fecha, versiones, avisos del DOF, validación de citas, tesis del SJF. Solo lectura | Cuenta propia en [ContextLex MX](https://contextlexmx.asteroitt.com/) + OAuth (autoriza en `/mcp`) |
 | **Solve Intelligence** | Literatura patentaria, estándares SEP, análisis de reivindicaciones | Sin auth |
 | **Slack** | Búsqueda de mensajes, lectura de canales | OAuth (autoriza en `/mcp`) |
 | **Google Drive** | Búsqueda y lectura de documentos | OAuth (autoriza en `/mcp`) |
@@ -39,7 +40,19 @@ Los cuatro plugins mexicanos (`corporativo-legal-mexico`, `litigacion-legal-mexi
 
 O ejecutar `/conectores-legal-mexico:cold-start-interview` — el skill te guía paso a paso.
 
-### 2. CJJ (expedientes del Poder Judicial de Jalisco)
+### 2. ContextLex MX (legislación versionada)
+
+ContextLex MX exige una **cuenta propia**; el plugin solo trae la dirección del servidor, no un acceso compartido.
+
+1. Crea tu cuenta en https://contextlexmx.asteroitt.com/
+2. En Claude Code: `/mcp` → selecciona **ContextLex** → inicia sesión con esa cuenta.
+3. Verifica con `/conectores-legal-mexico:cold-start-interview --check-integrations`.
+
+Si ya conectaste ContextLex MX como conector de tu cuenta de claude.ai, Claude Code lo carga solo y aparece como **claude.ai ContextLex MX**; no hace falta iniciar sesión otra vez desde el plugin.
+
+ContextLex MX lo opera un tercero independiente de Softlaw; sus condiciones de uso y precios son los de su sitio.
+
+### 3. CJJ (expedientes del Poder Judicial de Jalisco)
 
 El boletín público funciona sin credenciales. Para el Portal Ciudadano (expedientes completos):
 
@@ -49,15 +62,17 @@ El boletín público funciona sin credenciales. Para el Portal Ciudadano (expedi
 # /plugin settings → conectores-legal-mexico → cjj_email / cjj_password / cjj_public_token
 ```
 
-### 3. MCPs HTTP con OAuth
+### 4. MCPs HTTP con OAuth
 
-Slack, Google Drive, Box, iManage y Definely usan OAuth. Una vez que el `.mcp.json` está cargado:
+ContextLex MX, Slack, Google Drive, Box, iManage y Definely usan OAuth. Una vez que el `.mcp.json` está cargado:
 
 ```
 /mcp   →   seleccionar el conector   →   autenticar
 ```
 
-### 4. Verificar conectividad
+**ContextLex MX y documentos del cliente:** su herramienta `review_foundations` recibe el texto completo de contratos o escritos. Claude no debe enviarle documentos del cliente sin tu consentimiento expreso; sin él, solo valida citas sueltas.
+
+### 5. Verificar conectividad
 
 ```
 /conectores-legal-mexico:cold-start-interview --check-integrations
