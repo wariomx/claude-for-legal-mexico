@@ -56,7 +56,7 @@ Severidad: 🔴 Bloqueante / 🟠 Alto / 🟡 Medio / 🟢 Bajo. Ante la duda, r
 ### 2. Quién firma por el lado vendedor
 
 - **Cónyuge:** pedir estado civil, régimen y fecha de adquisición. Inmueble adquirido a título oneroso durante la sociedad legal es común aunque esté a nombre de uno (art. 288 fr. VI) y no puede obligarse ni venderse sin el consentimiento del otro (arts. 299-300). 🔴 si falta su firma.
-- **Copropietarios:** firman todos, o hay notificación del derecho del tanto y ocho días (arts. 973-974). 🔴 si falta.
+- **Copropietarios (arts. 973-974):** si se promete el **inmueble completo**, firman todos, por sí o con poder; cada uno solo puede enajenar su parte alícuota y la notificación del derecho del tanto no suple la firma de los demás. Si se promete **solo una parte alícuota**, debe decirlo y constar la notificación (notario o judicial) y el vencimiento de los ocho días. 🔴 si falta.
 - **Apoderado:** poder para **actos de dominio** (arts. 2206-2208), vigente y con datos. 🔴 si solo es para administrar.
 - **Sucesión, menor, persona moral, fideicomiso:** exigir el documento que acredite facultades. 🔴 si no aparece.
 

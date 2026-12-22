@@ -72,7 +72,12 @@ c) Conoce el INMUEBLE y los recursos con los que pagará son de procedencia líc
 
 **DÉCIMA CUARTA. Caso fortuito o fuerza mayor.** Si un caso fortuito o de fuerza mayor impide total o parcialmente el uso del INMUEBLE, la PARTE ARRENDATARIA lo avisará por escrito y tendrá los derechos de reducción de renta o rescisión que establece la ley. Las partes designarán peritos para fijar la reducción.
 
+<!-- SI: cualquier caso salvo vivienda con valor comercial de hasta 10,000 UMA -->
 **DÉCIMA QUINTA. Terminación anticipada.** {{La PARTE ARRENDATARIA podrá terminar el contrato con aviso escrito de {{número}} días naturales y el pago, como pena convencional, de {{meses de renta, decreciente según el plazo cumplido}}, que sustituye a los daños y perjuicios. / El plazo es obligatorio para ambas partes; la que lo incumpla pagará, como pena convencional que sustituye a los daños y perjuicios, {{monto}}.}} El depósito podrá aplicarse a la pena solo mediante la liquidación de la cláusula de Depósito.
+<!-- FIN -->
+<!-- SI: vivienda con valor comercial de hasta 10,000 UMA; sustituye a la anterior y no admite pena ni plazo obligatorio para la PARTE ARRENDATARIA -->
+**DÉCIMA QUINTA. Terminación anticipada.** El plazo es obligatorio solo para la PARTE ARRENDADORA. La PARTE ARRENDATARIA podrá terminar el contrato en cualquier tiempo, sin pena, y pagará la renta y los servicios causados hasta la desocupación total del INMUEBLE.
+<!-- FIN -->
 
 **DÉCIMA SEXTA. Rescisión.** Cualquiera podrá pedir la rescisión por incumplimiento de la otra. Son causas a favor de la PARTE ARRENDADORA, entre otras: la falta de pago de renta; el uso distinto del pactado; el subarrendamiento, cesión o traspaso sin autorización; los daños graves imputables a la PARTE ARRENDATARIA; las obras no autorizadas, y la falta de pago de servicios por más de dos meses.
 

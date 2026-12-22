@@ -57,7 +57,7 @@ Informar al usuario de cada bloqueante **al inicio de la respuesta**, antes de e
 | **Plazo cierto** (art. 1837) | "En unos meses" no sirve. Pedir una fecha; mientras no la haya, `[DATO FALTANTE: fecha límite para escriturar]` y marcar el borrador como no firmable |
 | **Elementos del contrato definitivo** (arts. 1837, 1850, 1854) | Inmueble identificado y precio cierto en dinero que no dependa de una sola parte |
 | **Firma del cónyuge** (arts. 288 fr. VI, 299, 300) | Inmueble adquirido a título oneroso durante la sociedad legal: el cónyuge comparece y consiente, aunque la escritura esté a nombre de uno. Incluir su bloque de firma aunque falte su nombre |
-| **Copropietarios** (arts. 973-974) | Firman todos, o se acredita la notificación del derecho del tanto y el vencimiento de los ocho días |
+| **Copropietarios** (arts. 973-974) | **Inmueble completo:** firman todos los copropietarios, por sí o con poder; la notificación del derecho del tanto no suple su firma. **Solo la parte alícuota de quien promete:** el contrato lo dice expresamente, y se acredita la notificación del derecho del tanto (notario o judicial) y el vencimiento de los ocho días |
 | **Apoderado** (arts. 2206-2208) | Poder para actos de dominio |
 | **Compraventa previa entre las mismas partes** (art. 1895) | Promesa prohibida: **no redactar**; explicar y derivar al abogado |
 | **Ejidal o comunal; comprador extranjero en zona restringida; desarrollador con consumidores** | **No redactar** con esta plantilla; derivar a especialista `[VERIFICAR]` |

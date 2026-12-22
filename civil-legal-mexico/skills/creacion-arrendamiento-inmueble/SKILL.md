@@ -80,7 +80,7 @@ En plazo fijo con renta periódica, quien devuelve antes debe **la totalidad del
 
 - **Representas al arrendador:** usar la variante de plazo obligatorio de la plantilla, salvo que el usuario pida permitir la salida; en ese caso, advertir el costo. Cobrar todas las rentas frente a los límites de la pena (arts. 1313-1316) es `[review]`.
 - **Representas al arrendatario:** usar la variante con aviso y pena decreciente. Si el perfil fija una pena, ése es el monto inicial.
-- **Vivienda de hasta 10,000 UMA:** el arrendatario puede salir en cualquier tiempo pagando hasta la desocupación (art. 2041); no pactar pena por ello.
+- **Vivienda de hasta 10,000 UMA:** el arrendatario puede salir en cualquier tiempo pagando hasta la desocupación (art. 2041). Usar siempre la variante de vivienda de la plantilla, sin pena ni plazo obligatorio para el arrendatario, sea cual sea el lado: lo más gravoso es nulo de pleno derecho (arts. 2042-2043). Si se desconoce el valor comercial, usar también esta variante y pedir el valor en la nota.
 
 ### Plazo e inscripción
 

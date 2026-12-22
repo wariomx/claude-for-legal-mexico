@@ -60,7 +60,7 @@ El capítulo de la promesa no contiene una regla de inscripción como la del art
 | 289 | La sociedad conyugal se rige por sus capitulaciones y, en lo no previsto, por las reglas de la sociedad legal. |
 | 299 | Los inmuebles del fondo social **no pueden ser obligados ni enajenados** por un cónyuge sin consentimiento del otro; el juez puede suplirlo con audiencia del opositor. |
 | 300 | La enajenación hecha en contravención no perjudica al otro cónyuge ni a sus herederos. |
-| 973-974 | El copropietario puede enajenar su parte alícuota, pero los demás tienen **derecho del tanto**: notificación por notario o judicial, ocho días para ejercerlo; sin notificación o antes de vencer el plazo, la enajenación **no produce efecto legal alguno**. |
+| 973-974 | El copropietario puede enajenar **solo su parte alícuota**, no el inmueble completo sin los demás, y los demás tienen **derecho del tanto**: notificación por notario o judicial, ocho días para ejercerlo; sin notificación o antes de vencer el plazo, la enajenación **no produce efecto legal alguno**. |
 | 1864-1865 | Nadie puede vender sino lo suyo; la venta de bien ajeno es nula respecto de terceros de buena fe y válida entre los contratantes, con daños si hubo dolo o mala fe. |
 | 1867 | El vendedor que no declare que el bien está en litigio responde de daños si hay evicción. |
 | 1869 | Restricciones para celebrar compraventa; fr. I: los consortes no pueden venderse entre sí, salvo bien exclusivo de uno pagado con dinero exclusivo del otro. |

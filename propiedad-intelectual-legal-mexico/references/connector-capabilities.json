@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "as_of": "2026-07-22",
+  "as_of": "2026-12-22",
   "dependency": {
     "plugin": "conectores-legal-mexico",
     "minimum_reviewed_version": "1.1.0",
     "source_manifest": "../../conectores-legal-mexico/.mcp.json",
-    "source_manifest_sha256": "d55a8415bbb140affbf62f911412ac0fa5b704259a49ad7267f362d8319a434e"
+    "source_manifest_sha256": "befaca97fecda059c5b5ad7916edfc9bfdc5bf7994f59e15a45bd095421a1f17"
   },
   "status_model": {
     "verified": "Una llamada mínima, de solo lectura y no sensible tuvo éxito en esta ejecución.",
