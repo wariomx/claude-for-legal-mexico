@@ -38,7 +38,7 @@
     },
     "LegalDataHunter": {
       "type": "http",
-      "url": "https://api.legaldatahunter.com/mcp/v1",
+      "url": "https://legaldatahunter.com/mcp",
       "headers": {
         "Authorization": "Bearer ${user_config.legaldatahunter_api_key}"
       },

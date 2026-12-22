@@ -15,7 +15,7 @@ Varias funciones hacen referencia a integraciones con Gmail y tareas programadas
 
 El contexto de investigacion juridica mexicana es esencial para aprovechar al maximo el plugin. **Estado al 12-12-2026** (detalle en `conectores-legal-mexico/references/connectors.json`):
 
-- **Incluidos via `conectores-legal-mexico`:** LegalDataHunter (busqueda juridica; su endpoint migro a OAuth y esta pendiente de actualizar), CJJ (boletin publico y Portal Ciudadano de Jalisco), Slack, Google Drive, Box, iManage.
+- **Incluidos via `conectores-legal-mexico`:** LegalDataHunter (busqueda juridica; requiere clave API), CJJ (boletin publico y Portal Ciudadano de Jalisco), Slack, Google Drive, Box, iManage.
 - **Sin conector en este repo:** SCJN IUS / Semanario Judicial, Portal PJF, IMPI. Se consultan manualmente; las citas salen `[verificar]`.
 - **DOF:** se consulta la API publica del SIDOF (sin MCP).
 

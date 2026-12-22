@@ -23,9 +23,9 @@
       "tipo": "mcp_http",
       "nombre_servidor": "LegalDataHunter",
       "declarado_en": "conectores-legal-mexico/.mcp.json",
-      "url_o_comando": "https://api.legaldatahunter.com/mcp/v1",
+      "url_o_comando": "https://legaldatahunter.com/mcp",
       "nombre_herramienta_prefijo": "mcp__plugin_conectores-legal-mexico_LegalDataHunter__",
-      "autenticacion": "bearer_user_config (el repo); el proveedor hoy declara oauth2",
+      "autenticacion": "bearer_user_config (clave API aceptada por el proveedor); el proveedor también anuncia oauth2",
       "user_config": [
         "legaldatahunter_api_key"
       ],
@@ -43,10 +43,10 @@
       "datos_cliente_salen": true,
       "proveedor": "Legal Data Hunter",
       "jurisdiccion_proveedor": "desconocida (hosting Vercel/Cloudflare) [inferido]",
-      "estado": "roto",
-      "ultima_sonda": "2026-12-12",
-      "resultado_sonda": "GET y POST initialize a la URL del repo: 404 DEPLOYMENT_NOT_FOUND (Vercel). El manifiesto del proveedor (https://legaldatahunter.com/.well-known/mcp.json, v1.0.5) declara https://legaldatahunter.com/mcp, streamable-http, auth oauth2; ese endpoint responde 401 \"Authentication required\".",
-      "notas": "Fuente principal de verificación de citas de los plugins -mexico. Herramientas declaradas por el proveedor: search, get_document, resolve_reference, discover_countries, discover_sources, get_filters, report_source_issue. Acción: cambiar URL y revisar si la clave de userConfig sigue sirviendo o si pasa a OAuth."
+      "estado": "funcional_probado",
+      "ultima_sonda": "2026-12-22",
+      "resultado_sonda": "2026-12-22: initialize con Authorization Bearer y clave API → 200 (servidor 1.30.0); tools/list, discover_sources(MX) y search en case_law y legislation devolvieron datos mexicanos. Sonda directa por HTTP; falta probarlo cargado desde el plugin. El host anterior, api.legaldatahunter.com, tiene el certificado vencido.",
+      "notas": "Fuente principal de verificación de citas de los plugins -mexico. Herramientas declaradas por el proveedor: search, get_document, resolve_reference, discover_countries, discover_sources, get_filters, report_source_issue."
     },
     {
       "id": "contextlex",

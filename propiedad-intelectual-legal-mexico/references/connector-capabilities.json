@@ -18,7 +18,7 @@
     {
       "id": "legaldatahunter",
       "declared_server": "LegalDataHunter",
-      "expected_manifest": {"type": "http", "url": "https://api.legaldatahunter.com/mcp/v1"},
+      "expected_manifest": {"type": "http", "url": "https://legaldatahunter.com/mcp"},
       "capabilities": ["mexico_legal_research", "primary_source_discovery"],
       "authentication": "user_config_api_key",
       "runtime_probe": "Descubrir una herramienta de búsqueda de solo lectura y ejecutar una consulta mínima no sensible.",
