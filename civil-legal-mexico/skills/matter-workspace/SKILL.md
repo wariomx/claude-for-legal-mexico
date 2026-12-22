@@ -1,10 +1,7 @@
 ---
 name: matter-workspace
 description: >
-  Gestión de espacios de trabajo por asunto — crear, listar, cambiar, cerrar o
-  desactivar el asunto activo para que abogados con múltiples clientes mantengan
-  el contexto de cada uno separado. Leído por cualquier skill sustantivo que
-  necesite saber en qué asunto está trabajando. Usar cuando el usuario dice
+  Gestión de espacios de trabajo por asunto — crear, listar, cambiar, cerrar o desactivar el asunto activo para que abogados con múltiples clientes mantengan el contexto de cada uno separado. Leído por cualquier skill sustantivo que necesite saber en qué asunto está trabajando. Usar cuando el usuario dice
   "nuevo asunto", "cambiar asunto", "listar asuntos", "cerrar asunto",
   "new matter", "switch matter", "list matters", "close matter", o quiere
   trabajar solo a nivel de práctica.
@@ -25,7 +22,7 @@ Los abogados de práctica múltiple trabajan con diversos clientes y asuntos. Un
 
 ## Instrucciones
 
-1. Leer `~/.claude/plugins/config/claude-for-legal/civil-legal-mexico/CLAUDE.md` — confirmar que la sección `## Espacios de trabajo por asunto` esté poblada. Si `Enabled` es `✗`, indicar al usuario: "Los espacios de trabajo por asunto están desactivados — estás configurado como práctica in-house con un solo cliente, así que el plugin funciona automáticamente desde el contexto a nivel de práctica. Si en realidad trabajas con múltiples clientes, ejecuta `/civil-legal-mexico:cold-start-interview --redo` y selecciona una configuración de práctica privada. De lo contrario, no necesitas `/civil-legal-mexico:matter-workspace` en absoluto." No marcar error — el estado desactivado es el esperado para usuarios in-house.
+1. Leer `~/.claude/plugins/config/claude-for-legal/civil-legal-mexico/CLAUDE.md` — confirmar que la sección `## Espacios de trabajo por asunto` esté poblada. Si `Enabled` es `✗`, indicar al usuario: "Los espacios de trabajo por asunto están desactivados — estás configurado como práctica in-house con un solo cliente, así que el plugin funciona automáticamente desde el contexto a nivel de práctica. Si en realidad trabajas con múltiples clientes, ejecuta `/civil-legal-mexico:entrevista-inicial-enfrio --redo` y selecciona una configuración de práctica privada. De lo contrario, no necesitas `/civil-legal-mexico:matter-workspace` en absoluto." No marcar error — el estado desactivado es el esperado para usuarios in-house.
 2. Usar el flujo de trabajo descrito abajo.
 3. Despachar según el primer token de `$ARGUMENTS`:
    - `new` → ejecutar la entrevista de ingreso, escribir `~/.claude/plugins/config/claude-for-legal/civil-legal-mexico/matters/<slug>/matter.md`, inicializar `history.md` y `notes.md`.
@@ -45,7 +42,7 @@ Los abogados de práctica múltiple trabajan con diversos clientes y asuntos. Un
 
 Los abogados de práctica múltiple (práctica privada — despacho individual, despacho mediano, despacho grande, notaría) trabajan en muchos asuntos. El contexto de uno no debe filtrarse a otro. Este skill es la capa delgada de gestión de archivos que hace eso posible.
 
-**Estado predeterminado: desactivado.** Los usuarios in-house nunca ven esto — trabajan solo a nivel de práctica. Los espacios de trabajo por asunto se activan en el cold-start para usuarios de práctica privada, o editando `## Espacios de trabajo por asunto` en el CLAUDE.md a nivel de práctica. Si `Enabled` es `✗`, este skill no se ejecuta; `/civil-legal-mexico:matter-workspace` explica el estado desactivado y sugiere `/civil-legal-mexico:cold-start-interview --redo` para usuarios que realmente necesiten aislamiento por asunto.
+**Estado predeterminado: desactivado.** Los usuarios in-house nunca ven esto — trabajan solo a nivel de práctica. Los espacios de trabajo por asunto se activan en el cold-start para usuarios de práctica privada, o editando `## Espacios de trabajo por asunto` en el CLAUDE.md a nivel de práctica. Si `Enabled` es `✗`, este skill no se ejecuta; `/civil-legal-mexico:matter-workspace` explica el estado desactivado y sugiere `/civil-legal-mexico:entrevista-inicial-enfrio --redo` para usuarios que realmente necesiten aislamiento por asunto.
 
 ## Estructura de almacenamiento
 

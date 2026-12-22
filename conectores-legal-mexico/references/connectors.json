@@ -1318,7 +1318,7 @@
       "estado": "funcional_probado",
       "ultima_sonda": "2026-12-12",
       "resultado_sonda": "PDF del Código Civil de Jalisco (versión 240626): 200 application/pdf, 2.2 MB. Con Accept JSON devuelve 406.",
-      "notas": "Fuente de la skill revision-arrendamiento."
+      "notas": "Fuente de la skill revision-arrendamiento-inmueble."
     },
     {
       "id": "conamer",

@@ -1,5 +1,5 @@
 ---
-name: revision-arrendamiento
+name: revision-arrendamiento-inmueble
 description: >
   Usar cuando el usuario pida revisar, marcar o evaluar un contrato de
   arrendamiento de inmueble — casa-habitación, departamento, local comercial,
@@ -13,9 +13,9 @@ description: >
 argument-hint: "[pega el contrato o da la ruta — o ejecuta y pide el documento]"
 ---
 
-# /revision-arrendamiento
+# /revision-arrendamiento-inmueble
 
-1. Leer el perfil de práctica (Paso 0). Si no existe o tiene `[PLACEHOLDER]`, detener y dirigir a `/civil-legal-mexico:cold-start-interview`. Si el asunto no revela la entidad del inmueble o el lado que se representa, preguntarlo antes de citar.
+1. Leer el perfil de práctica (Paso 0). Si no existe o tiene `[PLACEHOLDER]`, detener y dirigir a `/civil-legal-mexico:entrevista-inicial-enfrio`. Si el asunto no revela la entidad del inmueble o el lado que se representa, preguntarlo antes de citar.
 2. Cargar el contrato (pegado, ruta de archivo o carpeta del asunto activo).
 3. Clasificar: destino del inmueble, lado, entidad, ¿es arrendamiento financiero?
 4. Recorrer el checklist de 14 temas cláusula a cláusula, con la tabla de reglas irrenunciables como filtro final.
@@ -70,7 +70,7 @@ Leer el perfil de práctica en la ruta activa (`.claude-legal/civil-legal-mexico
 - Lado habitual (arrendador / arrendatario / ambos)
 - Postura de riesgo y cadena de escalamiento
 
-Si el perfil no existe o contiene `[PLACEHOLDER]`: **detener** y decir: "Este plugin necesita configuración antes de dar resultados útiles. Ejecuta `/civil-legal-mexico:cold-start-interview` — toma entre 8 y 12 minutos y fija la entidad federativa, el lado habitual y el playbook de los que depende esta revisión." No continuar con un perfil genérico: una revisión sin entidad fijada es la que cita el código equivocado con seguridad.
+Si el perfil no existe o contiene `[PLACEHOLDER]`: **detener** y decir: "Este plugin necesita configuración antes de dar resultados útiles. Ejecuta `/civil-legal-mexico:entrevista-inicial-enfrio` — toma entre 8 y 12 minutos y fija la entidad federativa, el lado habitual y el playbook de los que depende esta revisión." No continuar con un perfil genérico: una revisión sin entidad fijada es la que cita el código equivocado con seguridad.
 
 Con el perfil configurado, dos datos siguen dependiendo del asunto y se preguntan si el contrato no los revela: la **entidad del inmueble** (puede diferir de la entidad principal del perfil; la tabla de `## Entidades federativas` dice si hay referencia verificada) y el **lado que se representa** en este contrato (el perfil da el lado habitual, no el de este asunto).
 

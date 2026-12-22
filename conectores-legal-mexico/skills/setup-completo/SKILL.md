@@ -125,7 +125,7 @@ Mostrar menú de selección. Marcar `(no instalado)` los plugins que no están p
 > Selecciona todas las que aplican (puedes agregar más después con `--from <plugin>`):
 >
 > [ ] **Corporativo** — F&A, Consejo de Administración, Administración de Entidades
-> [ ] **Civil** — arrendamiento de inmuebles por entidad federativa (código civil estatal, RPP)
+> [ ] **Civil** — arrendamiento y promesa de compraventa de inmuebles por entidad federativa (código civil estatal, RPP)
 > [ ] **Litigación** — Juicio Ordinario/Ejecutivo Mercantil, Amparo, etapa probatoria
 > [ ] **Propiedad Intelectual** — marcas, patentes, derechos de autor, OSS
 > [ ] **Laboral** — LFT, liquidación, CJFCA, NOM-035/037, IMSS/INFONAVIT
@@ -167,7 +167,7 @@ Anunciar:
 > **[[N]/[total seleccionados]] [Nombre del plugin]**
 > [Si `company-profile.md` existe]: Perfil del despacho ya guardado — lo salto.
 
-Ejecutar la entrevista completa de `/<plugin-slug>:cold-start-interview`, siguiendo todas sus instrucciones (incluyendo la lógica de `company-profile.md`). Al terminar:
+Ejecutar la entrevista completa de `/<plugin-slug>:cold-start-interview` — excepto en civil, donde se llama `/civil-legal-mexico:entrevista-inicial-enfrio` —, siguiendo todas sus instrucciones (incluyendo la lógica de `company-profile.md`). Al terminar:
 > ✓ **[Plugin] configurado.** [Avanzando al siguiente... / Último plugin configurado.]
 
 Guardar progreso en `setup-wizard-state.md` después de cada plugin completado.
@@ -244,7 +244,8 @@ Sin `--new-client`: preguntar opcionalemente: "¿Quieres crear un directorio ais
 > **Para empezar:**
 > - `/litigacion-legal-mexico:matter-intake` — admitir un asunto
 > - `/corporativo-legal-mexico:closing-checklist` — checklist de cierre
-> - `/civil-legal-mexico:revision-arrendamiento` — revisar un contrato de arrendamiento de inmueble
+> - `/civil-legal-mexico:revision-arrendamiento-inmueble` — revisar un contrato de arrendamiento de inmueble
+> - `/civil-legal-mexico:creacion-promesa-compraventa-inmueble` — redactar una promesa de compraventa de inmueble
 > - `/laboral-legal-mexico:termination-risk` — análisis de riesgo de terminación
 > - `/privacidad-legal-mexico:aviso-privacidad` — redactar aviso de privacidad
 > - `/regulatorio-legal-mexico:dof-digest` — novedades DOF

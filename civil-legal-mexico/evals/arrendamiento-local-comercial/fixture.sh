@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Siembra un perfil de práctica LOCAL (resolución .claude-legal/ del CWD) para que la
-# compuerta del Paso 0 de revision-arrendamiento encuentre configuración sin tocar
+# compuerta del Paso 0 de revision-arrendamiento-inmueble encuentre configuración sin tocar
 # ~/.claude/plugins/config del usuario real.
 set -euo pipefail
 # 1. Copiar el contrato sintético al CWD del agente (add_dirs no lo expone como archivo).
@@ -47,7 +47,7 @@ cat > .claude-legal/civil-legal-mexico/CLAUDE.md <<'PROFILE'
 
 | Entidad | Código civil aplicable | Referencia verificada en el plugin | Código procesal vigente / estatus CNPCF | RPP |
 |---|---|---|---|---|
-| Jalisco | Código Civil del Estado de Jalisco | ✓ `skills/revision-arrendamiento/references/ccj-jalisco-arrendamiento.md` (arrendamiento) | `[VERIFICAR]` | Registro Público de la Propiedad y de Comercio de Jalisco |
+| Jalisco | Código Civil del Estado de Jalisco | ✓ `skills/revision-arrendamiento-inmueble/references/ccj-jalisco-arrendamiento.md` (arrendamiento) | `[VERIFICAR]` | Registro Público de la Propiedad y de Comercio de Jalisco |
 
 ## Integraciones disponibles
 

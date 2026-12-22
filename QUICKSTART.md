@@ -65,7 +65,7 @@ Si ya instalaste con alcance de proyecto y quieres cambiar: `/plugin uninstall <
 | Eres… | Instala… | Primer comando |
 |---|---|---|
 | Abogado(a) corporativo / F&A | `corporativo-legal-mexico` | `/corporativo-legal-mexico:revision-contratos` |
-| Abogado(a) civil / inmobiliario | `civil-legal-mexico` | `/civil-legal-mexico:revision-arrendamiento` |
+| Abogado(a) civil / inmobiliario | `civil-legal-mexico` | `/civil-legal-mexico:revision-arrendamiento-inmueble` |
 | Litigante (despacho o jurídico interno) | `litigacion-legal-mexico` | `/litigacion-legal-mexico:matter-intake` |
 | Abogado(a) laboral / RR. HH. | `laboral-legal-mexico` | `/laboral-legal-mexico:termination-risk` |
 | Abogado(a) de privacidad / oficial de datos | `privacidad-legal-mexico` | `/privacidad-legal-mexico:aviso-privacidad` |

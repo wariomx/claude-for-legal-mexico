@@ -1,17 +1,18 @@
 ---
-name: cold-start-interview
+name: entrevista-inicial-enfrio
 description: >
   Entrevista de configuración inicial del plugin de derecho civil mexicano.
   Construye el perfil de práctica: tipo de práctica civil, entidades
   federativas donde se ubican los inmuebles y asuntos, lado habitual
-  (arrendador / arrendatario), posiciones de playbook de arrendamiento, rol
+  (arrendador / arrendatario, vendedor / comprador), posiciones de playbook de
+  arrendamiento y de promesa de compraventa, rol
   del usuario e integraciones disponibles. Usar en instalación nueva, cuando
   un skill se detenga por `[PLACEHOLDER]`, para agregar una entidad federativa
   o un módulo, o para re-verificar conectores.
 argument-hint: "[--local] [--redo] [--check-integrations] [--module <módulo>] [--from <paso>]"
 ---
 
-# /cold-start-interview
+# /entrevista-inicial-enfrio
 
 ## Propósito
 
@@ -26,7 +27,7 @@ El derecho civil es estatal. Sin configuración, los skills de este plugin no sa
 | `--from <N>` | Re-ejecutar desde el paso N |
 | `--check-integrations` | Solo verificar integraciones, mostrar tabla, actualizar `## Integraciones disponibles` y detenerse |
 | `--local` | Escribir todo a `.claude-legal/civil-legal-mexico/CLAUDE.md` en el directorio de trabajo actual (aislamiento por cliente) |
-| `--module <slug>` | Agregar o re-configurar un módulo sin re-ejecutar la entrevista completa. Módulos disponibles en esta versión: `arrendamiento` |
+| `--module <slug>` | Agregar o re-configurar un módulo sin re-ejecutar la entrevista completa. Módulos disponibles en esta versión: `arrendamiento`, `compraventa` |
 
 ## Flujo
 
@@ -74,15 +75,19 @@ Esta es la sección que todos los skills leen antes de citar. Preguntar:
 2. "¿Trabajas asuntos en otras entidades? ¿Cuáles?" → `**Entidades adicionales:**` (o "ninguna")
 3. Para cada entidad, llenar la fila de la tabla (la fila de **Jalisco** es fija y se conserva siempre porque es la entidad verificada del plugin; si el usuario no trabaja en Jalisco se conserva igual y se agregan las suyas; la fila `[PLACEHOLDER]` se sustituye o se elimina):
    - **Código civil aplicable:** nombre oficial (p. ej., "Código Civil del Estado de Jalisco"; en Ciudad de México, "Código Civil para el Distrito Federal", hoy aplicable a la CDMX `[VERIFICAR nombre vigente]`).
-   - **Referencia verificada en el plugin:** ✓ si existe `skills/<skill>/references/<código>-<entidad>-*.md` en el plugin instalado (en esta versión: solo Jalisco, arrendamiento); ✗ en caso contrario, con la nota "citas con `[VERIFICAR]`".
+   - **Referencia verificada en el plugin:** ✓ si el plugin instalado trae la referencia de esa entidad en `skills/<skill>/references/` (en esta versión: solo Jalisco, para arrendamiento y para promesa de compraventa); ✗ en caso contrario, con la nota "citas con `[VERIFICAR]`".
    - **Código procesal vigente / estatus CNPCF:** preguntar si el usuario lo sabe; si no, escribir `[VERIFICAR]`. No completar de memoria: la incorporación del Código Nacional de Procedimientos Civiles y Familiares avanza por declaratoria estatal y cambia de fecha.
    - **RPP:** nombre del registro público de la propiedad de la entidad.
 
 Decir explícitamente: "Cuando un asunto no indique la entidad, los skills te la preguntarán; no asumen la principal."
 
-### Paso 4: módulo Arrendamiento
+### Paso 4: módulos
 
-En esta versión es el único módulo. Recopilar:
+Preguntar: "¿Qué trabajas: arrendamientos, promesas de compraventa de inmuebles, o ambos?" Recorrer solo los módulos elegidos.
+
+#### Arrendamiento
+
+Recopilar:
 
 - **Lado habitual:** arrendador / arrendatario / ambos según el asunto / administrador de inmuebles (por cuenta del arrendador)
 - **Destinos frecuentes:** habitación / comercio / industria / oficina / agropecuario (varios permitidos)
@@ -97,6 +102,20 @@ En esta versión es el único módulo. Recopilar:
 - **Umbral de escalamiento:** renta mensual o plazo a partir del cual el asunto se escala al socio o Director Jurídico
 
 Preguntar si quiere activar el registro de arrendamientos (vencimientos, ventanas de preferencia, incrementos) en `arrendamientos/registro.yaml` dentro de la ruta de configuración. Si sí, crear el archivo vacío con encabezado.
+
+#### Compraventa y promesa
+
+Recopilar para `## Compraventa y promesa`:
+
+- **Lado habitual:** promitente vendedor / promitente comprador / ambos según el asunto
+- **Machote de casa:** ruta de la promesa modelo, o "ninguno" (si hay ruta, confirmar que se pudo abrir)
+- **Notaría habitual:** nombre y número, o "varía"
+- **Posiciones de playbook** (respuesta corta o "sin posición fija"):
+  - Anticipo: porcentaje máximo y quién lo guarda
+  - Pena convencional: porcentaje del precio y si es recíproca
+  - Posesión anticipada: nunca / solo con acta y asignación del impuesto / según el asunto
+  - Plazo máximo para escriturar
+- **Umbral de escalamiento:** precio a partir del cual el asunto se escala
 
 ### Paso 5: quién usa el plugin
 
@@ -135,19 +154,22 @@ Si la entrevista se interrumpe, escribir lo recopilado hasta ese punto con `<!--
 Configuración de civil-legal-mexico completada.
 
 Perfil civil: [X]
-Entidad principal: [X] — referencia verificada: [✓ arrendamiento / ✗]
+Entidad principal: [X] — referencia verificada: [✓ arrendamiento y promesa / ✗]
 Entidades adicionales: [lista]
 Lado habitual: [X]
-Módulos activos: Arrendamiento
+Módulos activos: [Arrendamiento / Compraventa y promesa]
 Integraciones: [resumen]
 
 Skills disponibles:
-  /civil-legal-mexico:revision-arrendamiento — revisar un contrato de arrendamiento de inmueble
+  /civil-legal-mexico:creacion-arrendamiento-inmueble — redactar un contrato de arrendamiento
+  /civil-legal-mexico:revision-arrendamiento-inmueble — revisar un contrato de arrendamiento
+  /civil-legal-mexico:creacion-promesa-compraventa-inmueble — redactar una promesa de compraventa
+  /civil-legal-mexico:revision-promesa-compraventa-inmueble — revisar una promesa de compraventa
   /civil-legal-mexico:customize — ajustar un campo del perfil
   /civil-legal-mexico:matter-workspace — asuntos por cliente (si está habilitado)
 
 Siguiente paso recomendado:
-  /civil-legal-mexico:revision-arrendamiento — pega el contrato o da la ruta.
+  [la skill de revisión o de creación del módulo elegido] — pega el contrato, da la ruta o los datos.
 ```
 
 Si la entidad principal no tiene referencia verificada, agregar: "Tu entidad principal no tiene tabla de artículos verificada en esta versión. Los skills citarán con `[VERIFICAR]`; conecta LegalDataHunter para recuperar el código estatal en cada revisión."
